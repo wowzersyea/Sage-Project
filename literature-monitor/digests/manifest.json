@@ -1,6 +1,11 @@
 {
   "digests": [
     {
+      "date": "2026-11-29",
+      "date_range": "November 15 - November 29, 2026",
+      "generated": "November 29, 2026"
+    },
+    {
       "date": "2026-11-15",
       "date_range": "November 01 - November 15, 2026",
       "generated": "November 15, 2026"

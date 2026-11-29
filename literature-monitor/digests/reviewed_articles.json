@@ -14,7 +14,19 @@
     "10.15585/mmwr.mm7543a1",
     "10.15585/mmwr.mm7537e1",
     "10.15585/mmwr.mm7537a1",
-    "10.15585/mmwr.mm7543a2"
+    "10.15585/mmwr.mm7543a2",
+    "10.1038/s41390-026-05685-y",
+    "10.1097/inf.0000000000005278",
+    "10.1097/inf.0000000000005470",
+    "10.1097/inf.0000000000005469",
+    "10.1097/inf.0000000000005473",
+    "10.1097/inf.0000000000005480",
+    "10.1097/inf.0000000000005476",
+    "10.1093/cid/ciag732",
+    "10.3201/eid3211.260439",
+    "10.3201/eid3211.261397",
+    "10.3201/eid3211.260996",
+    "10.3201/eid3211.261174"
   ],
   "reviewed_titles": [
     "Recent Meta-Analysis on Pediatric Stewardship Frameworks",
@@ -352,9 +364,58 @@
     "Michigan cluster (n = 2):",
     "New York cluster (n = 3):",
     "Limitations acknowledged by the authors:",
-    "Reminder for pediatric teams:"
+    "Reminder for pediatric teams:",
+    "Clinical implications:",
+    "AAP Committee on Infectious Diseases",
+    "- **Design:** Annual AAP Committee on Infectious Diseases (COID) Policy Statement with accompanying Technical Report (https://doi.org/10.1542/peds.2026-078779). Formal policy statement format; evidence synthesis.",
+    "PICO Questions & Recommendations:",
+    "Clinical Implications:",
+    "Morgan JE et al. (Pediatric Oncology Group of Ontario)",
+    "PICO Questions & Recommendations:",
+    "Clinical Implications:",
+    "Microbiology Spectrum",
+    "*Pediatric Research*, published online November 20, 2026 | [https://doi.org/10.1038/s41390-026-05685-y](https://doi.org/10.1038/s41390-026-05685-y)",
+    "Pediatric Infectious Disease Journal, 2025",
+    "Relevance to Pediatric ID Practice:",
+    "Schiever N, Lenglart L, Levy C, et al. (Angoulvant)",
+    "Taborda I, Carmo A, Rodrigues F, et al.",
+    "Hartman RM et al. (Johns Hopkins/CDC Collaborative)",
+    "Altcheh J (Hospital de Ni\u00f1os Ricardo Guti\u00e9rrez, Buenos Aires)",
+    "[Authors listed in journal]",
+    "Management of Invasive Group A Streptococcal Infections in Children",
+    "*The Pediatric Infectious Disease Journal*, published online November 23, 2026 | [https://doi.org/10.1097/INF.0000000000005476](https://doi.org/10.1097/INF.0000000000005476)",
+    "Hadley SM et al. (Boston Children's Hospital / Pedi Lyme Net)",
+    "Emerging Infectious Diseases \u00b7 2026 Nov (ahead of print)",
+    "\ud83d\udd17 https://doi.org/10.3201/eid3211.260439",
+    "Why this paper matters to pediatric ID:",
+    "Epidemiologic findings:",
+    "CNS complication characterization (n = 13):",
+    "Risk factors for ICU admission (prospective cohort, n = 226; ICU n = 17):",
+    "Microbiology and antimicrobial susceptibility:",
+    "Genomic analysis (698 total genomes: 100 prepandemic Taiwan 2018\u20132020, 113 postpandemic Taiwan 2023\u20132024, 485 global 1944\u20132024):",
+    "Within-lineage turnover:",
+    "Subclade-specific severity:",
+    "Bottom line for journal club:",
+    "Hsieh YC, Lin C, Wu J, et al.",
+    "*Emerging Infectious Diseases*, November 2026; 32(11):1865\u20131869 | [https://doi.org/10.3201/eid3211.261397](https://doi.org/10.3201/eid3211.261397)",
+    "**PDF:** https://doi.org/10.3201/eid3211.261397",
+    "Emerging Infectious Diseases \u00b7 2026 Nov (epub ahead of print)",
+    "\ud83d\udd17 https://doi.org/10.3201/eid3211.260996",
+    "\ud83d\udcc2 Dataset & code: https://doi.org/10.17605/OSF.IO/RHQUS",
+    "Geographic Distribution",
+    "Vaccination Campaign Response",
+    "Surveillance Limitations",
+    "Key Recommendations (aligned with WHO guidance)",
+    "Pediatric ID Relevance",
+    "Rabbi M, Muztahid P, Al Mahdi F",
+    "**DOI:** https://doi.org/10.3201/eid3211.261174",
+    "Key Clinical Findings",
+    "Mechanistic Considerations",
+    "Relevance to Pediatric ID",
+    "Bellman S, Fox TG, Raikar SS et al.",
+    "Action items for clinicians:"
   ],
-  "last_run": "2026-11-15T13:03:00.961194",
+  "last_run": "2026-11-29T14:40:14.706756",
   "articles": [
     {
       "title": "Establishing Priority Pediatric Antimicrobial Stewardship Interventions in the US: Findings from a Delphi Consensus Study",
@@ -2554,6 +2615,280 @@
       "key_finding": "Two clusters of cutaneous aspergillosis in neonatal intensive care units (Michigan: 2 cases, 50% mortality; New York: 3 cases, 0% mortality) caused by Aspergillus species warrant consideration in extremely preterm neonates with suspicious skin lesions.",
       "study_type": "case-series",
       "digest_date": "2026-11-15"
+    },
+    {
+      "title": "U.S. Loses Measles Elimination Status \u2014 PAHO Formal Declaration",
+      "doi": "",
+      "journal": "NEJM Evidence",
+      "date": "2026-11-16",
+      "topics": [
+        "measles-elimination",
+        "vaccine-preventable-disease",
+        "vaccination-coverage",
+        "congenital-measles",
+        "public-health-emergency"
+      ],
+      "key_finding": "The United States lost measles elimination status in 2026 after endemic transmission restarted, with 6,039 confirmed cases and 9 deaths recorded as of November 24, 2026, alongside 13 congenital measles cases reported since January 2025.",
+      "study_type": "editorial",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "AAP 2026\u20132027 Influenza Prevention and Control Policy Statement",
+      "doi": "10.1542/peds.2026-078779",
+      "journal": "Pediatrics",
+      "date": "2026-11-01",
+      "topics": [
+        "influenza-vaccination",
+        "antiviral-treatment",
+        "baloxavir",
+        "mRNA-vaccine",
+        "febrile-seizure",
+        "immunocompromised-host"
+      ],
+      "key_finding": "Updated AAP guidance recommends annual influenza vaccination for all children \u22656 months, early antiviral treatment for high-risk children, and incorporation of new mRNA vaccine (mFLUSIVA) and generic baloxavir formulations into clinical practice for the 2026\u201327 season.",
+      "study_type": "guideline",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Systemic Antibacterial and Antifungal Prophylaxis in Pediatric Cancer and HCT Recipients: 2026 Guideline Update",
+      "doi": "",
+      "journal": "Journal of Clinical Oncology",
+      "date": "2026-10-02",
+      "topics": [
+        "antimicrobial-prophylaxis",
+        "pediatric-oncology",
+        "hematopoietic-stem-cell-transplant",
+        "antifungal-prophylaxis",
+        "risk-adapted-approach",
+        "mold-active-azole",
+        "echinocandin"
+      ],
+      "key_finding": "Updated 2026 guideline reinforces risk-adapted antibacterial prophylaxis (levofloxacin for AML/relapsed ALL only) and mold-active antifungal prophylaxis for pediatric AML and allogeneic HCT recipients, with new conditional guidance to avoid substitutes when levofloxacin is unavailable.",
+      "study_type": "guideline",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Multiplex PCR Diagnostics Combined with Antimicrobial Stewardship Education for Pediatric Lower Respiratory Tract Infection",
+      "doi": "",
+      "journal": "Microbiology Spectrum",
+      "date": "2026-11-01",
+      "topics": [
+        "antimicrobial-stewardship",
+        "multiplex-PCR",
+        "lower-respiratory-tract-infection",
+        "pediatric-pneumonia",
+        "diagnostic-stewardship",
+        "WHO-AWaRe-classification"
+      ],
+      "key_finding": "Combined multiplex PCR diagnostics with structured antimicrobial stewardship education was associated with reduced antibiotic prescribing and selective reduction in 'Watch' antibiotic use in pediatric lower respiratory tract infections.",
+      "study_type": "pre-post",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Urgent Need for Antimicrobial Stewardship for Children in Africa",
+      "doi": "10.1038/s41390-026-05685-y",
+      "journal": "Pediatric Research",
+      "date": "2026-11-20",
+      "topics": [
+        "antimicrobial-stewardship",
+        "pediatric-ASP",
+        "sub-Saharan-Africa",
+        "antimicrobial-resistance",
+        "low-resource-settings",
+        "diagnostic-uncertainty"
+      ],
+      "key_finding": "This perspective article advocates for urgent implementation of context-adapted pediatric antimicrobial stewardship programs in African healthcare settings, addressing unique drivers of inappropriate antibiotic use including empiric prescribing under diagnostic uncertainty and limited laboratory capacity.",
+      "study_type": "narrative-review",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "SARS-CoV-2 Reinfection and Risk of Multisystem Inflammatory Syndrome in Children: A Case\u2013Control Study",
+      "doi": "",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-01",
+      "topics": [
+        "SARS-CoV-2-reinfection",
+        "multisystem-inflammatory-syndrome-in-children",
+        "MIS-C",
+        "natural-immunity",
+        "post-COVID-complication"
+      ],
+      "key_finding": "In this matched case\u2013control study of unvaccinated children, prior SARS-CoV-2 reinfection was absent among all 180 MIS-C cases but present in 3.9% of controls, suggesting a possible protective effect against MIS-C upon reinfection, though evidence was not conclusive due to small numbers.",
+      "study_type": "case-control",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Epidemiologic Variability and Clinical Severity Across 11 Influenza Seasons in Children",
+      "doi": "",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-16",
+      "topics": [
+        "influenza-A-H1N1",
+        "pediatric-influenza",
+        "severity-assessment",
+        "hospitalization-rates",
+        "previously-healthy-children"
+      ],
+      "key_finding": "Analysis of 11 influenza seasons in a single tertiary center found influenza A(H1N1) was associated with higher frequency of hospitalization and moderate-to-severe complications compared to other subtypes, with most severe disease occurring in previously healthy children.",
+      "study_type": "cohort",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Human Metapneumovirus\u2013Associated Infections Among American Indian and Alaska Native Children, 2019\u20132024",
+      "doi": "",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-17",
+      "topics": [
+        "human-metapneumovirus",
+        "HMPV-burden",
+        "American-Indian-children",
+        "Alaska-Native",
+        "acute-respiratory-infection",
+        "health-disparities",
+        "immunoprophylaxis-equity"
+      ],
+      "key_finding": "Active prospective surveillance in AI/AN communities documented HMPV-associated hospitalization rates of 11.3\u201310.3 per 1,000 children <5 years in 2023\u20132024, comparable to historical RSV burden and providing critical pre-licensure baseline data for HMPV immunoprophylaxis equity discussions.",
+      "study_type": "cohort",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Pediatric Chagas Disease: Current Perspectives on Diagnosis, Treatment, and Prevention of Congenital Transmission",
+      "doi": "",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-17",
+      "topics": [
+        "Trypanosoma-cruzi",
+        "Chagas-disease",
+        "congenital-transmission",
+        "benznidazole",
+        "nifurtimox",
+        "pediatric-treatment"
+      ],
+      "key_finding": "Updated clinical perspective emphasizes that both benznidazole and nifurtimox are FDA-approved, effective, and safe for pediatric Chagas disease treatment, with treatment in infants essential to prevent 30% rate of cardiac pathology in adulthood if untreated.",
+      "study_type": "narrative-review",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Isavuconazole as Treatment and Subsequent Secondary Prophylaxis in a 9-Month-Old Infant With Mucormycosis",
+      "doi": "",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-24",
+      "topics": [
+        "mucormycosis",
+        "isavuconazole",
+        "pediatric-oncology",
+        "mold-infection",
+        "amphotericin-toxicity",
+        "secondary-prophylaxis"
+      ],
+      "key_finding": "This case report documents novel use of isavuconazole as both primary treatment and secondary prophylaxis for mucormycosis in a 9-month-old infant with leukemia when liposomal amphotericin B toxicity and drug interactions precluded standard therapy.",
+      "study_type": "case-series",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Infectious Diseases Biomarkers for Pediatric Clinical Practice in 2026: An Update",
+      "doi": "10.1097/INF.0000000000005476",
+      "journal": "The Pediatric Infectious Disease Journal",
+      "date": "2026-11-23",
+      "topics": [
+        "biomarkers",
+        "procalcitonin",
+        "presepsin",
+        "pediatric-antimicrobial-stewardship",
+        "bacterial-infection",
+        "sepsis-diagnosis"
+      ],
+      "key_finding": "Updated review synthesizes traditional and emerging biomarkers (CRP, PCT, presepsin, IL-6) for pediatric antimicrobial stewardship decision-making, including biomarker-guided protocols for antibiotic initiation, escalation, and de-escalation across age-specific infections.",
+      "study_type": "narrative-review",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Prevalence of Powassan Virus Infection in Children with Suspected Lyme Disease",
+      "doi": "",
+      "journal": "Clinical Infectious Diseases",
+      "date": "2026-11-18",
+      "topics": [
+        "Powassan-virus",
+        "Lyme-disease",
+        "tick-borne-illness",
+        "Ixodes-scapularis",
+        "neuroinvasive-disease",
+        "pediatric-tick-exposure"
+      ],
+      "key_finding": "Nested case\u2013control study of 600 children found 8.5% of children with Lyme disease had serologic evidence of Powassan virus infection compared to 0.7% of matched controls, with five-fold higher odds of Powassan seropositivity in Lyme-infected children, yet none were clinically diagnosed.",
+      "study_type": "case-control",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Post\u2013COVID-19 Emergence of Novel Macrolide-Resistant Mycoplasma pneumoniae Sequence Type 3 Subclades in Children, Taiwan",
+      "doi": "10.3201/eid3211.260439",
+      "journal": "Emerging Infectious Diseases",
+      "date": "2026-11-01",
+      "topics": [
+        "Mycoplasma-pneumoniae",
+        "macrolide-resistance",
+        "ST3-lineage",
+        "post-pandemic-resurgence",
+        "CNS-complications",
+        "pediatric-atypical-pneumonia",
+        "doxycycline"
+      ],
+      "key_finding": "Multicenter genomic surveillance in Taiwan documented emergence of novel ST3 subclades with 96.9% macrolide resistance during 2024 post-COVID resurgence, with ICU admissions doubling and CNS complications surging 15-fold relative to 2019, while doxycycline and fluoroquinolones retained full activity.",
+      "study_type": "cohort",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Pediatric Deaths during Measles Outbreak, Jerusalem, Israel, 2025\u20132026",
+      "doi": "10.3201/eid3211.261397",
+      "journal": "Emerging Infectious Diseases",
+      "date": "2026-11-01",
+      "topics": [
+        "measles-mortality",
+        "case-fatality-rate",
+        "pediatric-deaths",
+        "secondary-bacterial-infection",
+        "vaccine-preventable-disease",
+        "ultra-Orthodox-communities"
+      ],
+      "key_finding": "Analysis of 11 pediatric measles deaths during the 2025\u20132026 Jerusalem outbreak documented a case-fatality rate of 0.85% with 55% (6/11) of deaths involving bacteremia, highlighting the role of secondary infections and healthcare access barriers in measles mortality.",
+      "study_type": "case-series",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Nationwide Surveillance and Control Measures during Large Measles Outbreak, Bangladesh, 2026",
+      "doi": "10.3201/eid3211.260996",
+      "journal": "Emerging Infectious Diseases",
+      "date": "2026-11-01",
+      "topics": [
+        "measles-outbreak",
+        "Bangladesh",
+        "vaccination-campaign",
+        "vaccine-stockout",
+        "case-fatality-rate",
+        "childhood-vaccination",
+        "herd-immunity"
+      ],
+      "key_finding": "Active surveillance during Bangladesh's largest measles outbreak documented 75,913 cases and 560 deaths in 56 days with 81% of cases in children <5 years, following vaccine stockout and immunization infrastructure disruption, with case-fatality rate of 0.88\u20130.99%.",
+      "study_type": "other",
+      "digest_date": "2026-11-29"
+    },
+    {
+      "title": "Fatal Rickettsia parkeri Rickettsiosis in Immunocompromised Pediatric Patient, Georgia, USA, 2025",
+      "doi": "10.3201/eid3211.261174",
+      "journal": "Emerging Infectious Diseases",
+      "date": "2026-11-01",
+      "topics": [
+        "Rickettsia-parkeri",
+        "spotted-fever-rickettsiosis",
+        "immunocompromised-host",
+        "pediatric-oncology",
+        "tick-borne-illness",
+        "febrile-neutropenia",
+        "cell-free-DNA-sequencing"
+      ],
+      "key_finding": "First fatal pediatric case of Rickettsia parkeri rickettsiosis reported in a 3-year-old with leukemia and profound lymphopenia, documented by plasma cell-free DNA sequencing; demonstrates that parkeri rickettsiosis, typically mild in immunocompetent hosts, can be rapidly fatal in immunosuppressed children.",
+      "study_type": "case-series",
+      "digest_date": "2026-11-29"
     }
   ]
 }
