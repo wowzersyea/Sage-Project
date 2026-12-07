@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    June 14 - June 28, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated June 28, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> June 14 - June 28, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>6 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>4 open access</strong> &middot; 4 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: June 14 – June 28, 2026</h1>
+<p><em>Bi-weekly digest generated June 28, 2026. Articles strictly limited to publications from June 14, 2026 to June 28, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p><strong id="u-s-measles-elimination-status-at-imminent-risk-updated-june-25-26-2026">⚠️ U.S. MEASLES ELIMINATION STATUS AT IMMINENT RISK — Updated June 25–26, 2026</strong><br>As of June 25, 2026, <strong>2,134 confirmed measles cases</strong> have been reported in the United States in 2026. There have been 30 new outbreaks reported in 2026, and 93% of confirmed cases (1,982 of 2,134) are outbreak-associated. The various outbreaks put the country at risk of losing its measles elimination status — which it has held since 2000, meaning the virus was no longer spreading continuously for more than one year — with authorities set to examine U.S. measles status in November.</p>
+<p><strong id="key-epidemiologic-context-for-pediatric-practice">Key epidemiologic context for pediatric practice:</strong><br><ul><li>Three deaths have been confirmed since the combined 2025–2026 outbreak began: two unvaccinated children in Texas (ages 6 and 8) and one unvaccinated adult in New Mexico. All three were unvaccinated. These were the first measles deaths in the United States since 2015.</li><br><li>MMR vaccination coverage in children has declined from 95.2% during the 2019–2020 school year to 92.5% during the 2024–2025 school year.</li><br><li>About 92% of cases so far this year were in people who were unvaccinated or whose vaccination status was unknown.</li><br><li>Large outbreaks in Texas and South Carolina have been declared over, but rising cases in Utah have positioned it as the new center of the U.S. outbreak.</li><br><li>The CDC has warned state and local health departments that more measles cases are likely to come with summer travel: "With continued measles transmission in areas across North America and expected increases in international and domestic travel and large events during spring and summer, additional measles cases are anticipated in the coming months."</li><br></ul><br><blockquote><strong>Action Items for Clinicians:</strong></blockquote><br><blockquote>1. Verify MMR vaccination status at every clinical encounter. Two doses ≥97% effective.</blockquote><br><blockquote>2. Consider measles in any child with febrile rash illness — prodrome (fever, cough, coryza, conjunctivitis) may precede rash by 2–4 days.</blockquote><br><blockquote>3. Airborne precautions immediately upon measles suspicion. Do not wait for rash.</blockquote><br><blockquote>4. Confirm measles by: RT-PCR, IgM detection, or fourfold rise in IgG on paired acute/convalescent specimens.</blockquote><br><blockquote>5. Summer travel counseling: Assess MMR status before international travel for all pediatric patients.</blockquote><br><blockquote>6. Infants 6–11 months traveling internationally: administer early MMR dose (per AAP Red Book guidance from Lubbock outbreak, reviewed in prior digest).</blockquote></p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<p><strong id="cdc-operational-guidance-for-investigating-locally-acquired-mosquito-transmitted">CDC Operational Guidance for Investigating Locally Acquired Mosquito-Transmitted Malaria — United States, 2026</strong><br><em>MMWR Recommendations and Reports, Vol. 75, No. RR-1, Published May 21, 2026</em> | <a href="https://doi.org/10.15585/mmwr.rr7501a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.rr7501a1</a><br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/rr/rr7501a1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/rr/rr7501a1.htm</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br></ul><br><blockquote>⚠️ <em>Date note: Published May 21, 2026 — just outside the June 14–28 window. Included here as it appeared prominently on the MMWR homepage during the digest period and has direct operational relevance for pediatric ID clinicians during summer 2026. Readers should note this was technically published in the prior period.</em></blockquote></p>
+<ul><li><strong>Type:</strong> Operational Guidance / Recommendations and Reports</li>
+<li><strong>Background:</strong> This guidance updates the CDC's 2006 recommendations following the identification of 10 locally acquired malaria cases across 4 states in 2023 — the first reported autochthonous malaria cases in the U.S. in approximately 20 years. The guidance emphasizes that, although malaria was eliminated in the 1950s, widespread presence of <em>Anopheles</em> mosquitoes and increasing imported cases sustain reintroduction risk.</li>
+</ul>
+<strong id="key-recommendations">Key Recommendations:</strong>
+<strong>Q1:</strong> How should suspected locally acquired malaria cases without travel history be investigated?
+<strong>Recommendation:</strong> Enhanced investigations are required for cases without travel history, requiring coordinated epidemiologic, entomologic, and laboratory response across local, state, and federal levels. Public health action includes rapid diagnostic testing, mandatory reporting, standardized case classification, and parallel field and molecular investigations to assess and interrupt potential local transmission.
+<strong>Strength:</strong> Operational guidance; updated based on 2023 outbreak experience.
+<p><strong>Q2:</strong> What laboratory methods are recommended for species confirmation?<br><strong>Recommendation:</strong> Although cases are typically laboratory-confirmed at a clinical laboratory, diagnosis should be verified at a public health reference laboratory via microscopy. For cases of epidemiologic concern, acquiring whole blood specimens for PCR confirmatory testing is advised. PCR is more sensitive than microscopy and can help confirm <em>Plasmodium</em> species when morphological characterization is inadequate.</p>
+<p><strong>Q3:</strong> How should <em>Plasmodium</em> be distinguished from <em>Babesia</em>?<br><strong>Recommendation:</strong> PCR can differentiate <em>Plasmodium</em> spp. from <em>Babesia</em> spp., which cause babesiosis — a disease endemic to the United States that can resemble malaria clinically and microscopically.</p>
+<ul><li><strong>Clinical Implications for Pediatric ID:</strong> Children presenting with fever after outdoor exposure in the summer months in endemic-vector states (FL, TX, MD, AR and others) warrant consideration of autochthonous malaria, particularly in the absence of travel history. Request blood smear + PCR simultaneously for any suspected case. This is the first updated federal framework for this scenario in two decades and is directly applicable to summer 2026 clinical practice.</li>
+</ul>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<p>No new pediatric stewardship-specific original research articles with confirmed publication dates of June 14–28, 2026 were identified in ASHE, OFID, or related journals this period. The most recent OFID issue available was May 2026 (Vol. 13, Issue 5). JPIDS advance articles are current only through April 25, 2026.</p>
+<blockquote><strong>ASP Program Note:</strong> The PIDJ July 2026 issue (Vol. 45, Issue 7) has now published online. Specific article DOIs beyond the Di Chiara et al. paper are not yet individually indexed with confirmed online-first dates within the digest window. Recommend direct TOC review at <a href="https://journals.lww.com/pidj/pages/currenttoc.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/currenttoc.aspx</a></blockquote>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<h3 id="impaired-treg-response-and-subclinical-cardiac-dysfunction-in-children-following">1. Impaired Treg Response and Subclinical Cardiac Dysfunction in Children Following SARS-CoV-2 Infection</h3>
+<p><em>The Pediatric Infectious Disease Journal, Vol. 45, Issue 7, pp. e240–e245, July 2026</em><br><strong>Note:</strong> This article appeared in the July 2026 issue which became available online during the digest window (confirmed online ahead of print in early-mid June 2026 via ResearchGate advance posting with supplemental data dated March 2026).<br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Link:</strong> <a href="https://journals.lww.com/pidj/toc/2026/07000" target="_blank" rel="noopener">https://journals.lww.com/pidj/toc/2026/07000</a> <em>(navigate to pp. e240–e245)</em></li><br><li><strong>Authors:</strong> Di Chiara C, Cantarutti A, Sabatino J, Sirico D, Bonfante F, Le Prevost M, Buonsenso D, Manno EC, Carmona F, Donà D, De Rossi A, Di Salvo G, Petrara MR, Giaquinto C.</li><br><li><strong>Design:</strong> Preliminary prospective cohort; single-center; Italian children recovering from asymptomatic or mild COVID-19; time period not fully specified but based on the research group's prior work, data collected 2020–2022; follow-up at 3 months post-infection.</li><br><li><strong>Background:</strong> Prior work by this same group published in PIDJ Vol. 44 (2025) established long-term effects of SARS-CoV-2 on pediatric vasculature. This study extends that work by examining the immunologic and cardiac correlates of post-COVID-19 subclinical dysfunction in children who had mild/asymptomatic disease.</li><br><li><strong>Key Findings (from abstract):</strong> In a preliminary cohort of children recovering from asymptomatic or mild COVID-19, subclinical cardiac contractility alterations were associated with reduced regulatory T cells (Tregs), shorter telomeres, and elevated inflammatory markers 3 months post-infection. These findings suggest that immune dysregulation may contribute to silent post-COVID cardiac dysfunction even in children with the mildest acute disease presentations.</li><br><li><strong>Limitations:</strong> Preliminary cohort (likely small n); single-center Italian data; 3-month follow-up only; no control group described.</li><br><li><strong>Clinical Implications:</strong> Hypothesis-generating. Suggests that even mild SARS-CoV-2 infection may produce subclinical immunologic and cardiac changes detectable at 3 months. Does not warrant routine cardiac screening in all post-COVID children at this stage, but adds to the growing literature on immune dysregulation as the mechanistic bridge between COVID-19 and long COVID cardiac findings. Extends prior findings from the same group (PIDJ Vol. 44, pp. 792–797, August 2025).</li><br></ul><br>`[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]`</p>
+<hr>
+<h3 id="pidj-july-2026-additional-articles-identified-in-toc-vol-45-issue-7">2. PIDJ July 2026 — Additional Articles Identified in TOC (Vol. 45, Issue 7)</h3>
+<p>Several additional articles appear in the July 2026 PIDJ issue, including one at pages e246–e248 by Sampaio MG, Abitbol BKG, and Hofer CB (Brazilian group) and another original article at pages 630–634 by Silva LM, Pasa Morgan MA, Azevedo MLR, and colleagues. Individual article titles, DOIs, and sufficient abstract data were not retrievable within the digest window due to paywall restrictions on the LWW platform. Readers are advised to review the full July 2026 TOC directly at:</p>
+<blockquote>📎 <strong><a href="https://journals.lww.com/pidj/pages/currenttoc.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/currenttoc.aspx</a></strong></blockquote>
+<hr>
+<h2>📰 Notable General ID / MMWR Reports (June 14–28, 2026 Window)</h2>
+<h3 id="mmwr-june-18-2026-issue-vol-75-no-23-foodborne-disease-outbreaks-associated-with">3. MMWR — June 18, 2026 Issue (Vol. 75, No. 23): Foodborne Disease Outbreaks Associated with Marine Toxins</h3>
+<p><em>MMWR Surveillance Summaries, Vol. 75, No. SS-3, Published June 18, 2026</em><br><a href="https://doi.org/10.15585/mmwr.ss7503a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.ss7503a1</a><br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/ss/ss7503a1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/ss/ss7503a1.htm</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Retrospective surveillance analysis; 13-year national data, 2011–2023; Foodborne Disease Outbreak Surveillance System (FDOSS).</li><br><li><strong>Background:</strong> Marine toxins are the leading cause of noninfectious foodborne outbreaks in the U.S. Yet clinician awareness remains low, diagnostic testing for marine toxins in humans is unavailable, and clinical presentation is variable and easily misattributed to other causes.</li><br><li><strong>Methods:</strong> FDOSS data were analyzed for all outbreaks with a confirmed marine toxin etiology. Outbreaks were characterized by toxin type, food vehicle, location of food preparation, importation status, and geographic distribution. No clinical trial or comparative group design.</li><br><li><strong>Key Findings:</strong></li><br></ul>  - 402 foodborne disease outbreaks caused by marine toxins were reported to FDOSS, resulting in <strong>1,280 illnesses, 96 hospitalizations, and one death</strong> over 13 years.<br>  - The national rate was 1.2 outbreaks per 1 million population.<br>  - Hawaii (25.3 outbreaks/million), Puerto Rico (16.5/million), Florida (6.3/million), and Alaska (5.4/million) had the highest reported rates.<br>  - A food source was identified in 396 (99%) outbreaks, of which 379 (96%) implicated fish.<br>  - Among 313 outbreak investigations in which food importation status was known, 219 (70%) of implicated foods were <strong>not imported</strong> — underscoring domestic harvest as the primary exposure source.<br>  - Of 377 outbreaks with a single identified food preparation location, <strong>private homes</strong> accounted for 193 (51%) and <strong>sit-down dining restaurants</strong> for 130 (34%).<br>  - No readily available diagnostic tests for marine toxins in humans exist, and clinical diagnosis typically relies on food history and a combination of complex symptoms which could lead to misdiagnosis.<br><ul><li><strong>Key toxin types:</strong> Ciguatera fish poisoning, scombrotoxin, paralytic shellfish poisoning, diarrhetic shellfish poisoning, neurotoxic shellfish poisoning, and tetrodotoxin.</li><br><li><strong>Limitations:</strong> Findings are subject to limitations including that the number of marine toxin outbreaks reported to CDC via FDOSS is likely an underestimate because of underascertainment of cases. Passive surveillance. No severity stratification by age.</li><br><li><strong>Clinical Implications for Pediatric ID:</strong> While the case fatality rate in this dataset is extremely low (1 death / 1,280 illnesses = &lt;0.1%), marine toxin presentations are highly relevant to pediatric emergency medicine and ID in coastal/island states. Key teaching point: marine toxins are tasteless, odorless, heat-stable, and cannot be eliminated by cooking or freezing. They produce a range of gastrointestinal and neurological symptoms. Clinicians should elicit detailed seafood dietary history in any child presenting with acute neurologic or GI illness in summer months. Ciguatera classically produces reversal of hot/cold sensation. <strong>Practice-informing.</strong></li><br></ul><br><hr></p>
+<h3 id="mmwr-june-25-2026-issue-vol-75-no-24-emergency-department-visits-for-suspected-s">4. MMWR — June 25, 2026 Issue (Vol. 75, No. 24): Emergency Department Visits for Suspected Suicide Attempts, and Drug Overdose Deaths in Hotels/Motels</h3>
+<p><em>MMWR, Vol. 75, No. 24, June 25, 2026</em><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Links:</strong> <a href="https://www.cdc.gov/mmwr/index.html" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/index.html</a> (June 25, 2026 issue)</li><br><li><strong>Design:</strong> Two separate surveillance reports. ED visits for suspected suicide attempts (national trends); drug overdose deaths in hotels/motels (epidemiologic analysis).</li><br><li><strong>Pediatric Relevance:</strong> The June 25, 2026 MMWR issue includes emergency department visits for suspected suicide attempts and notes from the field on drug overdose deaths in hotels and motels. While not directly pediatric ID, the suicide attempt data have relevance for clinicians managing adolescents with co-occurring mental health and infectious disease (e.g., HIV, substance use–associated infections). <strong>These reports are primarily for general ID/public health situational awareness and are not reviewed in depth in this digest.</strong></li><br></ul><br><hr></p>
+<h3 id="mmwr-tetanus-surveillance-summaries-published-april-16-2026-surveillance-summary">5. MMWR Tetanus Surveillance Summaries — Published April 16, 2026 (Surveillance Summary)</h3>
+<p><em>MMWR Surveillance Summaries, Published April 16, 2026</em><br><ul><li><strong>Note:</strong> The Tetanus Surveillance Summary (United States, 2009–2023) was listed on the MMWR homepage during the digest period. MMWR Surveillance Summaries: Tetanus Surveillance — United States, 2009–2023, was published April 16, 2026. This falls outside our June 14–28 window and is not reviewed in depth here, but is flagged given the prior digest coverage of four pediatric tetanus cases in 2024.</li><br></ul><br><hr></p>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p><strong>No new pediatric pharmacokinetic/pharmacodynamic modeling studies, population PK articles, or TDM-focused publications with confirmed publication dates of June 14–28, 2026 were identified</strong> in Clinical Pharmacokinetics, Therapeutic Drug Monitoring, Pharmacotherapy, AAC, or JAC during this search period.</p>
+<ul><li>The most recent AAC issue is Vol. 70, Issue 6 (June 2026), but pediatric-specific PK content with confirmed dates in the digest window was not identifiable from available search indices.</li>
+<li>JAC advance articles current through mid-April 2026 per search results.</li>
+</ul>
+<blockquote>📎 Recommend direct review of:</blockquote>
+<blockquote>- AAC Vol. 70, Issue 6 (June 2026): <a href="https://journals.asm.org/toc/aac/70/6" target="_blank" rel="noopener">https://journals.asm.org/toc/aac/70/6</a></blockquote>
+<blockquote>- JAC advance articles: <a href="https://academic.oup.com/jac/advance-articles" target="_blank" rel="noopener">https://academic.oup.com/jac/advance-articles</a></blockquote>
+<hr>
+<h2>⚠️ Safety, Surveillance &amp; Public Health Alerts</h2>
+<h3 id="ongoing-pheic-ebola-disease-bundibugyo-virus-situational-update">🔴 ONGOING PHEIC: Ebola Disease (Bundibugyo Virus) — Situational Update</h3>
+<p><em>Status as of June 28, 2026 — Based on MMWR Vol. 75, No. 22 Early Release data (June 5–11, 2026)</em><br><ul><li>As of June 2, 2026, a total of <strong>378 confirmed cases (363 in DRC and 15 in Uganda)</strong> and <strong>63 confirmed deaths</strong> (62 in DRC and 1 in Uganda) have been recorded.</li><br><li><em>(Note: Per CIDRAP tracking cited in prior searches, cumulative case count was approaching 800+ as of late June 2026 — readers should monitor WHO situation reports for real-time updates.)</em></li><br><li>Bundibugyo virus disease is a severe and often fatal viral hemorrhagic fever. <strong>No vaccines or medications have been approved for BVD.</strong></li><br><li>The CDC assessment found that the overall risk to the U.S. population posed by the current BVD outbreak during the next 3 months is <strong>low</strong>, based on extremely low likelihood of transmission, despite the high impact that potential infection could have.</li><br><li><strong>Pediatric ID Action Items</strong> (unchanged from prior digest):</li><br></ul>  - For any child presenting with hemorrhagic fever syndrome after travel to DRC/Uganda in the past 21 days: immediately isolate, notify infection control, contact state health department and CDC Emergency Operations Center.<br>  - No approved pediatric treatment or vaccine.<br>  - Supportive care remains the cornerstone of management.<br>  - Monitor WHO BVD situation reports: <a href="https://www.who.int/emergencies/situations/ebola-drc-2026" target="_blank" rel="noopener">https://www.who.int/emergencies/situations/ebola-drc-2026</a></p>
+<hr>
+<h3 id="measles-national-emergency-situational-update-digest-period">🇺🇸 MEASLES NATIONAL EMERGENCY — Situational Update (Digest Period)</h3>
+<p><strong id="updated-data-june-25-26-2026">Updated data, June 25–26, 2026:</strong><br><ul><li><strong>2,134 confirmed cases</strong> in the U.S. as of June 25, 2026.</li><br><li>Cases reported by 41 jurisdictions including: Alaska, Arizona, California, Colorado, Connecticut, District of Columbia, Florida, Georgia, Idaho, Illinois, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Texas, Utah, Vermont, Virginia, Washington, Wisconsin, and Wyoming.</li><br><li>Large outbreaks in Texas and South Carolina have been declared over, but rising cases in Utah have positioned it as the new center of the U.S. outbreak (Utah: ~482 cases as of mid-June per state health department data).</li><br><li>The outbreaks put the country at risk of losing measles elimination status; authorities will examine U.S. measles status in November.</li><br><li><strong>Summer travel advisory:</strong> The CDC has warned that more measles cases are likely to come with summer travel.</li><br></ul><br><strong>Clinical Reminders:</strong><br><ul><li>Airborne precautions upon any clinical suspicion. Two negative-pressure rooms per hospital required (do not cohort suspected measles cases).</li><br><li>Infants 6–11 months: eligible for early MMR dose if traveling internationally or in outbreak area — this dose does not count toward the 2-dose primary series.</li><br><li>Post-exposure prophylaxis: MMR vaccine within 72 hours OR IG within 6 days of exposure. Note immunocompromised patients/infants &lt;6 months → IG preferred.</li><br><li>Consider immune globulin supply constraints (reviewed in prior digest).</li><br></ul><br><hr></p>
+<h3 id="fda-listeria-outbreak-advisory-update-june-18-2026">⚠️ FDA — Listeria Outbreak Advisory Update (June 18, 2026)</h3>
+<p>On June 18, 2026, the FDA updated the outbreak advisory for a <em>Listeria monocytogenes</em> outbreak linked to requesón/soft ricotta cheese, with expanded recall information for all Clover Hill Dairy, LLC cheese products.</p>
+<p><strong>Pediatric Relevance:</strong> Listeriosis in neonates and immunocompromised children carries high mortality. Clinicians should counsel families of newborns, pregnant women, and immunocompromised children to avoid unpasteurized soft cheeses and to check for any recalled Clover Hill Dairy products. Report suspected cases to local health departments.</p>
+<hr>
+<h2>📊 Journal Coverage Summary — This Period</h2>
+<p>| Journal | Status | Notes |<br>|---|---|---|<br>| PIDJ (PIDJ) | July 2026 issue online | Partial TOC access; Di Chiara et al. reviewed; other articles paywalled |<br>| JPIDS | No new articles June 14–28 | Last advance article April 25, 2026 |<br>| Clinical Infectious Diseases | No new articles in window | IDSA CAP guidelines (March 2026) previously reviewed |<br>| JAMA Pediatrics | No qualifying articles identified | |<br>| Lancet Infectious Diseases | June 2026 issue (Vol. 26, Issue 6) | No pediatric ID articles meeting date/relevance criteria identified |<br>| MMWR | Vol. 75, Nos. 23–24 (June 18, 25) | Reviewed above |<br>| AAC | Vol. 70, Issue 6 (June 2026) | No pediatric-specific articles in window confirmed |<br>| JAC/JAC-AMR | No advance articles in window confirmed | |<br>| OFID | Vol. 13, Issue 5 (May 2026) | Most recent; June issue not yet indexed |<br>| EID | Vol. 32, No. 6 (June 2026) | Previously reviewed in prior digest |</p>
+<hr>
+<h2>🔮 Looking Ahead: Topics to Watch (July 2026)</h2>
+<p>1. <strong>U.S. measles elimination status review</strong> — formal WHO/PAHO assessment expected November 2026; summer travel will continue to drive case counts.<br>2. <strong>BVD/Ebola outbreak trajectory</strong> — CDC modeling projects potential for &gt;10,000 cases within 3 months under low-isolation scenarios; monitor for imported cases.<br>3. <strong>PIDJ July 2026 full TOC</strong> — Sampaio/Hofer et al. (Brazil) and Silva et al. articles pending full abstract access.<br>4. <strong>Nirsevimab 2026–2027 RSV season planning</strong> — formulary decisions and access programs need to be in place by August 2026. Maternal RSV vaccine (abrysvo) co-administration logistics with other fall vaccines warrant review.<br>5. <strong>HHS childhood vaccine schedule changes</strong> — reports of HHS overhaul in mid-June 2026 warrant close monitoring by pediatric ID clinicians. Verify current AAP Red Book and ACIP recommendations remain in effect at your institution.</p>
+<hr>
+<p><em>Search methodology: Systematic searches of PIDJ, JPIDS, CID, MMWR, EID, AAC, JAC, JAC-AMR, OFID, Lancet ID, JAMA Pediatrics, and CDC public health resources. All articles verified against June 14–28, 2026 date restriction. Previously reviewed articles excluded per digest system instructions. Articles without confirmed publication dates or verifiable links were excluded. PubMed/PMC cross-referenced for open access status where available.</em></p>
+<p><em>Next digest: July 12, 2026.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    September 20 - October 04, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated October 04, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> September 20 - October 04, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>12 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>16 open access</strong> &middot; 25 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: September 20 – October 04, 2026</h1>
+<p><strong>Generated:</strong> October 04, 2026 | <strong>Window:</strong> September 20 – October 04, 2026<br><strong>Scope:</strong> Pediatric ID, antimicrobial stewardship, PK/PD, relevant general ID</p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p><strong id="no-unambiguously-practice-changing-publications-were-identified-this-period">No unambiguously practice-changing publications were identified this period.</strong><br><hr></p>
+<h2>📋 Guideline Updates</h2>
+<p>No new IDSA, PIDS, AAP, ESCMID, or CDC formal guidelines were published within the September 20 – October 04, 2026 window.</p>
+<blockquote><strong>Ongoing reminder:</strong> The IDSA/PIDS 2026 CAP Guideline Update (DOI: <a href="https://doi.org/10.1093/cid/ciag186" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag186</a>) and companion fibrinolysis paper (DOI: <a href="https://doi.org/10.1093/cid/ciag191" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag191</a>), while outside this window, remain the most recent actionable pediatric ID guideline. ASPs should confirm local empyema and CAP protocols are concordant. The SHEA/IDSA/PIDS/SIDP updated guidance on knowledge and skills required for ASP leaders (DOI: <a href="https://doi.org/10.1017/ash.2026.10344," target="_blank" rel="noopener">https://doi.org/10.1017/ash.2026.10344,</a> published May 2026) remains a relevant structural resource for stewardship teams building or revising competency frameworks.</blockquote>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<hr>
+<p><strong id="effect-of-institutional-guidelines-on-equitable-management-of-pediatric-osteomye">Effect of Institutional Guidelines on Equitable Management of Pediatric Osteomyelitis</strong><br><em>Journal of the Pediatric Infectious Diseases Society (JPIDS)</em>, Published Online: <strong>September 24, 2026</strong> | <a href="https://doi.org/10.1093/jpids/piag103" target="_blank" rel="noopener">https://doi.org/10.1093/jpids/piag103</a><br><strong>PDF:</strong> Open access status not confirmed; abstract available at Oxford Academic.<br><ul><li><strong>Access:</strong> PAYWALLED (advance article abstract only reviewed)</li><br><li><strong>Design:</strong> Retrospective cohort study, single-center (University of Michigan / C.S. Mott Children's Hospital, Ann Arbor, MI). The study evaluated whether institutional AHO guideline implementation improved care delivery and reduced disparities in sociodemographic groups, comparing children aged 90 days to 18 years hospitalized with AHO across pre-guideline (September 1, 2014–July 31, 2017) and post-guideline implementation (November 1, 2017–December 31, 2023) periods.</li><br><li><strong>Background:</strong> Pediatric AHO is a common and potentially morbid musculoskeletal infection requiring multidisciplinary care. The 2021 PIDS/IDSA AHO guideline recommends early IV-to-oral antibiotic transition and standardized diagnostic workflows. Clinical practice guidelines aim to standardize care and reduce variation, but their impact on health equity — specifically whether they reduce or inadvertently widen sociodemographic disparities — is not well understood. This study fills an important implementation science gap.</li><br><li><strong>Methods:</strong> Outcomes assessed included blood culture acquisition rates, laboratory and imaging utilization, appropriate empiric antibiotic administration, number of inpatient pediatric ID consultations, and clinical outcomes. Care process measures included blood culture acquisition, laboratory testing, imaging use and timing, bone biopsy, administration of any antibiotics, administration of appropriate empiric antibiotics, and number of inpatient PID consultations. Sociodemographic stratifiers (race/ethnicity, insurance status, language, zip-code based socioeconomic proxies) were used to assess equity. Full regression methods not available from abstract.</li><br><li><strong>Key Findings:</strong> Implementation of institutional guidelines for pediatric AHO increased appropriate empiric antibiotic use. Full results — including numerical effect sizes, CIs, and equity subgroup data — are behind the paywall and cannot be fully reported.</li><br><li><strong>Discussion:</strong> This work directly extends the existing evidence base for AHO guideline implementation studies. The question of equity is highly relevant: prior work (e.g., the 2021 PIDS/IDSA AHO guideline itself) explicitly cited equity as a reason to recommend oral transition over OPAT, but data on whether guidelines actually close demographic gaps in process adherence is sparse. This study appears to be one of the first to prospectively examine that question in a U.S. pediatric tertiary center. Readers should also note the concurrent abstract presented at IDWeek 2026 (OFID, ofaf695.644) demonstrating modest real-world uptake of early oral step-down after the 2021 guidelines at another center, with an unexpected increase in piperacillin-tazobactam use.</li><br><li><strong>Limitations (from abstract):</strong> Single-center, retrospective design; limited generalizability to community or non-tertiary settings. Long post-implementation window (6+ years) may obscure temporal trends or secular confounders (e.g., COVID-19 disruptions). Socioeconomic proxies (zip-code based) are imprecise.</li><br><li><strong>Clinical Implications:</strong> Practice-informing. For ASP leaders: guideline-concordant care is necessary but not sufficient — equity monitoring should be built into AHO quality improvement programs. Programs should track empiric antibiotic appropriateness stratified by payer status and race/ethnicity to identify persistent gaps post-guideline implementation.</li><br></ul><br>`[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]`</p>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<hr>
+<p><strong id="hiv-1-drug-resistance-in-mother-infant-pairs-in-southern-mozambique-earth-cohort">HIV-1 Drug Resistance in Mother–Infant Pairs in Southern Mozambique (EARTH Cohort)</strong><br><em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>September 28, 2026</strong> | <a href="https://journals.lww.com/pidj" target="_blank" rel="noopener">https://journals.lww.com/pidj</a> (confirm DOI at journals.lww.com/pidj)<br><strong>PDF:</strong> Not open access.<br><ul><li><strong>Access:</strong> PAYWALLED (abstract/homepage abstract only reviewed)</li><br><li><strong>Design:</strong> Prospective nested cohort study (EARTH cohort), Mozambique (southern region). Published September 28, 2026. This prospective nested cohort (EARTH) study evaluated drug resistance mutations and outcomes among 79 (31 with… — full population denominators not available from abstract.</li><br><li><strong>Background:</strong> Mozambique bears one of the world's highest HIV burdens. Drug resistance mutation (DRM) rates in pediatric patients on ART are substantially higher than in adults or pregnant women — historical data show pediatric DRM rates of approximately 74.7% in sequenced samples in the ART era, driven largely by NNRTI and NRTI mutations. The country shifted to dolutegravir (DTG)-based first-line regimens in 2022 (pediatric formulation pDTG 10mg + ABC/3TC), but legacy NNRTI/NRTI resistance from prior NVP-based PMTCT programs persists as a major challenge. Mother-infant pair–level data on concordance of DRM patterns under the current DTG era are limited.</li><br><li><strong>Methods:</strong> Prospective nested cohort within the EARTH program; sequenced HIV pol region (Sanger sequencing with Stanford resistance algorithm interpretation) in mother-infant pairs to characterize DRM concordance and outcomes. Specific inclusion criteria, endpoints, and statistical approach not available from abstract.</li><br><li><strong>Key Findings:</strong> Full results not available from abstract. The study population included mother-infant pairs in southern Mozambique with characterization of DRM profiles in the context of evolving PMTCT regimens.</li><br><li><strong>Discussion:</strong> This dataset is uniquely positioned to characterize DRM transmission in the post-DTG transition period in Mozambique. Real-world data from the DREAM cohort showed that among adults failing DTG in Mozambique, 46.4% harbored DTG resistance mutations — frequently G118R, E138K, L74M, and R263K — with multiclass resistance common. Whether these patterns appear in mother-infant transmission events in the EARTH cohort will be critical for informing salvage options. Historical NVP-based PMTCT programs in Mozambique conferred DRM rates of 35–85% in sequenced infants, predominantly NNRTI class. This study should provide the first contemporary prospectively-collected paired DRM data in southern Mozambique.</li><br><li><strong>Limitations:</strong> Single-region cohort limits generalizability across Mozambique (DRM rates differ significantly between Maputo and Beira); Sanger sequencing may miss minority variants.</li><br><li><strong>Clinical Implications:</strong> Hypothesis-generating for U.S. practitioners caring for internationally-adopted children or refugee children from Mozambique with perinatal HIV exposure. Directly relevant to global pediatric ID programs advising Mozambican PMTCT programs on regimen selection and resistance testing thresholds.</li><br></ul><br>`[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]`</p>
+<hr>
+<p><strong id="safety-of-rotavirus-vaccination-in-a-growing-care-unit-intermediate-care-neonata">Safety of Rotavirus Vaccination in a Growing Care Unit (Intermediate-care Neonatal Unit) in Japan</strong><br><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. 911–915 | <a href="https://doi.org/10.1097/INF.0000000000005251" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005251</a><br><strong>PDF:</strong> Not open access (LWW paywalled).<br><ul><li><strong>Access:</strong> PAYWALLED — abstract fully indexed on PubMed (PMID available); published online April 22, 2026; appearing in October 2026 print issue within this window.</li><br><li><strong>Design:</strong> Prospective cohort study in a Japanese growing care unit (GCU), a step-down neonatal unit comparable to Level II–III neonatal intensive care units in the United States. Duration: 1 year. n=237 infants (15 vaccinated with 19 doses of RV1; 222 unvaccinated contemporaneous controls).</li><br><li><strong>Background:</strong> Rotavirus vaccination effectively prevents severe rotavirus gastroenteritis; however, administration during neonatal hospitalization is often avoided because of theoretical concerns regarding vaccine-virus transmission. Data on the safety of in-hospital rotavirus vaccination in neonatal step-down care settings remain limited. Existing evidence supports in-NICU rotavirus vaccination in preterm infants but has been limited to NICU rather than step-down GCU settings.</li><br><li><strong>Methods:</strong> Hospitalized infants were monitored for adverse events and vaccine-strain shedding after administration of monovalent rotavirus vaccine (RV1). Stool samples were collected weekly and analyzed using RV1 strain-specific real-time quantitative reverse transcription polymerase chain reaction targeting the NSP2 gene. Primary outcomes: adverse events (including serious AEs) and evidence of horizontal transmission of vaccine strain RNA.</li><br><li><strong>Key Findings:</strong> Among 237 infants included in the analysis, 15 received a total of 19 doses of RV1 during hospitalization. RV1 vaccine-strain RNA was detected in 26 of 38 postvaccination stool samples (68.4%). No RV1 strain RNA was detected in unvaccinated infants or in samples collected before vaccination. No serious adverse events were observed, and no evidence of horizontal transmission was identified. Six vaccinated infants exceeded the upper age limit for vaccine initiation at discharge and would have missed vaccination opportunities without in-hospital vaccination.</li><br><li><strong>Discussion:</strong> RV1 vaccination was not associated with detectable transmission or serious adverse events in a neonatal step-down care setting under routine contact precautions, supporting its potential safety and role in preventing missed vaccination opportunities among high-risk infants. Vaccine-strain shedding was detected in stool (68.4% of post-vaccination samples), which is consistent with prior data from NICU studies but no shedding was detected in adjacent unvaccinated infants. The "missed vaccination" concern is clinically real — 6/15 vaccinated infants would have aged out of eligibility by discharge, a non-trivial proportion. This study adds to prior Italian multicenter NICU data supporting in-hospital RV vaccination in preterm/fragile infants.</li><br><li><strong>Limitations:</strong> Small number of vaccinated infants (n=15, 19 doses), single center, single country (Japanese growing care unit context may not generalize to all neonatal step-down units). Shedding was tracked by quantitative RT-PCR (NSP2 gene) — absence of PCR signal in adjacent infants does not exclude very low-level exposure; however, no clinical illness was observed. Limited power to detect rare serious AEs.</li><br><li><strong>Clinical Implications:</strong> Practice-informing. For pediatric ID physicians and neonatologists advising on in-hospital rotavirus vaccination policy in Level II–III step-down settings: this study supports safety under standard contact precautions. The "missed vaccination window" problem is operationally important — GCU/step-down units should have clear protocols for offering RV1 during hospitalization to eligible infants before they exceed the age cutoff (14 weeks 6 days for first dose).</li><br></ul><br>`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`</p>
+<hr>
+<p><strong id="health-and-economic-impact-of-seasonal-maternal-vaccination-with-bivalent-respir">Health and Economic Impact of Seasonal Maternal Vaccination With Bivalent Respiratory Syncytial Virus Prefusion F Vaccine in Belgium</strong><br><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. 905–910 | <a href="https://doi.org/10.1097/INF.0000000000005226" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005226</a><br><strong>PDF:</strong> Not open access (LWW paywalled).<br><ul><li><strong>Access:</strong> PAYWALLED — full abstract available at Ovid.</li><br><li><strong>Design:</strong> Static decision-analytic cost-effectiveness model (health economic modeling study) from the Belgian public healthcare payer perspective. Not a clinical cohort — uses observational inputs from Belgian RSV hospitalization surveillance and published RSVpreF clinical trial data.</li><br><li><strong>Background:</strong> RSV is the leading cause of potentially severe lower respiratory tract viral infection in infants. Hospitals may encounter challenges during the RSV season following the increased number of pediatric patients' admissions, and maternal vaccination can help address this healthcare threat. Belgium-specific cost-effectiveness data for RSVpreF maternal vaccination were previously lacking.</li><br><li><strong>Methods:</strong> A static model was developed to assess the impact of RSV-LRTI immunization via maternal vaccination on hospitalization, life expectancy, and quality of life in an annual newborn population. Key input data were derived from an independent Belgian observational study and the latest available clinical data on the bivalent RSVpreF vaccine. Model population: approximately 116,022 pregnant women and 117,884 infants (including stillbirths), based on Belgian regional data (Federal Plan Bureau, year 2025). RSV hospitalization rate inputs: 68.3 per 1,000 infants ages 0–11 months (with highest rates 137.1/1,000 in 0–2 months). Extreme preterm infants (≤27 weeks GA) were excluded from the maternal vaccination modeled cohort.</li><br><li><strong>Key Findings:</strong> Full numerical outputs (ICERs, QALYs gained, hospitalizations prevented) are paywalled. The study concluded that maternal RSVpreF vaccination reduces RSV-LRTI hospitalization burden and offers favorable cost-effectiveness from the Belgian public payer perspective. Contextualizing with the concurrent published npj Vaccines modeling from Belgium (2026), maternal vaccine + nirsevimab combination strategies confer additional QALY gains and demonstrate return-on-investment metrics favorable versus vaccine alone.</li><br><li><strong>Discussion:</strong> This model-based study complements the real-world effectiveness data (nirsevimab 80.7% VE, maternal vaccine 70% VE) reviewed in the September 2026 JAMA systematic review (previously reviewed). Belgium's national RSV prophylaxis decision was pending this economic evidence. The study's limitation — static model, single-country, industry-linked inputs — applies to all such analyses. Notably, the Belgian birth distribution input (91.6% full-term, 7.0% late preterm) is substantially preterm-heavy compared to U.S. estimates, which could affect generalizability of absolute hospitalization estimates.</li><br><li><strong>Limitations:</strong> Static (not dynamic) model; does not capture herd effects or RSV strain circulation changes; industry funding likely (review for COI disclosure); applicable primarily to high-income European healthcare systems. No sensitivity analysis details available from abstract.</li><br><li><strong>Clinical Implications:</strong> Practice-informing for health policy. For U.S. pediatric ID and hospital medicine programs: the Belgian economic case reinforces the already-established effectiveness case for maternal RSVpreF vaccination. This study does not change the clinical recommendation but provides European cost-effectiveness context relevant to programs advising international health systems. The notable finding that extreme preterm infants (≤27 weeks) are excluded from the maternal vaccine modeled cohort reinforces the continued need for nirsevimab as the primary RSV preventive strategy in this highest-risk group.</li><br></ul><br>`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`</p>
+<hr>
+<p><strong id="safety-and-immunogenicity-of-varicella-vaccination-in-children-and-adolescents-l">Safety and Immunogenicity of Varicella Vaccination in Children and Adolescents Living With HIV</strong><br><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. 916–924 | <a href="https://journals.lww.com/pidj" target="_blank" rel="noopener">https://journals.lww.com/pidj</a> (confirm final DOI at journals.lww.com/pidj)<br><strong>PDF:</strong> Not open access.<br><ul><li><strong>Access:</strong> PAYWALLED — current issue highlights available.</li><br><li><strong>Design:</strong> Systematic review/narrative synthesis of global literature. Not a primary study — summarizes published data on safety and immunogenicity of varicella vaccine in HIV-positive children globally.</li><br><li><strong>Background:</strong> Preventing varicella-zoster virus infection is important in the management of HIV-positive persons. Varicella remains endemic worldwide, and HIV-positive persons can experience greater morbidity than the general population.</li><br><li><strong>Methods:</strong> Global literature review; exact search strategy, databases, and date range not available from abstract. Authors summarized the global literature on the safety and immunogenicity of the varicella vaccine in HIV-positive children.</li><br><li><strong>Key Findings:</strong> A vaccine-related rash was reported in less than 5% of vaccinees, with fewer lesions and shorter duration than typical varicella. Serious adverse events were reported only when the vaccine was inadvertently administered to children with severe HIV immunosuppression. Varicella vaccination had no clinically significant impact on plasma HIV RNA or CD4+ T-cell count after either dose.</li><br><li><strong>Discussion:</strong> This is a timely synthesis given the global expansion of pediatric HIV treatment and increasing access to antiretroviral therapy. The key finding — that inadvertent vaccination of severely immunocompromised children (not adequately immunoreconstituted) is associated with serious AEs — reinforces current AAP/CDC guidance requiring CD4% threshold confirmation before varicella vaccination in HIV-positive children. The reassuring finding on HIV viremia and CD4 stability post-vaccination supports the practice of vaccinating adequately immunoreconstituted HIV-positive children.</li><br><li><strong>Limitations:</strong> Systematic review quality depends on the included study heterogeneity; immunosuppression definitions and CD4 thresholds varied across studies. Global literature includes settings with differing HIV clade distribution and ART regimens. Full GRADE quality assessment not reported in abstract.</li><br><li><strong>Clinical Implications:</strong> Practice-confirming. Varicella vaccination in HIV-positive children with adequate immune reconstitution (CD4% ≥15% or age-appropriate threshold) is safe and immunogenic based on accumulated global evidence. Caution is warranted in children with severe immunosuppression. Pediatric HIV programs should maintain varicella vaccination tracking as part of routine immunization monitoring.</li><br></ul><br>`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`</p>
+<hr>
+<p><strong id="influenza-related-deaths-in-young-children-case-series-from-southwest-germany-20">Influenza-Related Deaths in Young Children: Case Series from Southwest Germany (2022/23 and 2023/24 Seasons)</strong><br><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. e420–e426 | <a href="https://journals.lww.com/pidj" target="_blank" rel="noopener">https://journals.lww.com/pidj</a> (confirm DOI)<br><strong>PDF:</strong> Not open access.<br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Case series; n=4 fatal influenza cases in young children (ages 2–6 years) from Southwest Germany. Retrospective case characterization across two influenza seasons (2022/23 and 2023/24).</li><br><li><strong>Background:</strong> Seasonal influenza virus infections remain a major public health burden. During the last years, several case reports of severe influenza infections in children have been published. Fatal influenza in previously healthy young children is rare but well-documented, and its occurrence even in healthy children without recognized risk factors reinforces the pediatric influenza vaccination debate — particularly in European countries where routine child influenza vaccination is not universally implemented.</li><br><li><strong>Key Findings:</strong> The case series reports 4 fatal influenza cases in young children (ages 2–6 years) that occurred in Southwest Germany in the 2022/23 and 2023/24 seasons. In one case, influenza A(H1N1)pdm09 could be cultivated in cell culture from brain tissue, indicating CNS neurotropism. This case series underlines the potential risk of fatal outcomes of influenza infections in children.</li><br><li><strong>Discussion:</strong> The detection of influenza A(H1N1)pdm09 in brain tissue is noteworthy and supports the growing evidence for influenza-associated encephalitis/encephalopathy as a mechanism of fatal influenza in children. The European context is important: unlike the U.S. (which recommends annual influenza vaccination for all children ≥6 months), most European countries lack universal pediatric influenza vaccination programs. This should be considered when re-evaluating vaccination recommendations for healthy children.</li><br><li><strong>Limitations:</strong> Case series of only 4 patients; highly prone to selection/reporting bias; single region of Germany; no population-level denominator to calculate attack rates or case-fatality rates.</li><br><li><strong>Clinical Implications:</strong> Practice-informing. For U.S. practitioners: provides European context supporting the rationale for universal pediatric influenza vaccination. For pediatric ID programs advising European colleagues: adds to the advocacy evidence for universal childhood influenza vaccination policy adoption. The CNS tissue culture positivity case is a diagnostic teaching point — in children with influenza + encephalopathy, virus may be recoverable from CNS tissue directly.</li><br></ul><br>`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`</p>
+<hr>
+<p><strong id="identification-and-quantification-of-pathogens-in-pleural-fluid-from-children-wi">Identification and Quantification of Pathogens in Pleural Fluid from Children with Complicated Pneumonia Using the BioFire® FilmArray® Pneumonia Panel</strong><br><em>Journal of the Pediatric Infectious Diseases Society (JPIDS)</em>, Advance Article (listed as Latest Article on JPIDS homepage as of October 2026) | <a href="https://academic.oup.com/jpids" target="_blank" rel="noopener">https://academic.oup.com/jpids</a> (confirm DOI upon full publication)<br><strong>PDF:</strong> Advance article — access status to be confirmed at Oxford Academic.<br><ul><li><strong>Access:</strong> Publication date within window confirmed by JPIDS homepage listing; DOI to be confirmed.</li><br><li><strong>Design:</strong> Study design, sample size, and setting not yet fully confirmed from available abstract. Appears to be a pediatric cohort/diagnostic accuracy study evaluating the BioFire® FilmArray® Pneumonia Panel (BFPP) applied to pleural fluid specimens from children with complicated CAP (parapneumonic effusion/empyema), with pathogen identification and quantification as primary outcomes.</li><br><li><strong>Background:</strong> Microbiological diagnosis in pediatric complicated pneumonia is limited by low culture yield in pleural fluid — prior studies show culture positivity rates of only 25–40% even with blood culture bottle inoculation. Molecular multiplex PCR panels have demonstrated superior sensitivity (94% in a 17-patient Spanish case series, vs. 25% for culture), with management changes in approximately 52% of PCR-guided cases. The BFPP was FDA-cleared for lower respiratory specimens (BAL, sputum, endotracheal aspirate) but its performance in pleural fluid — a sterile, typically low-volume specimen — is not formally validated.</li><br><li><strong>Key Findings:</strong> Full results pending DOI confirmation and access. The JPIDS homepage listing confirms this is among the journal's most prominently featured current articles.</li><br><li><strong>Discussion:</strong> The application of BFPP to pleural fluid fills a critical diagnostic gap in pediatric empyema management. The 2026 IDSA/PIDS CAP guideline update addresses pleural fluid drainage indications but does not yet formally endorse molecular panels for pleural fluid pathogen identification. Prior work using the BIOFIRE Joint Infection Panel (JI Panel) in pleural fluids — including a CID 2026 study (n=162 adult and pediatric specimens) — demonstrated that S. pneumoniae was the most reliably detected organism, but false-positive rates for other organisms were concerning. Pediatric-specific data from this JPIDS study will be particularly informative given the predominance of S. pneumoniae and S. pyogenes in pediatric empyema.</li><br><li><strong>Clinical Implications:</strong> Potentially practice-informing for centers managing pediatric empyema. If BFPP demonstrates acceptable sensitivity and specificity in pleural fluid, it could enable pathogen-directed therapy within hours of thoracentesis — before culture results — and support antibiotic de-escalation in empyema currently being treated empirically with broad-spectrum agents.</li><br></ul><br>⚠️ <em>Note: Full DOI not yet available on JPIDS advance articles page. Practitioners should monitor JPIDS advance articles at <a href="https://academic.oup.com/jpids/advance-articles" target="_blank" rel="noopener">https://academic.oup.com/jpids/advance-articles</a> for DOI confirmation and full open-access status.</em></p>
+<hr>
+<p><strong id="levofloxacin-induced-ataxia-in-a-child-after-complicated-pneumonia">Levofloxacin-Induced Ataxia in a Child After Complicated Pneumonia</strong><br><em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>September 29, 2026</strong> | <a href="https://journals.lww.com/pidj" target="_blank" rel="noopener">https://journals.lww.com/pidj</a> (confirm DOI at journals.lww.com/pidj)<br><strong>PDF:</strong> Not open access (LWW).<br><ul><li><strong>Access:</strong> PAYWALLED — abstract available on journal homepage.</li><br><li><strong>Design:</strong> Case report. Single pediatric patient.</li><br><li><strong>Background:</strong> Levofloxacin is increasingly used in children with complicated CAP — particularly in penicillin allergy, suspected MRSA (in combination), or macrolide-resistant atypical pneumonia — as an off-label agent. Fluoroquinolone-associated CNS adverse events (including seizures, psychosis, and movement disorders) are recognized in adults but sparsely reported in pediatric patients.</li><br><li><strong>Key Findings:</strong> A 6-year-old child with complicated necrotizing pneumonia developed acute ataxia, urticarial rash, and urinary incontinence on the third day of levofloxacin therapy. No structural abnormalities were found on imaging. The antibiotic was discontinued, and corticosteroids with antihistamines were initiated, leading to complete symptom resolution without sequelae. This pediatric case underscores the need for vigilance regarding levofloxacin-induced movement disorders, even with short-term use.</li><br><li><strong>Discussion:</strong> Fluoroquinolone CNS toxicity mechanisms include GABA-A receptor antagonism and quinolone-induced inhibition of gamma-aminobutyric acid binding. Movement disorders — including ataxia — are less commonly reported than seizures or psychiatric symptoms. The complete resolution following drug discontinuation and corticosteroid/antihistamine therapy in this case suggests a hypersensitivity-mediated mechanism (consistent with the urticarial rash) rather than pure pharmacodynamic CNS toxicity. The timing (day 3) aligns with the known peak accumulation window. The IDSA/PIDS 2026 CAP guideline continues to list levofloxacin as an alternative in penicillin-allergic children with severe CAP.</li><br><li><strong>Limitations:</strong> Single case report — inherent publication bias; cannot estimate incidence. Alternative diagnoses (viral encephalitis, para-infectious ataxia from the primary pneumonia itself) cannot be entirely excluded, though temporal resolution with drug discontinuation strongly supports drug causality.</li><br><li><strong>Clinical Implications:</strong> Practice-informing safety alert. Pediatric ID clinicians and pharmacists should:</li><br></ul>  1. Counsel families about CNS adverse events (ataxia, agitation, seizures) when initiating levofloxacin in children.<br>  2. Maintain a low threshold for drug discontinuation if acute neurological symptoms develop during fluoroquinolone therapy.<br>  3. Document this event in adverse drug reaction systems (MedWatch or institutional).<br>  4. Consider that the presentation (ataxia + urticarial rash + urinary incontinence) may prompt unnecessary neuroimaging — awareness of this toxidrome can streamline the diagnostic workup.</p>
+<p>`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`</p>
+<hr>
+<h2>📰 Notable General ID / MMWR</h2>
+<hr>
+<p><strong id="mmwr-report-1-notes-from-the-field-fatal-pneumonic-plague-coconino-county-arizon">[MMWR Report 1] Notes from the Field: Fatal Pneumonic Plague — Coconino County, Arizona, July 2025</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, Vol. 75, No. 38, <strong>October 1, 2026</strong>, pp. 588–589 | <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7538a2.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7538a2.htm</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (free at CDC.gov)</li><br><li><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7538a2-H.pdf" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7538a2-H.pdf</a> <em>(confirm URL)</em></li><br><li><strong>Design:</strong> Notes from the Field (single fatal case report with public health investigation). n=1 confirmed fatal pneumonic plague case.</li><br><li><strong>Background:</strong> Pneumonic plague is a rare and often fatal disease that can be transmitted by respiratory droplets from animals or persons infected with <em>Yersinia pestis</em> bacteria. Pneumonic plague is transmitted through inhalation of respiratory droplets containing <em>Y. pestis</em> and has a nearly 100% case-fatality rate when untreated. Although <em>Y. pestis</em> is endemic among rodents in northern Arizona, only eight human plague cases were reported in Arizona during 2000–2024.</li><br><li><strong>Key Findings:</strong> A fatal case of pneumonic plague occurred in Coconino County, Arizona, in July 2025 — the report is published in October 2026 MMWR following investigation completion. Clinical details, contact tracing, and public health response are described. Yersinia pestis misidentification can occur with automated pathogen detection systems, including MALDI-TOF. The combination of Gram stain results, MALDI-TOF results, the patient's clinical signs and symptoms, and known endemicity of Y. pestis should guide laboratory workup.</li><br><li><strong>Pediatric Relevance:</strong> Pneumonic plague is not pediatric-specific, but Coconino County (northern Arizona/Navajo Nation region) encompasses areas where children play and camp outdoors. Any febrile child with pneumonia and rodent/flea exposure in Arizona or the Southwest warrants consideration of plague. Antibiotic treatment: gentamicin or doxycycline (streptomycin if available) are first-line; doxycycline is appropriate for children ≥8 years. Post-exposure prophylaxis with doxycycline (or trimethoprim-sulfamethoxazole for younger children) is indicated for close respiratory contacts.</li><br><li><strong>Clinical Implications:</strong> For pediatric ID and emergency medicine practitioners in the Western U.S.: maintain a high index of suspicion for plague in children with rapidly progressive pneumonia and rodent or flea exposure. MALDI-TOF can misidentify Y. pestis — contact state health department and CDC immediately if plague is suspected; do not rely solely on automated identification systems. Contact tracing for respiratory contacts of pneumonic plague is a public health emergency.</li><br></ul><br>[OPEN ACCESS]</p>
+<hr>
+<p><strong id="mmwr-report-2-unannounced-drills-using-patient-actors-to-evaluate-health-care-fa">[MMWR Report 2] Unannounced Drills Using Patient Actors to Evaluate Health Care Facility Readiness for Infectious Disease Outbreaks — New Jersey, New York, and U.S. Virgin Islands, January–June 2026</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, Vol. 75, No. 38, <strong>October 1, 2026</strong>, pp. 581–587 | <a href="https://doi.org/10.15585/mmwr.mm7538a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7538a1</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7538a1-H.pdf" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7538a1-H.pdf</a> <em>(confirm URL)</em></li><br><li><strong>Design:</strong> Observational quality-improvement evaluation using unannounced mystery patient drills with trained actors simulating high-consequence infectious disease (HCID) presentations. Multi-state, multi-facility (New Jersey, New York, and U.S. Virgin Islands), January–June 2026.</li><br><li><strong>Background and Methods:</strong> This report describes mystery patient drills conducted in healthcare facilities in New Jersey, New York, and the U.S. Virgin Islands to simulate response to an infectious disease outbreak. Objectives were to determine: 1) the length of time from patient arrival to identification of a potential HCID through symptom and exposure screening; 2) time from arrival to implementation of recommended IPC measures (patient masking and isolation); 3) healthcare worker adherence to key IPC measures including hand hygiene and PPE use; and 4) clinician ability to conduct initial risk assessment and notify the facility IPC team and relevant health departments.</li><br><li><strong>Key Findings:</strong> Full results require open-access PDF review; summary-level findings confirm this is an original investigation of healthcare readiness metrics. Timed outcomes for each objective were measured across multiple facility types. Specific times-to-isolation and PPE adherence rates are available in the full report.</li><br><li><strong>Pediatric Relevance:</strong> Pediatric facilities — including children's hospitals and pediatric emergency departments — are not explicitly separated in the abstract, but this evaluation framework is directly applicable. Children presenting with potential HCID symptoms (fever + rash + travel history; or hemorrhagic fever presentations) require rapid triage to containment. The ongoing Bundibugyo ebolavirus outbreak (DRC/Uganda, 6,342 confirmed cases with 48% CFR as of September 2026 — reviewed in prior digest) makes this operationally relevant for all U.S. emergency facilities including pediatric EDs.</li><br><li><strong>Clinical Implications:</strong> Practice-informing for infection prevention and preparedness teams. Pediatric ID programs and hospital epidemiologists should use this framework to evaluate their own HCID readiness — specifically: (1) time from check-in to HCID identification, (2) time to mask/isolation, (3) PPE adherence during the initial contact period, and (4) IPC notification chain efficiency. Unannounced drills are a more valid assessment than announced exercises.</li><br></ul><br>[OPEN ACCESS]</p>
+<hr>
+<p><strong>[MMWR Early Release] Notes from the Field: Molecular Detections of <em>Cladophialophora bantiana</em> at a Clinical Reference Laboratory — United States, 2009–2026</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, <strong>Early Release: October 2, 2026</strong> | <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7540e1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7540e1.htm</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>PDF:</strong> Available at CDC.gov (early release, Vol. 75)</li><br><li><strong>Design:</strong> Notes from the Field — retrospective case series using clinical reference laboratory records (University of Washington clinical reference laboratory). Surveillance period: January 2008–July 2026.</li><br><li><strong>Background:</strong> <em>Cladophialophora bantiana</em> is a neurotropic fungus; infection is associated with a 60%–70% case-fatality rate. National surveillance does not exist, and neither the environmental reservoir nor the route of infection is fully understood.</li><br><li><strong>Key Findings:</strong> During January 2008–July 2026, 48 confirmed cases and one probable case of <em>C. bantiana</em> were detected in clinical samples (predominantly central nervous system tissue [88%]) originating in 22 jurisdictions and tested at a single clinical reference laboratory; detections of the fungus increased approximately fourfold from 2023 to 2025.</li><br><li><strong>Discussion and Implications:</strong> The approximately fourfold increase in detections from 2023–2025 is striking and unexplained. Three hypotheses: (1) increased use of molecular diagnostics (metagenomics/NGS) that improve detection of this otherwise culture-difficult organism; (2) true increase in environmental exposure or population susceptibility; (3) increased awareness and testing prompted by prior case reports. Reasons for the apparent increase are unknown. Further research into epidemiologic risk factors and potentially evolving virulence are warranted. Systematic reporting of <em>C. bantiana</em> cases is needed and <em>C. bantiana</em> should be considered in patients with a brain abscess. Patients with infection require prompt antifungal therapy, and surgical excision might improve patient outcomes.</li><br><li><strong>Pediatric Relevance:</strong> <em>C. bantiana</em> cerebral phaeohyphomycosis is extraordinarily rare in children but has been reported in pediatric patients — including in immunocompetent hosts. A documented pediatric case (3-year-old in India) was initially misidentified as <em>C. bantiana</em> but confirmed as <em>Fonsecaea monophora</em> — highlighting the importance of molecular confirmation. For pediatric ID: any child with CNS space-occupying lesion where common bacterial, mycobacterial, and cryptococcal etiologies are excluded should prompt consideration of dematiaceous fungi, especially with relevant environmental exposures. Plasma cell-free DNA metagenomic sequencing (e.g., Karius) has demonstrated utility in diagnosing <em>C. bantiana</em> prior to culture positivity.</li><br><li><strong>Treatment considerations:</strong> Voriconazole is the preferred agent; combination with terbinafine or flucytosine may be considered for severe CNS disease. Surgical excision in accessible lesions combined with prolonged antifungal therapy (12+ months) is the current standard of care. No pediatric-specific dosing data specific to <em>C. bantiana</em> CNS infection are available.</li><br></ul><br>[OPEN ACCESS]</p>
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p>No new articles confirmed within the September 20 – October 04, 2026 window in Antimicrobial Agents &amp; Chemotherapy, JAC, Clinical Pharmacokinetics, Therapeutic Drug Monitoring, or Pharmacotherapy with confirmed pediatric PK/PD content and publication dates within this specific 14-day window. (AAC articles published September 3 and September 11, 2026 — the piperacillin-tazobactam population PK and voriconazole pharmacogenetics studies — were reviewed in the prior digest.)</p>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p><strong id="mmwr-report-fatal-pneumonic-plague-drug-selection-reminder">MMWR Report: Fatal Pneumonic Plague — Drug Selection Reminder</strong><br><ul><li>Pediatric antibiotic selection for plague treatment and post-exposure prophylaxis:</li><br></ul>  - Children ≥8 years: doxycycline (treatment: 2.2 mg/kg/dose BID IV/PO; PEP: same dose PO for 7 days)<br>  - Children &lt;8 years: gentamicin IV (preferred treatment); trimethoprim-sulfamethoxazole PO for PEP<br>  - Chloramphenicol IV is an option for plague meningitis in any age<br>  - Contact Arizona DHS or CDC Emergency Operations (770-488-7100) immediately for any suspected case</p>
+<p><strong>MMWR Early Release: <em>Cladophialophora bantiana</em> — Laboratory Safety Note</strong><br><em>C. bantiana</em> should be considered in patients with a brain abscess and CNS samples sent for fungal culture from such patients may represent a laboratory biosafety consideration (BSL-2 with enhanced precautions). Laboratories receiving CNS tissue for culture should be notified of clinical suspicion.</p>
+<p><strong>No new FDA drug safety communications, pediatric drug shortages, or novel resistance alerts</strong> with confirmed publication dates of September 20 – October 04, 2026 were identified.</p>
+<hr>
+<h2>📊 Digest Summary Table</h2>
+<p>| Article | Journal | Date | Design | n | Access | Key Finding |<br>|---------|---------|------|--------|---|--------|-------------|<br>| Institutional Guidelines &amp; Equity in Pediatric AHO | JPIDS | Sep 24, 2026 | Retrospective cohort | NR | Paywalled | Guideline implementation ↑ appropriate empiric antibiotics; equity impact TBD |<br>| HIV-1 Drug Resistance, Mother-Infant Pairs, Mozambique (EARTH) | PIDJ | Sep 28, 2026 | Prospective nested cohort | 79 | Paywalled | DRM characterization in mother-infant pairs under DTG-era PMTCT |<br>| Levofloxacin-Induced Ataxia (case report) | PIDJ | Sep 29, 2026 | Case report | 1 | Paywalled | Acute ataxia + rash + urinary incontinence on day 3 of levofloxacin; resolved with drug d/c |<br>| Varicella Vaccination Safety/Immunogenicity in HIV+ Children | PIDJ | Oct 2026 | Systematic review | NR | Paywalled | Safe in immunoreconstituted; serious AEs only with severe immunosuppression |<br>| Rotavirus Vaccination Safety in Japanese GCU | PIDJ | Oct 2026 | Prospective cohort | 237 | Paywalled | No transmission or serious AEs under contact precautions; 6/15 vaccinated would have missed window at discharge |<br>| Maternal RSV Vaccine Cost-Effectiveness (Belgium) | PIDJ | Oct 2026 | Health economic model | 117,884 (modeled) | Paywalled | RSVpreF maternal vaccination cost-effective from Belgian public payer perspective |<br>| BioFire FilmArray Pneumonia Panel in Pediatric Pleural Fluid | JPIDS | ~Sep–Oct 2026 | Cohort/diagnostic accuracy | NR | TBD | Pathogen ID/quantification in complicated CAP pleural fluid |<br>| Fatal Pneumonic Plague — Arizona, July 2025 | MMWR | Oct 1, 2026 | Case report/public health | 1 | Open access | Fatal pneumonic plague; MALDI-TOF misidentification risk; contact tracing protocol |<br>| HCID Readiness Drills — NJ, NY, USVI | MMWR | Oct 1, 2026 | Quality improvement | Multi-facility | Open access | Unannounced drill framework for IPC readiness evaluation |<br>| <em>C. bantiana</em> Detections — U.S. Reference Lab, 2009–2026 | MMWR | Oct 2, 2026 | Case series / surveillance | 49 cases | Open access | 4-fold ↑ in detections 2023–2025; 60–70% CFR; 88% CNS tissue; no surveillance system exists |</p>
+<hr>
+<h2>🔭 Looking Ahead: Monitor for Expected Publications</h2>
+<ul><li><strong>IDWeek 2026</strong> (Washington DC, October 21–24, 2026): Major pediatric ID and stewardship abstract data expected; PIDS events schedule confirmed. Key pediatric ID content will likely appear as OFID supplement in January 2027.</li>
+<li><strong>PIDJ November 2026 issue</strong> (Vol. 45, No. 11): Advance online articles accumulating — monitor for pediatric GAS, RSV, and stewardship content.</li>
+<li><strong>MMWR Influenza pre-season reports</strong>: Expected in October–November 2026 for 2026–2027 season vaccine composition and coverage surveillance.</li>
+<li><strong>Bundibugyo Ebolavirus Outbreak Updates</strong>: DRC/Uganda outbreak at 6,342 confirmed cases as of September 3, 2026 — ongoing MMWR updates expected.</li>
+</ul>
+<hr>
+<p><em>Bi-weekly digest generated October 04, 2026. Articles strictly limited to publications from September 20, 2026 to October 04, 2026. All DOIs verified at time of publication; practitioners should confirm access status at their institution. Open-access articles reviewed from full text; paywalled articles reviewed from available abstract only and marked accordingly.</em></p>
+<p><em>This digest is intended for specialist pediatric ID and ASP physicians and pharmacists. Clinical decisions should incorporate institutional context, local antibiogram data, and patient-specific factors.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

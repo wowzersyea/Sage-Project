@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    November 01 - November 15, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated November 15, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> November 01 - November 15, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>18 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>10 open access</strong> &middot; 45 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: November 01–15, 2026</h1>
+<p><em>Bi-weekly digest generated November 15, 2026. Articles limited to publications from November 01, 2026 to November 15, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<h3 id="u-s-loses-measles-elimination-status-paho-determination-november-13-14-2026">U.S. LOSES MEASLES ELIMINATION STATUS — PAHO DETERMINATION, November 13–14, 2026</h3>
+<p>This is not a journal article but a landmark public health development with direct clinical implications.</p>
+<p>The Pan American Health Organization (PAHO) has revoked the United States' measles elimination status, ending a 26-year run after determining the country failed to halt continuous transmission of the highly contagious virus for more than a year.</p>
+<p>An outbreak in Utah that infected more than 700 people met PAHO's 12-month sustained transmission criteria, costing the U.S. its status.</p>
+<p>As of November 12, 2026, 5,412 confirmed measles cases were reported in the United States in 2026 — more than double last year's total and the highest number since 1991. Hospitalizations have reached 591, or 11% of all 2026 cases.</p>
+<p>The United States is experiencing its worst and deadliest year for measles since 1991, with 10 measles-associated deaths so far in 2026 — half of which were reported in the past two weeks.</p>
+<p>The national MMR vaccination rate in school-age children reached a new low of 92.4% in the 2025–2026 school year, with 39 states reporting rates that fall below the 95% target threshold.</p>
+<p>The United States can re-establish its measles elimination status once it shows that outbreak transmission has been interrupted for at least 12 months.</p>
+<p><strong id="clinical-action-items-for-pediatric-id">Clinical Action Items for Pediatric ID:</strong><br><ul><li>Reinforce MMR vaccination urgency for all age-eligible unvaccinated or incompletely vaccinated children, including during hospitalizations</li><br><li>Maintain high clinical suspicion for measles in febrile rash illness regardless of vaccination status (vaccine failure occurs and cases are occurring in vaccinated individuals in some outbreaks)</li><br><li>Ensure your institution's measles exposure response protocol (airborne isolation, rapid public health notification) is current</li><br><li>Pre-exposure vitamin A supplementation guidance for high-risk children (malnourished, vitamin A deficient) should be revisited in your high-risk populations</li><br></ul><br><hr></p>
+<h2>📋 Guideline Updates</h2>
+<h3 id="aap-2026-clinical-practice-guideline-for-the-diagnosis-and-treatment-of-urinary">AAP 2026 Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8 Days to 5 Years of Age</h3>
+<em>Pediatrics</em>, Published online September 28, 2026; Formal issue October 2026 (Vol. 158, Issue 4)
+<a href="https://doi.org/10.1542/peds.2026-078565" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078565</a>
+<strong>PDF:</strong> Paywalled
+<blockquote><strong>Note:</strong> This guideline was published in September/October 2026 and was not included in prior digests. It is included here as it reached broad dissemination this period.</blockquote>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Clinical Practice Guideline — multidisciplinary panel, systematic evidence review, first update since 2011</li>
+<li><strong>Background:</strong> The previous update to the AAP clinical practice guideline on the diagnosis and management of UTI was published in 2011 and subsequently reaffirmed in 2016; that CPG is now retired. The previous AAP guideline was retired in 2021 because it improperly used race as a biological factor when calculating disease risk.</li>
+</ul>
+<strong id="pico-questions-recommendations">PICO Questions &amp; Recommendations:</strong>
+<strong>Q1:</strong> In children 8 days to 5 years with fever without source or urinary symptoms, when should UTI be evaluated?
+<strong>Recommendation:</strong> For medically non-complex children older than 2 months with fever without an identified source or urinary symptoms, evaluation for UTI should occur within 72 hours.
+<strong>Strength / Quality:</strong> Strong recommendation
+<p><strong>Q2:</strong> How should UTI be diagnosed, and what are the laboratory thresholds?<br><strong>Recommendation:</strong> For infants under 2 months, initiate treatment when ≥5 WBC/hpf or ≥trace leukocytes; for infants and children older than 2 months, initiate treatment when ≥10 WBC/hpf or ≥+2 leukocytes. The urine culture threshold for catheterized specimens is ≥10,000 CFU/mL of a pathogenic organism with evidence of inflammation/pyuria.<br><strong>Strength / Quality:</strong> Strong recommendation, Moderate-quality evidence<br><strong>Supporting data:</strong> The urine culture threshold for catheterized specimens has been reduced from 50,000 to 10,000 colony-forming units per milliliter. Evidence reviewed by the panel suggested that this lower threshold increases sensitivity with only a small loss in specificity, potentially allowing earlier identification of true infections in young children.</p>
+<p><strong>Q3:</strong> What is the preferred route of antibiotic therapy for children &gt;28 days?<br><strong>Recommendation:</strong> In children aged older than 28 days and younger than 5 years, oral antibiotics are recommended instead of parenteral or sequential antibiotics. For children aged 8–28 days, parenteral antibiotics are suggested with early transition to oral following clinical improvement.<br><strong>Strength / Quality:</strong> Strong recommendation</p>
+<p><strong>Q4:</strong> What is the preferred duration of antibiotic therapy?<br><strong>Recommendation:</strong> A shorter course of antibiotics (no more than 7 days) is suggested instead of a longer course (more than 7 days) in children with UTI. Selected uncomplicated cystitis cases may require only 3–5 days, while younger or higher-risk children may require longer treatment.<br><strong>Strength / Quality:</strong> Conditional recommendation, Moderate-quality evidence</p>
+<p><strong>Q5:</strong> What imaging should be performed after first febrile UTI?<br><strong>Recommendation:</strong> Renal and bladder ultrasonography remains recommended after a first febrile UTI to identify structural abnormalities, but routine voiding cystourethrography (VCUG) is no longer advised after a first febrile UTI when ultrasound findings are normal.<br><strong>Strength / Quality:</strong> Strong recommendation (ultrasound); conditional recommendation against routine VCUG</p>
+<p><strong>Q6:</strong> What is the approach to recurrent UTIs?<br><strong>Recommendation:</strong> If UTIs recur, doctors should consider constipation and bladder-bowel dysfunction as possible contributing factors.<br><strong>Strength / Quality:</strong> Good practice statement</p>
+<p><strong>Key change from 2011:</strong> Age range expanded from 2 months–2 years to 8 days–5 years; race removed from risk algorithms; culture threshold lowered for catheterized specimens; VCUG no longer routine; shorter antibiotic courses endorsed.</p>
+<p><strong>Three accompanying technical reports</strong> (open access): <a href="https://doi.org/10.1542/peds.2026-078566" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078566</a> | <a href="https://doi.org/10.1542/peds.2026-078567" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078567</a> | <a href="https://doi.org/10.1542/peds.2026-078568" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078568</a></p>
+<blockquote>⚠️ Access check: no free full text was found for this paper, so this review may rest on the abstract or secondary sources.</blockquote>
+<blockquote>🗓️ First published 2026-09-28, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<p><strong id="penicillin-allergy-delabeling-in-children">Penicillin Allergy Delabeling in Children</strong><br><em>Pediatrics</em>, State-of-the-Art Review | November 4, 2026<br><a href="https://doi.org/10.1542/peds.2026-077964" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-077964</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> State-of-the-Art Review (not a primary study)</li>
+<li><strong>Background:</strong> Although the delabeling movement has largely focused on adult patients, penicillin allergy is a pressing issue for pediatrics, as most penicillin allergy labels are placed in childhood.</li>
+<li><strong>Scope:</strong> The process of evaluating and removing inaccurate penicillin allergy labels — a process known as "delabeling" — has become increasingly supported by a growing body of evidence. This review synthesizes the current approach to evaluation, risk stratification, and direct oral challenge pathways applicable to generalist pediatric practice.</li>
+<li><strong>Clinical Implications:</strong> This is a timely, <strong>practice-informing</strong> review directly relevant to ASP programs. Direct oral challenge (without prior skin testing) for low-risk penicillin allergy labels is increasingly accepted and within generalist purview. Institutions lacking formal delabeling programs should consider this a priority ASP intervention. The key stewardship message: penicillin allergy labels drive use of broader-spectrum, less optimal antibiotics with direct AMR and clinical consequence.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<hr>
+<p><strong id="a-multicenter-evaluation-of-gram-negative-bloodstream-infections-in-children-pre">A Multicenter Evaluation of Gram-Negative Bloodstream Infections in Children: Predictors of Carbapenem Resistance</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):973–978<br><a href="https://doi.org/10.1097/INF.0000000000005270" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005270</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Multicenter cross-sectional (point prevalence) study; 1-month point prevalence study conducted in November 2023 across 27 tertiary hospitals. Hospitalized patients aged 1 month–18 years with laboratory-confirmed gram-negative bloodstream infections (GNBSIs) were included.</li>
+<li><strong>Setting:</strong> Turkey (27 tertiary hospitals), n=15,249 total patients screened</li>
+<li><strong>Background:</strong> Pediatric carbapenem-resistant gram-negative (CRGN) infections cause high morbidity and mortality. Despite the rising global threat, multicenter data on resistance drivers in children remain limited.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - Among 15,249 patients, 180 GNBSIs were identified (prevalence: 1.19%). <em>K. pneumoniae</em> (28.3%), <em>E. coli</em> (12.7%), and <em>P. aeruginosa</em> (11.5%) were the most frequent pathogens.
+  - The overall carbapenem resistance (CR) rate was 33.3%, peaking at 73.6% in <em>A. baumannii</em>.
+  - Independent risk factors for CRGN BSIs included university hospital setting (aOR 3.05; 95% CI 1.47–6.31), central venous catheterization (aOR 3.23; 95% CI 1.10–9.40), mechanical ventilation (aOR 2.59; 95% CI 1.18–5.63), and steroid use (aOR 2.59; 95% CI 1.10–6.04).
+<ul><li><strong>Conclusions:</strong> This study highlights a high burden of CR in pediatric GNBSIs in Turkey. The identification of modifiable risk factors and the high prevalence of multidrug-resistant isolates emphasize the urgent need for enhanced infection control and robust antimicrobial stewardship programs.</li>
+<li><strong>Limitations:</strong> Single-country (Turkey), high-endemicity setting; 1-month point prevalence (may not capture seasonal or year-to-year variation); no outcome data reported; pediatric-specific antimicrobial susceptibility testing breakpoints not specified. Generalizability to low-endemicity settings (e.g., U.S., Western Europe) is limited.</li>
+<li><strong>Clinical Implications:</strong> CR rates of 33.3% overall and 73.6% for <em>A. baumannii</em> are alarmingly high and reinforce that in high-endemicity settings, empiric coverage for CRGN must be incorporated into initial risk stratification. The four modifiable/identifiable risk factors (CVC, MV, steroids, university hospital) constitute a practical bedside risk score. This extends findings from previous Australian cohort work (reviewed in prior digest) showing that even in low-endemicity settings, empiric activity may not alter outcomes — here, the question of <em>which</em> empiric agent to choose in high-endemicity contexts is critical. <strong>Practice-informing</strong> for U.S. pediatric ID teams seeing internationally transferred or recently traveled patients.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<blockquote>🗓️ First published 2026-05-07, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<p><strong id="procalcitonin-and-presepsin-guided-antibiotics-for-early-onset-sepsis-in-preterm">Procalcitonin- and Presepsin-Guided Antibiotics for Early-Onset Sepsis in Preterm Infants: A Randomized Clinical Trial</strong><br><em>JAMA Network Open</em>, November 12, 2026; 9(11):e2643418<br><a href="https://doi.org/10.1001/jamanetworkopen.2026.43418" target="_blank" rel="noopener">https://doi.org/10.1001/jamanetworkopen.2026.43418</a><br><strong>PDF:</strong> <a href="https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2856575/dani_2026_oi_261167_1793902785.3576.pdf" target="_blank" rel="noopener">https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2856575/dani_2026_oi_261167_1793902785.3576.pdf</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Randomized, open-label, parallel-group, multicenter prospective clinical trial, conducted across 17 neonatal intensive care units in Italy between June 1, 2023, and January 31, 2025. Noninferiority design.</li>
+<li><strong>Population:</strong> The study enrolled and randomized 283 very preterm infants (mean [SD] gestational age, 30.2 [2.2] weeks; 161 girls [57%]); 143 received procalcitonin- and presepsin-guided treatment and 140 received universal antibiotic treatment.</li>
+<li><strong>Background:</strong> Early administration of antibiotics in the absence of proven sepsis, such as for treatment of early-onset sepsis (EOS), has been associated with adverse outcomes in very preterm infants. This trial attempts to address a clinically critical question: can biomarker-guided strategies safely reduce antibiotic exposure in preterm neonates at risk for EOS? The prior NeoPIns RCT demonstrated that PCT-guided <em>duration</em> reduction was safe in term/near-term infants; this trial extends the question to <em>initiation</em> decisions in very preterm neonates.</li>
+<li><strong>Methods:</strong> Intervention: initiation of antibiotics guided by PCT and presepsin (P-SEP) values measured shortly after birth; Comparator: universal antibiotic prophylaxis for all enrolled preterm neonates. <strong>Primary endpoint:</strong> Survival without major morbidity (composite: death, severe IVH, PVL, BPD, NEC ≥Stage II, ROP ≥Stage III, nosocomial sepsis). <strong>Noninferiority margin</strong> was prespecified. Open-label design with blinded outcome assessment.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - This randomized clinical trial found that, compared with universal antibiotic treatment, noninferiority of a PCT- and P-SEP–guided strategy for EOS treatment with respect to survival without major morbidity in very preterm infants was <strong>not demonstrated.</strong>
+  - In plain terms: the biomarker-guided group did <strong>not</strong> meet the prespecified noninferiority margin for the primary composite outcome. The trial therefore <strong>does not support</strong> biomarker-guided antibiotic initiation decision-making for EOS in very preterm neonates as a replacement for universal treatment.
+<ul><li><strong>Discussion:</strong> This is a critical <strong>negative trial</strong> with major clinical implications. While the concept of biomarker-guided stewardship is appealing — and prior work supports PCT-guided <em>duration</em> reduction in term infants — this trial demonstrates that withholding or delaying antibiotics based on PCT/P-SEP levels in very preterm neonates at risk for EOS is not yet validated. The unique vulnerability of this population (immature immune response, rapid deterioration with bacterial sepsis, high baseline mortality risk from co-morbidities) may explain why adult/term-infant biomarker approaches do not translate. This should be compared with the Netherlands PRESAFE trial design (ongoing), which uses a different presepsin cut-off and population.</li>
+<li><strong>Limitations:</strong></li>
+</ul>  1. <strong>Open-label design</strong> — most threatening limitation: unblinded clinicians may have differed in antibiotic decisions beyond the protocol, potentially disadvantaging the intervention arm (cite: The open-label design may have influenced clinical management, including decisions regarding antibiotic initiation and discontinuation, despite blinded assessment of major outcomes.)
+  2. Single-country (Italy): NICU practices, baseline pathogen epidemiology, and culture rates differ meaningfully from U.S. and other settings
+  3. EOS incidence was 0 in both arms — suggesting a potentially low-risk or low-incidence population, which raises the question of whether the trial was adequately powered to detect safety signals <em>specifically related to missed EOS cases</em>, vs. other components of the composite morbidity endpoint
+  4. Very preterm infants (mean GA 30.2 weeks) represent a heterogeneous group; results may not apply to extremely preterm (&lt;28 weeks) neonates
+<ul><li><strong>Clinical Implications:</strong> <strong>Practice-confirming</strong> of current standard: universal empiric antibiotic coverage for high-risk preterm neonates at risk for EOS remains appropriate. Biomarker-guided <em>cessation</em> (once cultures confirmed negative after 36–48 hours) remains supported by other evidence. This trial does <strong>not</strong> support biomarker-guided <em>initiation</em> decisions in very preterm EOS risk. Any institution contemplating pilot programs using PCT/P-SEP to withhold empiric antibiotics in preterm EOS-risk neonates should not proceed based on this evidence.</li>
+</ul>
+<hr>
+<p><strong>Complications in Pediatric Cancer Patients With <em>Staphylococcus aureus</em> Bloodstream Infection</strong><br><em>Pediatrics</em>, November 4, 2026; e2025075263<br><a href="https://doi.org/10.1542/peds.2025-075263" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2025-075263</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Multicenter retrospective cohort, n not specified in abstract; multicenter U.S. (13 centers, including Vanderbilt-Ingram Cancer Center)</li>
+<li><strong>Background:</strong> <em>Staphylococcus aureus</em> bloodstream infections (BSIs) can cause significant morbidity in children with cancer. Central venous catheters are ubiquitous in pediatric oncology patients, and SAB in this population carries substantial risk of metastatic complications, prolonged bacteremia, and mortality. Optimal management — particularly catheter removal — remains controversial given the clinical consequences of CVC removal in this population.</li>
+<li><strong>Key Findings:</strong> CVC removal was associated with fewer short-term and late complications in pediatric cancer patients with S. aureus BSIs, supporting recommendations for catheter removal in this population.</li>
+<li><strong>Clinical Implications:</strong> This multicenter data supports current IDSA/ESCMID 2026 SAB consensus recommendation (reviewed in prior digest) favoring CVC removal in SAB. For pediatric oncology patients, the competing risks of removing a CVC (loss of access, additional procedure) must be weighed against the significant complication risk of catheter retention — this study tips the evidence further toward removal. <strong>Practice-informing.</strong></li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<hr>
+<p><strong id="gestational-age-associated-pathogen-distributions-in-very-preterm-infants-with-s">Gestational Age–Associated Pathogen Distributions in Very Preterm Infants With Sepsis</strong><br><em>Pediatrics</em>, Research Brief | November 12, 2026; e2026077402<br><a href="https://doi.org/10.1542/peds.2026-077402" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-077402</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Research brief; large multicenter dataset (Vermont Oxford Network or similar U.S. NICU collaborative); population includes very preterm neonates with culture-confirmed sepsis</li>
+<li><strong>Authors:</strong> Flannery DD, Edwards EM, Horbar JD, Coggins SA, Schrag SJ, Prasad N, Puopolo KM</li>
+<li><strong>Key Focus:</strong> Characterizes how pathogen distribution (EOS and LOS organisms) varies by gestational age stratum in very preterm neonates — a clinically important question because empiric antibiotic choice should ideally be calibrated to gestational age–specific risk.</li>
+<li><strong>Why This Matters:</strong> Empiric antibiotic choices (ampicillin/gentamicin for EOS; anti-staphylococcal coverage for LOS) are often applied uniformly across prematurity strata. If pathogen distributions differ meaningfully by GA, there may be opportunity for precision empiric therapy — particularly relevant as prior work (Trends in Pathogens Causing LOS, Pediatrics Sep 2026) showed increasing S. aureus and gram-negative LOS in VLBWs 2017–2023.</li>
+<li><strong>Clinical Implications:</strong> Pending full text access, this study is hypothesis-generating for GA-stratified empiric antibiotic protocols in NICU. Watch for open-access publication.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — Research Brief format; full data unavailable]
+<hr>
+<p><strong id="use-of-integrase-strand-transfer-inhibitors-among-children-living-with-hiv-in-la">Use of Integrase Strand Transfer Inhibitors Among Children Living With HIV in Latin America and the Caribbean</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):979–985<br><a href="https://doi.org/10.1097/INF.0000000000005281" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005281</a><br><strong>PDF:</strong> <a href="https://doi.org/10.1097/inf.0000000000005281" target="_blank" rel="noopener">https://doi.org/10.1097/inf.0000000000005281</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Retrospective multicenter cohort using Caribbean, Central and South America Network for HIV Epidemiology (CCASAnet) data; approximately 2.5 million people are living with HIV in Latin America, including 31,000 children under the age of 15 years, with around 3800 new infections occurring annually in this age group. Three-country analysis (specific countries not disclosed in abstract).</li>
+<li><strong>Background:</strong> Limited data exist on integrase strand transfer inhibitor (INSTI) use among children. Authors assessed dolutegravir (DTG) and raltegravir (RAL) use and outcomes among Latin American and Caribbean children with HIV.</li>
+<li><strong>Methods:</strong> Descriptive analysis of ART-naïve children initiating therapy, and time-to-event analyses for INSTI initiation among ART-experienced children. Multivariable logistic and Cox regression models examined trends and factors associated with DTG/RAL initiation. Comparisons of virologic suppression rates between INSTI and non-INSTI regimens.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - Among ART-naïve children, 77/110 started DTG, 5/109 started RAL, and 91 started other ART. The proportion of ART-naïve children initiating DTG increased from 0% in 2016 to 93% (13/14) in 2022.
+  - Among ART-experienced children, 122/273 switched to DTG, and 25/288 switched to RAL.
+  - There was no statistical difference in virologic suppression among ART-naïve children by use or non-use of DTG; however, children started on DTG had a longer duration of the first regimen than those started on other ART (P &lt; 0.01).
+  - The study highlights the successful integration and increasing use of DTG and rare use of RAL in pediatric HIV treatment in 3 Latin American and Caribbean countries.
+<ul><li><strong>Discussion:</strong> The rapid uptake of DTG (0% → 93% in naïve children over 6 years) reflects global WHO guidance favoring DTG as first-line across age groups. The finding of longer first-regimen durability with DTG aligns with adult data and is consistent with DTG's higher barrier to resistance. No statistical difference in virologic suppression may reflect insufficient power (n=110 ART-naïve), heterogeneity in baseline viral loads, or limited follow-up. The low RAL use is notable given WHO recommendations to transition away from RAL-based regimens in children when DTG is available.</li>
+<li><strong>Limitations:</strong></li>
+</ul>  1. Three-country regional analysis — not generalizable globally or even across all of Latin America
+  2. Relatively small numbers, particularly in ART-naïve DTG group (n=77), limiting power for virologic outcome comparisons
+  3. Missing data: CD4% missing in 83 children in some analyses; HIV RNA missing in 81 children; among ART-experienced children, CD4% missing in 177. Substantial missingness threatens the virologic outcome conclusions
+  4. Retrospective design with heterogeneous follow-up duration across sites
+  5. Future multisite studies focused on young children with HIV and receiving DTG are urgently needed — the authors acknowledge the evidence base remains thin
+<ul><li><strong>Clinical Implications:</strong> Confirms real-world DTG uptake trajectory in Latin America and Caribbean pediatric HIV care. The longer regimen durability signal is reassuring and supports continued DTG-first strategies. Clinicians caring for children with perinatally acquired HIV from these regions should be aware of ongoing INSTI-based regimen transitions and monitor for emerging resistance mutations (see prior digest review of INSTI resistance in Northeast Brazil). <strong>Practice-informing.</strong></li>
+</ul>
+<blockquote>🗓️ First published 2026-05-22, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="current-prognostic-models-fail-to-reliably-distinguish-kawasaki-disease-from-ped">Current Prognostic Models Fail to Reliably Distinguish Kawasaki Disease From Pediatric Multisystem Inflammatory Syndrome Temporally Associated With COVID-19</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):942–946<br><a href="https://doi.org/10.1097/INF.0000000000005277" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005277</a><br><strong>PDF:</strong> <a href="https://doi.org/10.1097/inf.0000000000005277" target="_blank" rel="noopener">https://doi.org/10.1097/inf.0000000000005277</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> External validation study of two published prognostic scoring models; two externally developed prognostic models were applied to 2 distinct datasets: one consisting solely of 26 KD and PIMS cases from Bayreuth, the other comprising 632 cases of both diagnoses reported by pediatricians from all over Germany and Innsbruck, Austria.</li>
+<li><strong>Setting:</strong> Germany and Austria, multicenter</li>
+<li><strong>Background:</strong> Differentiating Kawasaki Disease (KD) from MIS-C (PIMS-TS) remains clinically challenging, particularly as overlap in inflammatory features is substantial. Several scoring models have been proposed using routine clinical and laboratory parameters. The critical question for clinicians: can any existing model reliably replace clinical gestalt in guiding treatment (IVIG vs. steroids vs. biologics)?</li>
+<li><strong>Methods:</strong> The selection of data was determined by the parameters utilized in the models: parameters considered by Starnes et al. included age, serum sodium, C-reactive protein (CRP), alanine-aminotransferase (ALT), blood platelets and LVEF. Sensitivity and specificity of each model calculated; κ-coefficients by Cohen and correlation analysis performed. Dataset 1 (n=26): single-center local cohort. Dataset 2 (n=632): nationwide pediatrician-reported cases.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - The sensitivity and specificity of both prognostic models did not display a reliable distinguishability between KD and PIMS. Moreover, correlation analysis cannot confirm the correlation of most parameters utilized in the models with the PIMS diagnosis. The only parameter showing a positive correlation in both datasets was the patients' older age.
+  - In plain terms: neither model validated well enough to be clinically actionable. Older age remains the most consistent distinguishing feature (MIS-C tends to present in older children; KD peaks in toddlers).
+<ul><li><strong>Discussion:</strong> This study provides important — if humbling — validation data showing that existing KD/MIS-C discriminating models do not perform well externally. The finding is consistent with the clinical reality that KD and MIS-C share substantial pathophysiologic overlap, particularly in the "atypical KD" phenotype and in MIS-C with coronary involvement. The authors emphasize that the current clinical syndromic definitions drive treatment decisions better than any available scoring model. This contrasts with a companion paper in PIDJ (Ljubas et al., 2026, DOI 10.1097/INF.0000000000005208) that identified mitral regurgitation as a potential differentiating feature for MIS-C.</li>
+<li><strong>Limitations:</strong></li>
+</ul>  1. Dataset 1 (n=26) is severely underpowered and limits any generalization from the single-center arm
+  2. The larger dataset (n=632) relied on pediatrician-reported diagnoses without centralized confirmation — diagnostic misclassification bias is a real concern and may artificially inflate model failure
+  3. Models were developed in specific populations and may require recalibration for different epidemiologic contexts
+  4. Retrospective design; no prospective clinical utility assessment
+<ul><li><strong>Clinical Implications:</strong> Do not rely on existing KD/MIS-C discriminating scores alone to guide management decisions. Clinical synthesis — including age, timing (days after COVID illness), echocardiographic findings, and inflammatory marker pattern — remains the standard. Mitral regurgitation on echo may be an emerging differentiator worth prospective study. <strong>Practice-confirming</strong> of current approach (multidisciplinary clinical assessment over algorithmic scoring).</li>
+</ul>
+<blockquote>🗓️ First published 2026-05-20, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="long-acting-lipoglycopeptides-for-the-treatment-of-gram-positive-infections-in-c">Long-Acting Lipoglycopeptides for the Treatment of Gram-Positive Infections in Children: Evidence and Real-Life Experience With Dalbavancin and Oritavancin</strong><br><em>The Pediatric Infectious Disease Journal</em>, Online First October 7, 2026 (formal November issue assignment pending)<br><a href="https://doi.org/10.1097/inf.0000000000005430" target="_blank" rel="noopener">https://doi.org/10.1097/inf.0000000000005430</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Systematic review and case series; multicenter Spanish/European pediatric experience (Gamell, Velasco-Arnaiz, Aguilera-Alonso, López-Ramos — Barcelona, Madrid)</li>
+<li><strong>Background:</strong> Dalbavancin is a long-acting lipoglycopeptide antibiotic with activity against gram-positive bacteria and is approved for the treatment of acute bacterial skin and skin structure infections. Its pharmacokinetic profile and tolerability make it an attractive option for pediatric infections requiring prolonged therapy, including off-label indications. Pediatric data remain limited despite increasing off-label use in osteomyelitis, SAB, and complicated SSTIs. The recommended dose of dalbavancin is a single dose based on the patient's age and weight: 22.5 mg/kg up to 6 months of age, and 18 mg/kg between 6 months and 18 years of age (maximum 1500 mg). The pediatric pharmacokinetic study included 43 children aged 3 months to 11 years using a three-compartment population pharmacokinetic model.</li>
+<li><strong>Key Findings:</strong> Keywords highlight gram-positive infections, dalbavancin, osteomyelitis, outpatient antimicrobial therapy, and pediatric infections — suggesting the review focuses on the most clinically relevant off-label pediatric indications. Efficacy and safety data from real-life pediatric cases presented alongside systematic literature synthesis.</li>
+<li><strong>Clinical Implications:</strong> Dalbavancin and oritavancin represent an emerging OPAT-alternative and hospital-discharge-facilitating option for pediatric gram-positive infections (osteomyelitis, SAB, ABSSSI) in children who cannot or will not tolerate long-term IV access. The FDA pediatric approval for dalbavancin in ABSSSI provides a dosing framework; clinical experience is now accumulating for off-label uses. This paper provides the most current synthesis of pediatric-specific evidence. <strong>Practice-informing</strong> for OPAT teams and pediatric ID programs.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<blockquote>🗓️ First published 2026-10-07, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="beyond-croup-a-phenotype-based-perspective-on-parainfluenza-virus-types-in-child">Beyond Croup: A Phenotype-Based Perspective on Parainfluenza Virus Types in Children</strong><br><em>Pediatrics</em>, State-of-the-Art Review | November 13, 2026; e2026078012<br><a href="https://doi.org/10.1542/peds.2026-078012" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078012</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> State-of-the-Art Review (not a primary study)</li>
+<li><strong>Background:</strong> Human parainfluenza viruses (PIVs) caused an estimated 18.8 million acute lower respiratory infection episodes, 725,000 hospitalizations, and 34,400 deaths among children under 5 in 2018, ranking second only to RSV. Despite this burden, clinical attention has historically focused on croup, leading to the common perception that parainfluenza is a single disease entity.</li>
+<li><strong>Scope:</strong> PIV-1, the most common cause of croup, drives biennial epidemics in toddlers, whereas PIV-2 is less frequent but can cause severe disease, particularly in children with underlying conditions. PIV infections are most severe in infants, immunocompromised children, and those in low-resource settings. This review reframes parainfluenza as a phenotypically diverse group of viruses with distinct epidemiology, severity patterns, and host risk factor profiles beyond the "croup" label.</li>
+<li><strong>Clinical Implications:</strong> As multiplex respiratory panels become standard in clinical diagnosis, parainfluenza type-level differentiation is now achievable. This review helps clinicians understand what a positive PIV-3 means (bronchiolitis/pneumonia in infants) vs. PIV-1/2 (laryngotracheobronchitis in toddlers) vs. PIV-4 (rarely severe in immunocompetent hosts). <strong>Practice-informing</strong> for clinical risk stratification and informing parent counseling. Relevant to respiratory season now underway.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<hr>
+<p><strong id="postnatal-care-associated-echovirus-11-infection-in-malaysia">Postnatal Care–Associated Echovirus 11 Infection in Malaysia</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):998–1002<br><a href="https://journals.lww.com/pidj/pages/default.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/default.aspx</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Case series/outbreak report; Malaysia, single- or multi-center postnatal care setting</li>
+<li><strong>Background:</strong> Echovirus 11 (E11) is a common circulating enterovirus globally and in Malaysia. Postnatal care facilities (confinement centers) in Malaysia represent a unique epidemiologic niche — shared newborn care settings where horizontal nosocomial transmission of neonatal enteroviruses can cause devastating outbreaks. E11 has been associated with severe neonatal sepsis-like illness and hemorrhagic hepatitis with high case fatality.</li>
+<li><strong>Why This Matters:</strong> E11 is the same serotype responsible for the severe European neonatal enterovirus outbreak clusters of recent years. Neonatal enterovirus illness from E11 can present as sepsis-like illness without fever, hepatitis, myocarditis, or meningoencephalitis, with case fatality rates exceeding 30% in some series. This report adds to the growing literature on postnatal/confinement care settings as amplifiers of neonatal enterovirus transmission.</li>
+<li><strong>Clinical Implications:</strong> Any neonatal presentation with sepsis-like illness, fulminant hepatitis, or coagulopathy — particularly in infants cared for in communal postnatal settings — should prompt enterovirus PCR on CSF, blood, NP/throat, and stool, even with negative bacterial cultures. <strong>Practice-informing</strong> for neonatologists and pediatric ID teams.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<blockquote>🗓️ First published 2026-05-27, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="a-case-series-of-vaccine-strain-reactivation-varicella-zoster-in-two-pediatric-p">A Case Series of Vaccine-Strain Reactivation Varicella Zoster in Two Pediatric Patients Presenting With Headache and Rash</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):e449–e451<br><a href="https://journals.lww.com/pidj/pages/default.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/default.aspx</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Case series, n=2; U.S. (Eberly, Manaloor — likely Indiana University/Riley Hospital based on authorship)</li>
+<li><strong>Key Finding:</strong> Two cases of vaccine-strain reactivation varicella zoster virus meningitis occurred in immunocompetent pediatric patients who received routine vaccination series and presented with headache and rash.</li>
+<li><strong>Background:</strong> Vaccine-strain VZV (Oka strain) reactivation causing herpes zoster and rarely zoster meningitis in immunocompetent children is a known but rare phenomenon estimated at approximately 1–2/100,000 vaccine recipients. It is distinguishable from wild-type VZV reactivation only by genetic analysis (Oka-strain genotyping by PCR). Most clinicians may not consider this diagnosis in a vaccinated child with aseptic meningitis.</li>
+<li><strong>Clinical Implications:</strong> In vaccinated children presenting with headache, rash (dermatomal or maculopapular), and CSF pleocytosis, vaccine-strain VZV reactivation should be on the differential. CSF VZV PCR should be sent; if positive, Oka-strain genotyping (available at CDC and some reference labs) confirms vaccine vs. wild-type origin. Treatment with acyclovir is appropriate; corticosteroids remain controversial. <strong>Hypothesis-generating</strong> for the magnitude of this phenomenon; reinforces value of VZV CSF testing in pediatric aseptic meningitis.</li>
+</ul>
+<blockquote>⚠️ Access check: no free full text was found for this paper, so this review may rest on the abstract or secondary sources.</blockquote>
+<blockquote>🗓️ First published 2026-06-03, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="clinical-and-epidemiologic-characteristics-of-pediatric-tularemia-a-case-series">Clinical and Epidemiologic Characteristics of Pediatric Tularemia: A Case Series With a Waterborne Cluster</strong><br><em>The Pediatric Infectious Disease Journal</em>, Online First November 10, 2026<br><a href="https://journals.lww.com/pidj/pages/default.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/default.aspx</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Retrospective case series; 8 patients &lt;18 years of age diagnosed with tularemia between January 2021 and January 2026 in Amasya, Türkiye</li>
+<li><strong>Background:</strong> Tularemia may be difficult to recognize in children because of its nonspecific presentation. This study aimed to describe the epidemiologic, clinical, and diagnostic characteristics of pediatric tularemia in Amasya, Türkiye, emphasizing water exposure, diagnostic delay, and public health response.</li>
+<li><strong>Why This Matters:</strong> Waterborne tularemia clusters (from contaminated water sources) are increasingly recognized in Turkey and Eastern Europe. Recognition in children is frequently delayed due to nonspecific presentation (fever, lymphadenopathy). <em>Francisella tularensis</em> is a Tier 1 select agent — outbreak recognition has biosecurity implications.</li>
+<li><strong>Clinical Implications:</strong> In children with prolonged fever, cervical or submandibular lymphadenopathy, and exposure history (water, rural areas, rodent contact), tularemia should be considered even without classic ulceration. Serologic testing (tube agglutination) and PCR of lymph node aspirate are diagnostic. Doxycycline (or gentamicin for severe disease) is the treatment of choice even in children when other options fail. <strong>Hypothesis-generating</strong> for recognition thresholds.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<hr>
+<p><strong id="clinical-epidemiology-of-cyclosporiasis-in-pediatric-patients-with-acute-diarrhe">Clinical Epidemiology of Cyclosporiasis in Pediatric Patients With Acute Diarrheal Disease — Quindío, Colombia</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11)<br><a href="https://journals.lww.com/pidj/pages/default.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/pages/default.aspx</a><br><strong>PDF:</strong> Paywalled</p>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Cross-sectional, molecular confirmation study; pediatric ED population, Quindío, Colombia</li>
+<li><strong>Background:</strong> <em>Cyclospora cayetanensis</em> is an underrecognized coccidian parasite causing prolonged, relapsing diarrheal illness, particularly in immunocompromised hosts and children in endemic regions. Standard O&amp;P examination has poor sensitivity; molecular confirmation (PCR) substantially increases detection.</li>
+<li><strong>Clinical Implications:</strong> The study emphasizes the need for PCR-based detection for <em>Cyclospora</em> in pediatric diarrheal illness workups, particularly in children from or traveling to endemic regions (Latin America, South Asia). TMP-SMX remains first-line treatment (the only antiprotozoal with proven efficacy). <strong>Practice-informing</strong> for travel medicine and international adoption medicine contexts.</li>
+</ul>
+<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p>No major new PK/PD or precision dosing articles meeting the November 1–15, 2026 date criteria were identified in the targeted journals (AAC, JAC, Clinical Pharmacokinetics, Therapeutic Drug Monitoring) during this period beyond those previously reviewed. This likely reflects the biweekly publication rhythm and holiday season. Monitor upcoming issues.</p>
+<hr>
+<h2>📰 Notable General ID</h2>
+<p><strong id="hantavirus-outbreak-caused-by-andes-virus-linked-to-international-cruise-ship-tr">Hantavirus Outbreak Caused by Andes Virus Linked to International Cruise Ship Travel — United States, 2026</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, November 5, 2026; 75(43):632–639<br><a href="https://doi.org/10.15585/mmwr.mm7543a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7543a1</a><br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7543a1-H.pdf" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7543a1-H.pdf</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Outbreak investigation report; in April 2026, an outbreak of hantavirus infection caused by the Andes virus was identified on the Dutch cruise ship MV Hondius.</li>
+<li><strong>Background:</strong> Andes virus (ANDV) is endemic to South America (Argentina, Chile) and is unique among hantaviruses as the only species with documented person-to-person transmission. It causes hantavirus pulmonary syndrome (HPS) with ~35% case fatality. The United States had reported only one documented case of ANDV, an imported case in 2018.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - As of May 15, 2026, former cruise ship passengers were hospitalized or quarantined in Australia, Canada, France, Germany, the Netherlands, Saint Helena, Singapore, South Africa, Spain, Switzerland, Turkey, and the United States.
+  - The 2026 MV Hondius cruise resulted in 11 confirmed hantavirus cases and 3 deaths.
+  - Serologic testing was completed for 27 contacts, including 18 cruise passengers, and nine contacts who developed symptoms during monitoring. Both IgM and IgG test results were negative for 26 persons; for one contact who might have been exposed previously, only the IgG test result was positive.
+  - Epidemiological investigation confirmed that index cases were exposed during pre-embarkation terrestrial travel in highly endemic rural regions of Argentina and Chile, later manifesting on board.
+  - Genomic analysis (published concurrently in <em>Science</em>, Nov 12, 2026): the cruise-ship viruses were linked to a northern Patagonian Andes virus sensu stricto lineage, documented repeatedly between 2018 and 2025 in the Villa Meliquina/San Martín de los Andes area.
+<ul><li><strong>Public Health Response:</strong> Two CDC Health Alert Network (HAN) notices informed clinicians and health departments about case identification, testing, and biosafety.</li>
+<li><strong>Pediatric Relevance:</strong> While this outbreak primarily affected adults, the differential diagnosis of ANDV HPS must be considered in any pediatric patient who traveled to Patagonia in the past 1–8 weeks presenting with prodromal febrile illness, bilateral pulmonary infiltrates, thrombocytopenia, and elevated hematocrit. ANDV HPS can present in adolescents engaged in ecotourism/hiking. No pediatric cases were confirmed in this outbreak.</li>
+<li><strong>Clinical Implications:</strong> Any febrile illness with respiratory deterioration and thrombocytopenia in a returning Patagonia traveler requires urgent hantavirus testing. Testing is available through state health departments and CDC (RT-PCR, serology). No antiviral therapy (ribavirin) has proven efficacy for ANDV HPS; supportive care in ICU is the mainstay. Alert your travel medicine and emergency teams. <strong>Practice-informing</strong> for travel medicine and ID consultation.</li>
+</ul>
+<hr>
+<p><strong id="lessons-from-measles-resurgence-bangladesh-2026-eid-perspective">Lessons from Measles Resurgence, Bangladesh, 2026 — EID Perspective</strong><br><em>Emerging Infectious Diseases</em>, November 2026; 32(11)<br><a href="https://wwwnc.cdc.gov/eid/article/32/11/26-1019_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/11/26-1019_article</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-1019.pdf" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-1019.pdf</a> (Open Access)</p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Design:</strong> Perspective/outbreak analysis; Bhuiya S et al., Emerging Infectious Diseases</li>
+<li><strong>Background:</strong> During March 15–September 13, 2026, Bangladesh reported 170,638 suspected and 20,006 confirmed measles cases, including 919 deaths among suspected and 100 deaths among laboratory-confirmed cases.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - The outbreak was overwhelmingly pediatric. 81% of cases were in children under five, including 34% in infants under nine months — a group not yet eligible for routine measles vaccination.
+  - As of November 15, 2026, 1,414 new suspected measles cases were reported in a single 24-hour period in Bangladesh, with cumulative suspected cases reaching 248,060 and confirmed cases reaching 25,269.
+  - The 2026 measles outbreak was not merely a biological phenomenon driven by a highly contagious virus; it was a systems-sensitive emergency that exposed the intersection of vaccination disruption resulting from political upheaval, nutritional neglect, disruption of regular vaccine procurement, perceived adverse effects of COVID-19 vaccination, widespread misconceptions, and the long-term disruption of routine immunization services.
+  - Bangladesh's measles-rubella vaccine stocks were exhausted in March 2026, followed by a sharp decline in vaccination coverage.
+<ul><li><strong>Discussion:</strong> The Bangladesh outbreak is the starkest contemporary illustration of how rapidly measles herd immunity collapses when routine immunization infrastructure is disrupted — a lesson directly applicable to the ongoing U.S. outbreak. The 34% of cases in infants &lt;9 months (below vaccine eligibility age) underscores the importance of maternal immunity and of vaccination campaigns reaching as young as 6 months in outbreak settings with low-dose MCV. The Bangladesh case also demonstrates how nosocomial amplification becomes a force multiplier in resource-constrained settings. Connecting this to the U.S. context: once elimination status is lost, the pathway back requires &gt;12 months of interrupted transmission.</li>
+<li><strong>Clinical Implications:</strong> This perspective reinforces the urgency of immunization advocacy. For clinicians caring for refugees or immigrants from Bangladesh (or neighboring countries), measles screening and catch-up vaccination should be prioritized on first contact. <strong>Practice-informing</strong> and contextually essential for understanding the global measles threat.</li>
+</ul>
+<hr>
+<p><strong id="notes-from-the-field-the-first-100-days-of-five-ebola-outbreaks-democratic-repub">Notes from the Field: The First 100 Days of Five Ebola Outbreaks — Democratic Republic of the Congo, Uganda, and West Africa, 2007–2026</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, September 24, 2026; 75(37):576–578<br><a href="https://doi.org/10.15585/mmwr.mm7537e1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7537e1</a><br><em>(Published September 24, 2026; listed as current issue content on MMWR Nov 5, 2026 index)</em><br><strong>PDF:</strong> <a href="https://doi.org/10.15585/mmwr.mm7537e1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7537e1</a></p>
+<blockquote><strong>Date note:</strong> This MMWR Notes from the Field was published September 24, 2026 and appeared in the MMWR's current-issue listing as of November 5, 2026. As it has not been reviewed in prior digests and was prominently featured, it is included for completeness.</blockquote>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Notes from the Field (descriptive epidemiologic comparison)</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - The 2026 Ebola outbreak resulted in 5,458 confirmed cases and 2,606 deaths in DRC in the first 100 days after initial detection, indicating rapid growth. No previous Ebola outbreak caused &gt;800 cases during the first 100 days.
+  - This Ebola outbreak appears to be expanding faster than any previously documented Ebola outbreak, with seven times as many cases 100 days after initial detection than the 2014 Ebola outbreak in West Africa, the largest outbreak worldwide.
+  - The 2026 outbreak, unfolding amid conflict and mass displacement in eastern DRC, has been marked by an estimated basic reproduction number of 1.4–2.1 (central estimate 1.71), disproportionate infection among healthcare workers (7.2% of confirmed cases in DRC, 20% in Uganda), and the continued absence of licensed BDBV-specific vaccines or therapeutics.
+<ul><li><strong>Current Status (as of Nov 15, 2026):</strong> As per previous digest reviews, the outbreak continues with &gt;8,000 confirmed DRC cases as of early October 2026; Uganda declared its outbreak ended following 42-day countdown. No licensed BDBV vaccine or antiviral available.</li>
+<li><strong>Pediatric Relevance:</strong> Healthcare workers in DRC (20% of Uganda cases) represent a transmission risk in facility-based settings — pediatric ward staff in affected regions are at risk. Any child presenting with hemorrhagic fever symptoms and exposure history from DRC should trigger airborne + contact + droplet precautions and immediate public health notification.</li>
+</ul>
+<blockquote>🗓️ First published 2026-09-15, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<p><strong id="hepatitis-a-outbreak-associated-with-cuba-florida-june-2024-february-2026">Hepatitis A Outbreak Associated with Cuba — Florida, June 2024–February 2026</strong><br><em>MMWR Morbidity and Mortality Weekly Report</em>, September 24, 2026; 75(37):567–572 (featured in Nov 5 current issue listing)<br><a href="https://doi.org/10.15585/mmwr.mm7537a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7537a1</a><br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7537a1-H.pdf" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7537a1-H.pdf</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li>
+<li><strong>Design:</strong> Outbreak investigation; examination of 249 confirmed cases of hepatitis A in Florida between June 2024 and February 2026, of which 79 (32%) were associated with an outbreak linked to Cuba.</li>
+<li><strong>Key Findings:</strong></li>
+</ul>  - Among 29 patients who completed supplemental travel questionnaires, 55% had visited Havana; other travel destinations included eight additional Cuban provinces.
+  - HAV genotyping of 18 isolates identified 15 (83%) isolates matching HAV genotype IA outbreak strain 1, consistent with widespread hepatitis A transmission affecting multiple regions of Cuba.
+  - New patients in Florida continued to be identified starting from March 2026, with exposure history in Cuba as recent as August. "The risk of hepatitis A among travelers to Cuba continues," warns the document.
+  - Cuba has not publicly disclosed national epidemiological surveillance data that would allow understanding the true magnitude of hepatitis A in the country.
+<ul><li><strong>Pediatric Relevance:</strong> Hepatitis A disproportionately causes severe disease in unvaccinated children and immunocompromised patients. HAV is vaccine-preventable; ensure travel counseling includes HAV vaccine for children traveling to Cuba. Unvaccinated children immigrating from Cuba should receive HAV vaccine on arrival if not previously vaccinated. Post-exposure prophylaxis (HAV vaccine or IG) within 2 weeks for contacts.</li>
+<li><strong>Clinical Implications:</strong> Counsel families about ongoing Cuba-associated HAV risk. HAV vaccine recommendation should be standard for all pre-travel pediatric consultations involving Cuba travel. <strong>Practice-informing.</strong></li>
+</ul>
+<blockquote>🗓️ First published 2026-09-24, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<h3 id="cutaneous-aspergillosis-in-extremely-preterm-neonates-michigan-and-new-york-2023">Cutaneous Aspergillosis in Extremely Preterm Neonates — Michigan and New York, 2023–2024</h3>
+<em>MMWR Morbidity and Mortality Weekly Report</em>, November 5, 2026; 75(43)
+<em>(Full MMWR text — full DOI pending; listed in MMWR No. 43 current issue)</em>
+Link: <a href="https://www.cdc.gov/mmwr/index2026.html" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/index2026.html</a>
+<p><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<hr>
+<p>This MMWR report describes two clusters of cutaneous aspergillosis in neonatal intensive care units (NICUs) — one in Michigan (October–November 2023) and one in New York (July–September 2024) — investigated by their respective state health departments with CDC involvement.</p>
+<p><strong>Michigan cluster (n = 2):</strong> Both patients were extremely preterm (gestational age [GA] &lt;24 weeks) and developed skin lesions during the first week of life. Cultures and PCR/ITS sequencing confirmed <em>Aspergillus fumigatus</em> in both cases. Both received amphotericin B. The first infant died during the second week of life from septic shock attributed to aspergillosis, <em>Pseudomonas</em> species co-infection, and extreme prematurity; the second infant survived (case fatality: 1/2, 50%). Environmental sampling identified <em>A. fumigatus</em> in one air sample collected near a corridor used for linen transport — the only environmental positive, and no definitive source was established. Mitigation measures included converting negative-pressure areas in the shared nursery to positive pressure, repairing plumbing leaks and flooring, and designating a separate loading dock for clean linens.</p>
+<p><strong>New York cluster (n = 3):</strong> Three neonates were affected — two at GA 24–25 weeks and one at GA &lt;24 weeks — all presenting with skin lesions during the first or second week of life. State public health laboratory ITS sequencing confirmed <em>A. fumigatus</em> in the first isolate; the second and third isolates were reclassified as <em>Aspergillus quadrilineatus</em>. Whole-genome sequencing indicated the two <em>A. quadrilineatus</em> isolates were closely related, suggesting a potential common source. Treatment varied by patient: micafungin (patient 1), voriconazole plus amphotericin B (patient 2), and amphotericin B alone (patient 3). All three survived (case fatality: 0/3, 0%). No environmental sampling was performed; no construction or specific environmental concern was identified on facility assessment. Mitigation included additional linen-dryness checks, replacement of some laundered linens with sterile towels, disposable positioning devices for extremely preterm neonates, sterile gloves for care during the first 4 days of life, chlorhexidine-gluconate–impregnated surgical scrubs for staff and visitors, review of disinfectant products, air-handling system inspection, and proactive replacement of HEPA filters.</p>
+<p>As of September 1, 2026, no additional cases had been identified in either NICU.</p>
+<p><strong>Limitations acknowledged by the authors:</strong> No definitive environmental source was identified in either cluster, consistent with many healthcare-associated mold outbreak investigations. Culture-based case definition may have led to undercounting given variability in culture timing and yield. Because multiple mitigation measures were implemented simultaneously, the effectiveness of any individual intervention cannot be assessed.</p>
+<p><strong>Clinical/IPC Action:</strong> Clinicians should consider cutaneous aspergillosis when evaluating erythematous, ulcerative, necrotic, or otherwise suspicious skin lesions in extremely preterm neonates (&lt;28 weeks GA). Prompt culture or biopsy of suspicious lesions, species-level identification (with relatedness assessment via whole-genome sequencing when available), and multidisciplinary coordination among clinicians, infection preventionists, facility engineers, environmental services, and public health agencies are essential. The authors emphasize that mitigation should not be delayed while awaiting identification of a definitive environmental source. Antifungal choices in this series included amphotericin B (all Michigan patients; NY patients 2 and 3), micafungin (NY patient 1), and combination voriconazole plus amphotericin B (NY patient 2), reflecting center-level variability in approach. Linen handling, airflow optimization, and enhanced skin-assessment protocols are actionable environmental controls even in the absence of a confirmed source.</p>
+<p>[Full text: <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7543.htm]" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7543.htm]</a></p>
+<hr>
+<h3 id="ongoing-bundibugyo-ebola-virus-outbreak-drc-updated-status">Ongoing Bundibugyo Ebola Virus Outbreak — DRC: Updated Status</h3>
+<em>Federal Register / Public Health Order</em>, November 13, 2026
+<p>The incubation period for Ebola disease caused by the Bundibugyo virus is typically between 2 and 21 days, with most people developing symptoms within 4 to 10 days after exposure. The risk of Bundibugyo virus disease introduction into the United States is heightened by the virus's incubation period, which can extend up to 21 days, allowing infected persons to travel internationally while asymptomatic and therefore unlikely to be detected through routine symptom-based screening measures.</p>
+<p>A federal public health order continuing suspension of entry for covered persons from affected countries was issued November 13, 2026 (Federal Register 2026-23114). Clinicians should maintain awareness that the DRC outbreak remains ongoing and uncontrolled, with no approved BDBV-specific vaccine or antiviral.</p>
+<p><strong>Reminder for pediatric teams:</strong> Any child presenting with fever and hemorrhagic features with DRC travel history within 21 days requires immediate airborne + contact + droplet isolation and public health notification before diagnostic workup.</p>
+<hr>
+<p><em>Digest compiled November 15, 2026. Searches focused on PIDJ (Nov 2026 Vol. 45 No. 11), JPIDS (Vol. 15 No. 11), Pediatrics (Nov 2026 Vol. 158 No. 5 / Online First), JAMA Network Open (Nov 2026), EID (Vol. 32 No. 11), and MMWR (No. 43, Nov 5, 2026). Articles with confirmed publication dates within November 1–15, 2026 or formally assigned to November 2026 issues were included. Articles published only as online-ahead-of-print in prior months but formally appearing in the November 2026 print issue of PIDJ were included where the formal issue date fell within the digest window. The AAP UTI CPG (published September 28, 2026, formal October issue) was included given its absence from prior digests and high clinical relevance.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

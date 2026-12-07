@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    May 27 - June 10, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated June 10, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> May 27 - June 10, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>10 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>7 open access</strong> &middot; 3 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: May 27 – June 10, 2026</h1>
+<p><em>Bi-weekly digest generated June 10, 2026. Articles limited to publications from May 27, 2026 to June 10, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p><strong>No unambiguously practice-changing articles identified this period.</strong> The <em>Wickerhamomyces anomalus</em> outbreak reports (EID, June 2026, below) carry infection-control urgency for programs serving NICUs/PICUs in Latin America or resource-limited settings. The BSAC OPAT guidelines contain incremental but clinically meaningful updates for programs managing pediatric IV-to-OPAT transitions.</p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<p><strong id="2026-updated-good-practice-recommendations-for-outpatient-parenteral-antimicrobi">2026 Updated Good Practice Recommendations for Outpatient Parenteral Antimicrobial Therapy (OPAT) in Adults and Children in the UK</strong><br><em>JAC-Antimicrobial Resistance, Published April 22, 2026</em> | <a href="https://doi.org/10.1093/jacamr/dlag044" target="_blank" rel="noopener">https://doi.org/10.1093/jacamr/dlag044</a><br><strong>PDF:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13100498/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC13100498/</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Organization:</strong> British Society for Antimicrobial Chemotherapy (BSAC)</li><br><li><strong>Scope:</strong> Combined adult and pediatric OPAT good practice recommendations (GPRs), updating the 2019 iteration. GPRs for OPAT were first published in 2012 and 2015 for adult and pediatric OPAT, respectively, and then updated in 2019 as a combined set of recommendations for OPAT in all age groups.</li><br><li><strong>Methods:</strong> Working party membership comprised adult and paediatric ID physicians, medical microbiologists, antimicrobial pharmacists, and OPAT clinical nurse specialists. Databases were comprehensively searched from January 1, 2017 to April 17, 2024, with a further search covering April 18, 2024–June 22, 2025. A total of 5,802 references were identified from the first literature search (4,890 for adults and 912 for paediatrics) and 1,306 references (1,115 adult and 191 paediatric) in the second search. Expert consensus via working party iteration and external consultation was used to finalize recommendations.</li><br><li><strong>Key Context:</strong> OPAT involves administration of parenteral antimicrobial therapy in a non-inpatient setting to patients who require this for significant infections but who are well enough not to require inpatient care. Since its development in the 1970s, OPAT has expanded in the UK and globally, with general acceptance that, when delivered within a formal service model with appropriate clinical governance, OPAT is safe and clinically effective, preferred by patients, and cost-effective compared with inpatient care.</li><br><li><strong>Key Recommendations (Pediatric-Relevant):</strong></li><br></ul><br>  <strong>Q1:</strong> For children requiring IV antimicrobials for significant infections but who do not need inpatient care, should OPAT be offered?<br>  <strong>Recommendation:</strong> OPAT should be delivered within a formal, governed service model. Services should include ID/microbiology consultant involvement, structured patient/family education, and defined escalation pathways.<br>  <strong>Strength/Quality:</strong> Good practice recommendation; expert consensus with supportive observational evidence.<br>  <strong>Supporting data:</strong> Evidence base includes 912 pediatric references screened; formal governance associated with reduced adverse events in observational series.</p>
+<p><strong>Q2:</strong> For paediatric OPAT, should self-administration or carer-administration be used as an alternative to infusion centre models?<br>  <strong>Recommendation:</strong> Carer-administration OPAT is recommended as a cost-efficient and patient-preferred alternative for selected children, provided training, governance, and safety-netting are in place.<br>  <strong>Strength/Quality:</strong> Good practice recommendation; observational evidence plus expert consensus. There is compelling evidence to support managing children on IV antimicrobial therapy at home whenever possible, including parent and patient satisfaction, psychological well-being, return to school, reductions in healthcare-associated infection, and cost savings.</p>
+<p><strong>Q3:</strong> What are minimum quality standards for paediatric OPAT governance?<br>  <strong>Recommendation:</strong> All OPAT services should track clinical outcomes (cure, failure, complication, unplanned readmission) as quality indicators, regardless of setting or service model. Updated GPRs will support delivery of safe and effective OPAT by providing a set of quality indicators for OPAT in the UK regardless of the setting or service model.<br>  <strong>Strength/Quality:</strong> Good practice recommendation; consensus.</p>
+<ul><li><strong>Clinical Implications:</strong> <em>Practice-informing</em> for any pediatric ID program running or developing OPAT services. The 2026 update formalizes new evidence on carer-administration, environmental sustainability of OPAT versus inpatient care (a newly incorporated domain), and updated digital monitoring tools. The pediatric-specific evidence base remains thin (191 paediatric references vs. 1,115 adult), limiting grade of most paediatric-specific recommendations. U.S. programs should note this is a UK document; analogous U.S. IDSA/PIDS guidance remains outdated, making this document the strongest contemporary reference.</li>
+</ul>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<p>No new dedicated pediatric antimicrobial stewardship intervention studies were identified in the May 27–June 10, 2026 window meeting inclusion criteria. The JAC-AMR OPAT guidelines above contain stewardship-relevant quality indicator frameworks for ambulatory IV antimicrobials in children.</p>
+<blockquote>⚠️ <em>Note: The PIDJ June 2026 issue (Volume 45, Issue 6) was confirmed as published within the window; however, full article abstracts for individual studies (authors: Geropeppa et al., Cohen et al., Homaira et al., and others indexed at pp. 475–560) were not retrievable in full from publicly accessible sources during this search. See Pediatric ID Studies section below for articles where sufficient data were obtained.</em></blockquote>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<hr>
+<p><strong id="group-a-streptococcus-disease-outbreak-associated-with-a-large-congregate-shelte">Group A Streptococcus Disease Outbreak Associated with a Large Congregate Shelter, Chicago, Illinois, USA, October 2023–January 2024</strong><br><em>Emerging Infectious Diseases (CDC), Volume 32, Number 6 — June 2026</em> | <a href="https://doi.org/10.3201/eid3206.250726" target="_blank" rel="noopener">https://doi.org/10.3201/eid3206.250726</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/6/25-0726_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/6/25-0726_article</a> (PDF available via EID website)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Outbreak investigation / public health response report (descriptive epidemiology with cross-sectional testing). Setting: large congregate family migrant shelter, Chicago, IL, USA. Time period: October 26, 2023–January 3, 2024.</li><br><li><strong>Background:</strong> Group A Streptococcus (GAS) causes both pharyngitis and invasive disease. Congregate settings—particularly those housing families with children—are recognized as high-risk environments for GAS amplification, but outbreak characterization in urban migrant shelters is poorly described. The intersection of crowding, limited health literacy, language barriers, and high pediatric density creates distinct outbreak dynamics not well addressed by existing guidance.</li><br><li><strong>Methods:</strong> Chicago Department of Public Health identified 3 pediatric patients hospitalized with GAS disease during October 26–November 3, 2023, in a large congregate family migrant shelter in Chicago. One patient had invasive GAS infection; 2 had peritonsillar abscesses requiring drainage. Despite infection control measures, GAS pharyngitis cases continued through November 13. Chicago Department of Public Health coordinated clinical partners to perform rapid antigen detection testing (RADT) and throat cultures for residents and staff with pharyngitis symptoms. During November 20, 2023–January 3, 2024, a total of 428 symptomatic persons were evaluated; 166 tested positive for GAS.</li><br><li><strong>Key Findings:</strong></li><br></ul>  - Attack rate: 166/428 (38.8%) symptomatic persons tested positive for GAS.<br>  - Among persons with GAS pharyngitis, median age was 12 years (range 0–45 years); 54.2% were women and girls. Common symptoms included sore throat (87.3%) and fever (63.3%).<br>  - Despite intensive clinical assessment, one pediatric death caused by invasive GAS (iGAS) occurred. The decedent had been tested 13 days before death, tested negative by RADT and culture, and received no antibiotics; postmortem co-infection with COVID-19 and adenovirus was also identified.<br>  - The tragedy highlights the need for re-evaluation and retesting of persistently symptomatic persons after a negative GAS test result, supported by identification of 2 pharyngitis cases among 25 persons tested more than once.<br>  - This response highlights outbreak challenges in large congregate shelters housing children.<br><ul><li><strong>Discussion:</strong> This outbreak illustrates the real-world limitations of RADT in a dynamic outbreak setting — a single negative RADT did not rule out subsequent or missed infection in the pediatric decedent. The co-detection of COVID-19 and adenovirus postmortem introduces complexity in attributing the pediatric death solely to GAS, but iGAS was confirmed. The outbreak architecture — room-by-room screening, mass testing, and coordination between public health and contracted clinical partners — offers a reproducible model for similar congregate settings. Compared to the previously reviewed French pediatric GAS cohort (Emerging Infectious Diseases, 2024), this outbreak features a mixed-age population rather than exclusively pediatric hospital patients, but underscores the same theme of invasive GAS disease among children in high-density environments.</li><br><li><strong>Limitations:</strong></li><br></ul>  - Descriptive outbreak report without a comparator group; no denominator-based incidence calculation for the full shelter population.<br>  - Postmortem co-detections (COVID-19, adenovirus) prevent definitive attribution of the pediatric death to iGAS alone.<br>  - Language barriers may have led to underreporting of symptomatic cases.<br>  - No molecular typing of GAS strains reported (e.g., emm typing, M1UK clone characterization).<br>  - Single shelter, single city; generalizability to other congregate settings requires caution.<br><ul><li><strong>Clinical Implications:</strong> <em>Practice-informing.</em> Key takeaways for pediatric ID/public health:</li><br></ul>  1. A single negative RADT in the context of a known outbreak is insufficient to exclude GAS in a symptomatic child — retesting or empiric treatment should be considered if symptoms persist.<br>  2. Congregate family shelters, including migrant shelters, should be recognized as sentinel environments for iGAS outbreaks; protocols for rapid health department notification and mass RADT deployment should be pre-planned.<br>  3. Language-concordant health communication is a modifiable gap identified in this investigation.</p>
+<hr>
+<p><strong id="outbreak-of-wickerhamomyces-anomalus-formerly-candida-pelliculosa-bloodstream-in">Outbreak of Wickerhamomyces anomalus (formerly Candida pelliculosa) Bloodstream Infections, Venezuela, 2022–2023</strong><br><em>Emerging Infectious Diseases (CDC), Volume 32, Number 6 — June 2026</em> | <a href="https://doi.org/10.3201/eid3206.251978" target="_blank" rel="noopener">https://doi.org/10.3201/eid3206.251978</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/6/25-1978_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/6/25-1978_article</a> (PDF via EID website)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Outbreak investigation; descriptive epidemiology with molecular genotyping (short tandem repeat [STR] analysis) and antifungal susceptibility testing (AFST). Multicenter; 8 hospitals in 3 cities in Venezuela. Time period: August 2022–December 2023.</li><br><li><strong>Background:</strong> <em>Wickerhamomyces anomalus</em> (historically <em>Candida pelliculosa</em>, <em>Pichia anomala</em>, <em>Hansenula anomala</em>) is an emerging opportunistic yeast with a predilection for NICUs and PICUs, particularly in resource-limited settings. <em>W. anomalus</em> has been isolated from soil, grains, fruit juices, and animals. The mortality rate for <em>W. anomalus</em> fungemia is estimated at 30%, comparable to other yeast pathogens in neonates. Prior to this report, the largest described outbreaks were single-center; a Venezuelan multi-city outbreak of this scale had not been published. This report follows on the emerging theme established in the prior digest review of <em>Scheffersomyces spartinae</em> in Pakistani neonates — a pattern of underrecognized non-<em>Candida</em> yeast pathogens causing severe disease in neonatal populations in resource-limited settings.</li><br><li><strong>Methods:</strong> Active surveillance identified BSI cases across 8 hospitals in Caracas, Maracay, and Valencia. STR genotyping was applied to characterize strain relatedness and transmission clusters. AFST was performed per EUCAST/CLSI breakpoints. Epidemiologic clustering was used to support or refute clonal transmission hypotheses.</li><br><li><strong>Key Findings:</strong></li><br></ul>  - During August 2022–December 2023, a total of 110 bloodstream infections caused by <em>W. anomalus</em> were identified across 8 hospitals in 3 cities in Venezuela. Most cases (82/110 in Caracas) occurred in a single pediatric intensive care unit, predominantly among neonates.<br>  - Molecular genotyping indicated multiple events of clonal transmission, which was supported by epidemiologic clustering of patients.<br>  - Antifungal susceptibility testing demonstrated good in vitro activity; most isolates were classified as wild-type. The findings underscore the need for enhanced fungal diagnostics, infection prevention measures, and national surveillance to mitigate hospital-associated fungal transmission in resource-limited settings.<br>  - Although antifungal resistance is on the rise for several notorious yeasts like <em>C. auris</em> and <em>C. parapsilosis</em>, it appears to be rare for <em>W. anomalus</em>.<br>  - Nosocomial clonal outbreaks have been reported mainly in NICUs or PICUs. When <em>W. anomalus</em> fungemia is diagnosed in multiple patients in the same healthcare center, rapid and high-resolution genotyping is required to identify the source and prevent future cases.</p>
+<p><strong id="companion-article-same-eid-issue">Companion Article — Same EID Issue:</strong><br><strong id="wickerhamomyces-anomalus-fungemia-during-healthcare-associated-outbreak-pereira">Wickerhamomyces anomalus Fungemia during Healthcare-Associated Outbreak, Pereira, Colombia, 2025</strong><br><em>Emerging Infectious Diseases (CDC), Volume 32, Number 6 — June 2026</em> | <a href="https://doi.org/10.3201/eid3206.251980" target="_blank" rel="noopener">https://doi.org/10.3201/eid3206.251980</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/6/25-1980_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/6/25-1980_article</a> (PDF via EID website)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Outbreak investigation with WGS genotyping and AFST. Single institution, Pereira, Colombia. Time period: March–July 2025.</li><br><li><strong>Key Findings:</strong></li><br></ul>  - During March–July 2025, ten cases of <em>W. anomalus</em> BSI were identified in Pereira, Colombia, mainly affecting pediatric patients; 9 cases occurred in children (8 neonates and a 5-year-old girl) and 1 case was in an adult. Most neonates were preterm and had multiple underlying conditions, such as congenital anomalies, respiratory complications, and adverse perinatal conditions. All patients required intensive medical interventions, including central and peripheral venous catheters, mechanical ventilation, parenteral nutrition, and, in some cases, surgical procedures.<br>  - Antifungal treatment was primarily caspofungin in approximately half of cases; echinocandin susceptibility was preserved.</p>
+<p><strong id="combined-assessment-of-both-w-anomalus-outbreak-reports">Combined Assessment of Both W. anomalus Outbreak Reports:</strong><br><ul><li><strong>Discussion:</strong> The simultaneous publication of two independent Latin American <em>W. anomalus</em> outbreaks in the same EID issue is not coincidental — it reflects active EID editorial prioritization of this emerging pathogen threat. The Venezuelan outbreak (n=110, 17 months, 8 hospitals) is the largest reported multi-institutional <em>W. anomalus</em> outbreak on record. The Colombian series (n=10, single center) confirms the NICU/PICU neonatal phenotype. Critically, both outbreaks occurred in resource-constrained settings where MALDI-TOF coverage may be incomplete, and conventional biochemical identification methods frequently misidentify <em>W. anomalus</em> as <em>C. pelliculosa</em> (a now-deprecated species name) or other yeasts. Antifungal resistance appears to be rare for <em>W. anomalus</em>, which is reassuring — echinocandin-based therapy appears appropriate, with fluconazole susceptibility generally preserved (though reduced susceptibility isolates have been reported in other series). The pattern parallels what we reviewed previously for <em>Scheffersomyces spartinae</em> in Pakistani neonates, reinforcing the broader theme of novel yeast pathogens emerging in NICUs in resource-limited settings.</li><br><li><strong>Limitations (Venezuela study):</strong></li><br></ul>  - Retrospective case identification may have missed cases prior to enhanced surveillance.<br>  - No mortality data prominently reported in the available abstract/excerpt.<br>  - Absence of environmental/HCW colonization data limits source attribution.<br>  - Resource constraints may have limited completeness of AFST for all isolates.<br><ul><li><strong>Limitations (Colombia study):</strong></li><br></ul>  - Small case series (n=10); underpowered for clinical risk factor analysis.<br>  - Single center; outbreak likely controlled with standard IPC measures.<br><ul><li><strong>Clinical Implications:</strong> <em>Practice-informing for NICUs/PICUs globally; practice-changing for programs in Latin America and other resource-limited settings.</em></li><br></ul>  1. <strong>Identification:</strong> Programs should ensure MALDI-TOF (or equivalent) is capable of correctly identifying <em>W. anomalus</em> / <em>C. pelliculosa</em> — these organisms are frequently misidentified with chromogenic agar or API strips. If identification is uncertain, WGS or 18S rRNA sequencing should be pursued.<br>  2. <strong>Clustering alert:</strong> Two or more <em>W. anomalus</em> BSIs in a NICU/PICU within any rolling 4–6 week window should trigger immediate IPC investigation, including STR or WGS genotyping to assess clonality.<br>  3. <strong>Treatment:</strong> Wild-type susceptibility profiles support use of fluconazole (PKPD target-optimized dosing) or an echinocandin as empiric/definitive therapy. Azole resistance, while rare, has been reported — AFST should be performed on all clinical isolates.<br>  4. <strong>Surveillance:</strong> National/regional fungal surveillance in Latin America and South Asia should explicitly include <em>W. anomalus</em> as a notifiable yeast pathogen.</p>
+<hr>
+<p><strong id="identification-of-novel-recombinant-human-adenovirus-genotype-b117-from-pediatri">Identification of Novel Recombinant Human Adenovirus Genotype B117 from Pediatric Cases, China</strong><br><em>Emerging Infectious Diseases (CDC), Volume 32, Number 6 — June 2026</em> | <a href="https://doi.org/10.3201/eid3206.250940" target="_blank" rel="noopener">https://doi.org/10.3201/eid3206.250940</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/6/25-0940_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/6/25-0940_article</a> (PDF via EID website)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Case report / virological surveillance study with genomic characterization. Beijing Children's Hospital, China. Cases detected during molecular surveillance 2014–2024.</li><br><li><strong>Background:</strong> Human adenoviruses (HAdVs) of subgroup B, particularly HAdV-B3 and HAdV-B7, are well-established causes of severe pneumonia in children. Recombination among HAdV strains is a recognized mechanism of genomic evolution with potential changes in transmissibility and virulence. During molecular surveillance of HAdVs in children hospitalized with acute lower respiratory tract infections in Beijing during 2014–2024, the most prevalent genotypes were HAdV-B114 (53.85%) and HAdV-B7 (27.18%).</li><br><li><strong>Key Findings:</strong></li><br></ul>  - A novel recombinant HAdV designated HAdV-B117 was identified in two pediatric patients. Amino acid substitutions and deletions were observed in pivotal regions of 3 major capsid proteins, predicted to alter protein structure. In vitro, the replication kinetics of HAdV-B117 were similar to those of HAdV-B3 and HAdV-B7. Clinical manifestations resembled severe pneumonia caused by HAdV-B3 or HAdV-B7. Both children recovered after treatment.<br>  - The emergence of HAdV-B117 highlights the need for continuous genomic surveillance of HAdVs to detect novel recombinants with potential public health effects.<br><ul><li><strong>Discussion:</strong> HAdV recombination is an established evolutionary phenomenon; prior notable events include the emergence of HAdV-B55 (a recombinant of B11 and B14 capsid genes), which caused severe and fatal pneumonia outbreaks in China and elsewhere in the 2000s–2010s. HAdV-B117 appears to be a capsid recombinant with molecular architecture distinct from currently known genotypes. The similar in vitro replication kinetics to HAdV-B3/B7 do not indicate enhanced virulence at this time, but recombination in the major capsid protein penton fiber/hexon regions can theoretically affect tissue tropism and immune evasion. With only two cases reported, epidemiological risk assessment is premature.</li><br><li><strong>Limitations:</strong></li><br></ul>  - Only two clinical cases identified; no epidemiological data on transmission chains.<br>  - In vitro replication data does not necessarily predict in vivo pathogenicity.<br>  - No neutralization data from convalescent sera; immune evasion potential unknown.<br>  - Single-center, single-country report; global prevalence unknown.<br><ul><li><strong>Clinical Implications:</strong> <em>Hypothesis-generating / surveillance-relevant.</em> Clinicians should be aware that standard HAdV typing by immunofluorescence or non-sequencing PCR will NOT distinguish HAdV-B117 from other subgroup B adenoviruses. Any cluster of severe HAdV-B pneumonia in children that does not type definitively to B3, B7, B14, or B55 warrants submission to a reference laboratory for genomic characterization. No change to empiric management is indicated (supportive care ± cidofovir for severe/immunocompromised cases).</li><br></ul><br><hr></p>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p>No new pediatric PK/PD or precision dosing articles falling strictly within the May 27–June 10, 2026 window were identified with sufficient retrievable data in targeted journals (Clinical Pharmacokinetics, Therapeutic Drug Monitoring, AAC, JAC) during this search cycle. The JAC homepage did highlight an ongoing study on antimicrobial concentrations in critically ill children receiving CRRT as a featured item, but the publication date could not be confirmed as within the current window. This category will be monitored for the next digest.</p>
+<blockquote>🔍 <em>The JAC homepage currently features a study examining whether antimicrobial concentrations in critically ill children on CRRT are therapeutic</em> — critically ill children receiving CRRT may experience sub-therapeutic antimicrobial concentrations leading to treatment failure and antimicrobial-resistant pathogens; the objective is to determine whether antimicrobial concentrations are adequate. Date of publication was not confirmable within the May 27–June 10 window; <strong>this article will be re-evaluated in the next digest cycle.</strong></blockquote>
+<hr>
+<h2>📰 Notable General ID</h2>
+<p><strong id="pidj-volume-45-issue-6-june-2026-table-of-contents-note">PIDJ Volume 45, Issue 6 (June 2026) — Table of Contents Note</strong><br>The June 2026 issue of PIDJ was confirmed published within our review window. Authors Geropeppa, Tsagkli, Papadatou, Efthymiou, Tagarro, Galanakis, and Spoulou published an article at pages 536–542. Authors Cohen, Batard, Romain, Thollot, Benani, Béchet, Romain (C), and Levy published at pages 543–548. Authors Homaira, Qian, Scaria, Stepien, Macartney, and Liu published at pages 554–560. Full-text access to these articles was behind the LWW paywall and abstracts were not retrievable in sufficient detail during this search. Readers with institutional PIDJ access should review this issue directly. These studies will be prioritized for abstract-level review in the next digest if full text remains inaccessible.</p>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p><strong id="mmwr-status-note-june-2026">MMWR Status Note (June 2026)</strong><br>The MMWR index confirms the most recent available issue is <strong>May 14, 2026 (No. 18)</strong>. MMWR stopped publishing October 1, 2025 at the start of the US federal government shutdown; staff were laid off but reinstatement occurred and MMWR resumed publication November 20, 2025. MMWR also missed its February 5, 2026 publishing date due to a lapse in appropriations. Reports indicate that at least one COVID-19 vaccine effectiveness analysis was delayed pending review by CDC leadership. As of June 10, 2026, <strong>no MMWR issue has been published in the May 27–June 10, 2026 window.</strong> This represents a surveillance gap: weekly epidemiological reports, outbreak notifications, and pediatric immunization updates that would typically appear in this window are absent.</p>
+<blockquote>⚠️ <strong>Action item for ASP/ID programs:</strong> The operational disruption to MMWR publication means clinicians should monitor CDC's emergency reporting pages and state health department channels directly for outbreak notifications that would typically appear in MMWR. The most recent MMWR pediatric-relevant items (through May 14) included H5N1/H5N5 avian influenza updates, with no new pediatric-specific disease reports identified in the May 14 issue.</blockquote>
+<hr>
+<h2>🔎 Search Coverage Notes &amp; Limitations</h2>
+<p><strong id="journals-searched-this-period">Journals searched this period:</strong><br><ul><li>✅ PIDJ (June 2026 issue confirmed published; paywalled articles identified but not reviewable)</li><br><li>✅ Emerging Infectious Diseases (Volume 32, Number 6, June 2026 — open access, fully reviewed)</li><br><li>✅ JAC-Antimicrobial Resistance (OPAT guidelines confirmed open access; April 22 publication — borderline of window; included given clinical relevance)</li><br><li>✅ MMWR (confirmed no new issues within window)</li><br><li>✅ JPIDS advance articles (most recent advance article confirmed as April 25, 2026 — outside window)</li><br><li>⚠️ CID, JAMA Peds, Pediatrics, AAC, JAC, CMI, OFID — searched; no new pediatric-specific articles within window confirmed with sufficient retrievable data</li><br></ul><br><strong>Acknowledged gaps:</strong> The PIDJ June 2026 articles by Geropeppa et al., Cohen et al., and Homaira et al. are within scope but remain paywalled. No new JPIDS advance articles were published after April 25, 2026. The previously reported MMWR publication disruptions continue to affect surveillance reporting availability.</p>
+<hr>
+<p><em>This digest was compiled using targeted searches of primary source journals, PubMed Central, and CDC/EID databases. All articles are verified to have publication dates within the May 27–June 10, 2026 window unless otherwise noted. Articles from prior digest periods are referenced for context only and are not re-reviewed.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

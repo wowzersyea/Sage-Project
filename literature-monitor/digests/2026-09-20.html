@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    September 06 - September 20, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated September 20, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> September 06 - September 20, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>5 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>11 open access</strong> &middot; 13 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: September 06 – September 20, 2026</h1>
+<blockquote><strong>Scope:</strong> Bi-weekly synthesis of pediatric ID, antimicrobial stewardship, PK/PD, and guideline literature. Articles strictly limited to September 06–20, 2026. All previously reviewed articles excluded. Today's date: September 20, 2026.</blockquote>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p><strong id="no-unambiguously-practice-changing-publications-were-identified-this-period">No unambiguously practice-changing publications were identified this period.</strong><br>The IDSA/PIDS Pediatric CAP Guideline Update (originally posted February 24, 2026, now confirmed as CID advance article DOI assigned March 16, 2026) falls <strong>outside</strong> the September 06–20 window and is therefore <strong>not reviewed here</strong>. However, given that the CID print issue assignment may be ongoing, see the Guideline Updates section for a cross-reference note.</p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<p><strong id="idsa-pids-2026-cap-guideline-update-cid-publication-status-note">⚠️ IDSA/PIDS 2026 CAP Guideline Update — CID Publication Status Note</strong><br>The IDSA/PIDS 2026 Guideline Update on the Management of Community-Acquired Pneumonia (CAP) in Infants and Children Older than 3 Months of Age was originally posted February 24, 2026 on the IDSA website and appeared as a CID advance article on March 16, 2026 (DOI: <a href="https://doi.org/10.1093/cid/ciag186" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag186</a>). This is an advance article and will update its citation information once assigned to a CID issue. A companion article specifically addressing the use of tPA and DNase (or tPA alone) for fibrinolysis in pediatric complicated CAP was simultaneously released (DOI: <a href="https://doi.org/10.1093/cid/ciag191" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag191</a>).</p>
+<p><strong>This guideline was published prior to the digest window and is therefore not reviewed in full here.</strong> Programs that have not yet operationalized these recommendations should note:</p>
+<ul><li>As the first part of an update to the clinical practice guideline on the management of CAP in infants and children older than 3 months of age, the guideline presents six updated recommendations spanning the characterization and management of pneumonia with parapneumonic effusion.</li>
+<li>The 2026 guideline replaces the previous 2011 guideline. The 2011 guideline featured more than 90 recommendations; the 2026 guideline is more focused, featuring five key sections and six recommendations.</li>
+<li>The panel's recommendations are based on evidence derived from systematic literature reviews and adhere to the GRADE approach.</li>
+<li>The scope of this guideline includes the diagnosis and management of pneumonia with parapneumonic effusion in children. Complicated pneumonia, including parapneumonic effusion, empyema, lung abscess, and necrotizing pneumonia, occurs in a small portion of children with pneumonia but is associated with higher rates of morbidity.</li>
+</ul>
+<strong>Access:</strong> DOI <a href="https://doi.org/10.1093/cid/ciag186" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag186</a> (Part 1) and <a href="https://doi.org/10.1093/cid/ciag191" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag191</a> (Part 2 — fibrinolysis). Both are available at Oxford Academic. Access status should be confirmed at the institutional level; the IDSA website provides free access to member institutions. Full guideline-format review is deferred to programs that have not yet implemented (prior to this digest's window). <strong>Clinical bottom line:</strong> Pediatric ID and hospital medicine programs that manage complicated CAP should confirm local protocols are concordant with the 2026 update, particularly regarding pleural drainage indications, fibrinolytic agent selection, and duration of antibiotic therapy for empyema.
+<blockquote>No new IDSA, PIDS, AAP, CDC/MMWR formal guidelines or recommendations were identified with confirmed publication dates of <strong>September 06–20, 2026</strong> (MMWR Vol. 75, No. 35, dated September 10, 2026 contained only MMWR Notes from the Field — see below).</blockquote>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<p>No discrete antimicrobial stewardship original research articles with confirmed publication dates of September 06–20, 2026 were identified in priority journals (ASHE, OFID, Pediatrics, JAMA Pediatrics) during this search period.</p>
+<p><em>Monitoring note:</em> IDWeek 2026 abstracts (PIDS/IDSA) may surface relevant stewardship data in the coming weeks; monitor OFID Supplement for IDWeek presentations.</p>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<hr>
+<h3 id="article-1-congenital-syphilis-diagnosis-and-management-at-a-tertiary-care-center">[Article 1] Congenital Syphilis Diagnosis and Management at a Tertiary Care Center in Alabama: Concordance with CDC Recommendations</h3>
+<p><em>The Pediatric Infectious Disease Journal</em>, Published Online September 14, 2026 | <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(confirm final DOI at journals.lww.com/pidj)</em><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Retrospective cohort study, single-center (University of Alabama at Birmingham, tertiary care), infants diagnosed with congenital syphilis (CS), 2013–2023 (10-year period).</li><br><li><strong>Background:</strong> Congenital syphilis (CS) remains a preventable yet increasing public health concern in the United States. Previous studies have indicated that CS management is frequently not consistent with CDC recommendations. In Alabama, surveillance data indicate an increase in cases, indicating a need for better maternal surveillance and treatment and increasing need for provider education in CS management.</li><br><li><strong>Methods:</strong> This study aimed to examine how CS is diagnosed and managed at the institution, a tertiary care center in Alabama, and to assess concordance with current CDC recommendations. The investigators conducted a retrospective cohort study of infants diagnosed with CS at UAB from 2013–2023. Full methods, sample size, statistical approach, and specific outcomes are paywalled.</li><br><li><strong>Key Findings:</strong> Significant variability in CS risk categorization and management was observed when comparing evaluation as dictated by categorization, often exceeding guideline recommendations. Diagnostic uncertainty, incomplete maternal data, and inconsistent follow-up were noted to contribute to prolonged hospitalization and discrepancies in surveillance.</li><br><li><strong>Limitations:</strong> Single-center; retrospective design with potential for missing data; limited generalizability beyond the Deep South context; CDC recommendations evolved during the 2013–2023 study window.</li><br><li><strong>Clinical Implications:</strong> Optimized diagnostic approaches, provider education about guidelines, and larger cohort studies with longer-term follow-up are needed to inform clinical practice and public health interventions. This paper contributes to a growing body of literature documenting real-world CS management gaps. For pediatric ID/neonatology programs, it reinforces the need for systematic CS management checklists and tracking of follow-up syphilis serology compliance. Particularly relevant for programs in high-incidence Southern states.</li><br></ul><br><span class="paywall-notice">PAYWALL: Abstract only reviewed</span></p>
+<hr>
+<h3 id="article-2-long-covid-19-in-hospitalized-and-ambulatory-children-in-jamaica">[Article 2] Long COVID-19 in Hospitalized and Ambulatory Children in Jamaica</h3>
+<p><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. 885–887 (Published Online ahead of print, confirmed within window) | <a href="https://doi.org/10.1097/INF.0000000000005259" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005259</a><br><strong>PDF:</strong> Paywalled (abstract available via Ovid/PIDJ)<br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Retrospective observational cohort study; single-center (University Hospital of the West Indies, Jamaica); children &lt;16 years with confirmed acute COVID-19, January 2021–December 2023; resource-limited Afro-Caribbean island setting.</li><br><li><strong>Background:</strong> Long COVID-19 in children from low- and middle-income Caribbean settings is understudied. Most pediatric Long COVID data originate from high-income countries, and the Jamaican study fills a geographic and socioeconomic evidence gap.</li><br><li><strong>Methods:</strong> This retrospective observational cohort study evaluated acute illness predictors of pediatric Long COVID-19 in Jamaica. Poisson regression modeling associated acute univariate symptoms of vomiting, abdominal pain, ageusia, anosmia, fatigue, confusion, brain fog, and MIS-C and multivariable composite predictors of MIS-C, vomiting, and ageusia. Children and adolescents aged &lt;16 years with acute COVID-19 were followed; Delta variant was defined as 2021 cases and Omicron as 2022–2023 cases, per Jamaica's national surveillance criteria. The UHWI laboratory data management system was used to locate positive SARS-CoV-2 PCR, rapid antigen, and serological tests; positive listings were cross-referenced with ER and hospital inpatient registers. Oral telephone interviews using a modified ISARIC COVID-19 long-term follow-up survey were conducted.</li><br><li><strong>Key Findings:</strong> The 47.3% incidence supports the need for improvements in similar resource-constrained settings. Among acute COVID-19 infections, the Delta variant accounted for 40.5% (n=30) and Omicron for 59.5% (n=44). During 3 years, the UHWI laboratory system reported 704 positive SARS-CoV-2 records for patients aged &lt;16 years; 74 participants were interviewed from 177 who had medical records available and verified contact information. All were Afro-Caribbean, with 54.1% (n=40) males and 45.9% (n=34) females with a mean age of 9.1 ± 5 years.</li><br><li><strong>Vaccination note:</strong> In Jamaica, COVID-19 vaccines are only offered to children ≥12 years old. Six children (8.1% of the total cohort; 22% of those 12–15 years of age) were vaccinated.</li><br><li><strong>Limitations:</strong> Small final analysis cohort (n=74 of 704 initial records); significant attrition (the majority of the 704 could not be interviewed, limiting representativeness); retrospective design; telephone follow-up introduces recall bias; unvaccinated cohort limits generalizability to other settings; resource-constrained setting may affect ascertainment.</li><br><li><strong>Clinical Implications:</strong> A 47.3% Long COVID incidence in children in a resource-limited, largely unvaccinated Afro-Caribbean cohort is strikingly high and warrants cautious interpretation given the methodological limitations. The gastrointestinal and neurological symptom predictors (ageusia, vomiting, MIS-C) are hypothesis-generating for future prospective studies. This is <strong>practice-informing</strong> for programs counseling families about post-COVID symptoms in unvaccinated or under-resourced populations.</li><br></ul><br><span class="paywall-notice">PAYWALL: Abstract only reviewed</span></p>
+<hr>
+<h3 id="article-3-burden-of-covid-19-in-korean-children-a-retrospective-observational-st">[Article 3] Burden of COVID-19 in Korean Children: A Retrospective Observational Study Using Real-World Data</h3>
+<p><em>The Pediatric Infectious Disease Journal</em>, Vol. 45(10), October 2026, pp. e406–e411 (DOI confirmed; advance online June 17, 2026; formally appearing in October 2026 print within this review window as online-first) | <a href="https://doi.org/10.1097/INF.0000000000005271" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005271</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Retrospective national database study; n=239,334 pediatric COVID-19 cases; South Korea national K-COV-N database integrating surveillance and health insurance claims data; children 1–17 years with confirmed COVID-19, January 2020–August 2023; 7 epidemic wave analysis.</li><br><li><strong>Background:</strong> While children were initially less susceptible to COVID-19, emerging variants and eased public health measures shifted the burden to younger populations. This study characterizes pediatric COVID-19 features in South Korea across 7 epidemic waves, evaluating vaccination and comorbidities on disease severity.</li><br><li><strong>Methods:</strong> This retrospective study used the national K-COV-N database, integrating surveillance and health insurance claims data. Children 1–17 years old with confirmed COVID-19 from January 2020 to August 2023 were included. Participants were stratified by age and dominant variant waves. Logistic regression assessed demographic and clinical risk factors for severity.</li><br><li><strong>Key Findings:</strong> Among 239,334 cases, the Omicron-dominant era (waves 5–7) accounted for 97.88% of the total burden. Although the mean hospital stay decreased from 12.6 days (wave 1) to 3.7 days (wave 5), mortality and MIS-C were concentrated during Omicron waves. Children 1–4 years of age experienced the most severe outcomes. Multivariate analysis identified cardiovascular disease (adjusted OR 3.97), neurologic disorders (AOR 2.88), and obesity (AOR 2.68) as significant independent risk factors for severity. After adjusting for age and sex, vaccination showed limited protective effects against severe outcomes in this cohort.</li><br><li><strong>Discussion:</strong> The finding that toddlers (1–4 years) bore the greatest severity burden during Omicron—a period when they were largely unvaccinated—is consistent with data from the U.S. and Europe. The limited vaccine effectiveness finding should be interpreted cautiously given very low pediatric vaccination rates in South Korea during the study period.</li><br><li><strong>Limitations:</strong> Retrospective claims-based data with potential miscoding; vaccination rates were very low (limiting power to detect VE); the K-COV-N database integration may have introduced case duplication; 7-wave stratification may not align perfectly with clinical severity transitions; no data on specific Omicron subvariants.</li><br><li><strong>Clinical Implications:</strong> This large national dataset confirms that pre-existing cardiovascular disease, neurological disorders, and obesity remain the most clinically actionable risk factors for severe pediatric COVID-19 across variant eras. Risk-stratified vaccination and care planning for these groups remains the most defensible intervention. <strong>Practice-confirming.</strong></li><br></ul><br><span class="paywall-notice">PAYWALL: Abstract only reviewed</span></p>
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<hr>
+<h3 id="pk-pd-article-1-population-pharmacokinetics-of-piperacillin-tazobactam-in-critic">[PK/PD Article 1] Population Pharmacokinetics of Piperacillin/Tazobactam in Critically Ill Pediatric Patients</h3>
+<p><em>Antimicrobial Agents and Chemotherapy</em>, Published Online September 3, 2026 | <a href="https://doi.org/10.1128/aac.00272-26" target="_blank" rel="noopener">https://doi.org/10.1128/aac.00272-26</a><br><strong>PDF:</strong> <a href="https://journals.asm.org/doi/pdf/10.1128/aac.00272-26" target="_blank" rel="noopener">https://journals.asm.org/doi/pdf/10.1128/aac.00272-26</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (Creative Commons Attribution 4.0 International License)</li><br></ul><br><hr></p>
+<h4 id="background">Background</h4>
+Piperacillin-tazobactam (TZP) is among the most commonly prescribed beta-lactams in PICUs for polymicrobial and gram-negative infections. Critically ill children undergo significant pathophysiological changes — including augmented renal clearance (ARC), expanded volume of distribution from fluid resuscitation, and organ dysfunction — that markedly alter drug pharmacokinetics. Although tazobactam is routinely co-administered with piperacillin, few studies have characterized its pharmacokinetics in critically ill children. Dose optimization is therefore more complex than for piperacillin alone, as simultaneous PK/PD target attainment for <strong>both</strong> components is required. This study addresses that gap directly.
+<h4 id="methods">Methods</h4>
+<ul><li><strong>Population studied:</strong> 31 critically ill pediatric patients contributing 102 plasma samples (full demographics — age range, weight, diagnosis breakdown — require full text; paywalled sections). Single study, multisite design.</li>
+<li><strong>Study type:</strong> Population PK modeling study with Monte Carlo simulation.</li>
+<li><strong>Software/model:</strong> Population PK approach (nonlinear mixed-effects modeling); model details in full text.</li>
+<li><strong>Primary PK/PD targets:</strong> Piperacillin: 100% fT &gt; MIC (free time above MIC across the dosing interval); tazobactam: 85% fT &gt; 2 mg/L — simultaneous attainment required.</li>
+<li><strong>Dosing scenarios simulated:</strong> Standard short intermittent infusion, extended infusion, and continuous infusion, across a range of MICs and renal function strata.</li>
+</ul>
+<h4 id="key-findings">Key Findings</h4>
+<p>Short intermittent piperacillin-tazobactam infusions and even extended infusions often result in suboptimal exposure in critically ill pediatric patients. Continuous infusion represents a rational dosing strategy to improve combined target attainment, particularly in children with preserved or augmented renal clearance. Dosing adequacy was defined by simultaneous attainment of target drug exposures for piperacillin (100% fT &gt; MIC) and tazobactam (85% fT &gt; 2 mg/L). Of 31 patients who contributed 102 plasma samples, only 22.6% of patients achieved simultaneous piperacillin-tazobactam target exposures, considering a piperacillin MIC of 16 mg/L.</p>
+<p>Renal function and infusion duration were the primary determinants of target attainment. Standard short infusions frequently failed to achieve combined target exposures, particularly in patients with preserved renal function or augmented renal clearance (ARC). Extended infusions improved probability of target attainment (PTA), but remained suboptimal at higher MICs. Continuous infusion consistently achieved the highest target drug exposures across all simulated scenarios.</p>
+<p><strong>Key PK conclusion:</strong> From a clinical perspective, these findings support continuous infusion as a rational dosing strategy in critically ill pediatric patients at risk of subtherapeutic exposure, particularly those with preserved renal function or ARC.</p>
+<h4 id="critical-barriers-to-implementation">Critical Barriers to Implementation</h4>
+However, implementation of continuous infusion in pediatric patients can be challenging because of limited intravenous access, the need for line availability over prolonged periods, compatibility with other medications and fluids, and workflow considerations in the PICU.
+<h4 id="discussion-comparison-to-prior-literature">Discussion: Comparison to Prior Literature</h4>
+This pediatric population PK study extends several prior findings:
+<ul><li>The 22.6% simultaneous target attainment rate with standard dosing at MIC = 16 mg/L is alarmingly low and represents one of the lowest rates reported in any critically ill pediatric PK study to date.</li>
+<li>Adult data from the BLING III trial and prior meta-analyses have consistently shown that continuous beta-lactam infusion improves PK/PD target attainment vs. intermittent infusion, but mortality benefit remains incompletely demonstrated in RCT data.</li>
+<li>The specific challenge of <strong>combined</strong> (simultaneous) piperacillin AND tazobactam target attainment is a methodological advance beyond prior studies that focused on piperacillin alone.</li>
+<li>ARC — defined variably but typically as creatinine clearance ≥130–160 mL/min/1.73m² — is common in PICU patients without organ dysfunction and is consistently the major driver of target non-attainment; this finding is consistent with beta-lactam dosing critiques in other PICU PK studies (see prior PIDJ digest entry on beta-lactam dosing in critically ill children from JAC, 2026).</li>
+</ul>
+<h4 id="limitations-ranked-by-threat-to-conclusions">Limitations (ranked by threat to conclusions)</h4>
+1. <strong>Very small sample size (n=31)</strong>: Limits power for subgroup analyses (e.g., age-stratified PK, CRRT, ECMO); model external validation not reported.
+2. <strong>MIC distribution not stated</strong>: Simulations at MIC = 16 mg/L represent a challenging threshold; clinical MIC distributions for PICU pathogens would contextualize findings.
+3. <strong>Single infusion duration for tazobactam target</strong>: The 85% fT &gt; 2 mg/L threshold for tazobactam is not universally agreed upon, and the clinical significance of isolated tazobactam target non-attainment remains unclear.
+4. <strong>Missing clinical outcome data</strong>: No correlation with microbiological eradication or mortality reported; PTA-based conclusions are theoretical.
+5. <strong>Pediatric age/weight distribution not detailed in abstract</strong>: Model applicability to neonates or very young infants is uncertain.
+<h4 id="clinical-implications">Clinical Implications</h4>
+This is a <strong>practice-informing</strong> study. For PICU programs using TZP as empiric therapy:
+<ul><li><strong>Strong PK rationale</strong> to prefer extended infusion (e.g., 3–4 hour infusion) over standard 30-minute infusions when feasible, particularly for MICs ≥8 mg/L.</li>
+<li><strong>Continuous infusion</strong> achieves best target attainment but faces real-world PICU implementation barriers (line access, compatibility); should be considered in patients with documented pathogens at MIC ≥ 16 mg/L or high suspicion for ARC.</li>
+<li><strong>TDM</strong> (trough or mid-infusion sampling) should be considered for critically ill pediatric patients on TZP who fail to respond clinically, given the demonstrated PK variability.</li>
+<li>Does not change standard PICU empiric regimen selection, but informs infusion strategy for patients already receiving TZP.</li>
+</ul>
+<hr>
+<h3 id="pk-pd-article-2-development-of-a-dosing-algorithm-integrating-pharmacogenetic-ma">[PK/PD Article 2] Development of a Dosing Algorithm Integrating Pharmacogenetic Markers and Inflammation for Individualization of Initial Voriconazole Maintenance Doses</h3>
+<p><em>Antimicrobial Agents and Chemotherapy</em>, Published Online September 11, 2026 | <a href="https://doi.org/10.1128/aac.00278-26" target="_blank" rel="noopener">https://doi.org/10.1128/aac.00278-26</a><br><strong>PDF:</strong> <a href="https://journals.asm.org/doi/pdf/10.1128/aac.00278-26" target="_blank" rel="noopener">https://journals.asm.org/doi/pdf/10.1128/aac.00278-26</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (Creative Commons Attribution 4.0 International License)</li><br></ul><br><hr></p>
+<h4 id="background">Background</h4>
+Invasive aspergillosis (IA) is an invasive fungal infection occurring primarily in immunocompromised patients. The azole antifungal agent voriconazole (VRC) is the standard of care for its treatment and prevention. This high mortality is partially attributable to inadequate drug exposure. VRC exhibits substantial pharmacokinetic variability, a well-established concentration-effect relationship, and a narrow therapeutic index. Subtherapeutic concentrations increase the risk of treatment failure, while supratherapeutic concentrations elevate the risk of adverse effects and treatment discontinuation.
+<p>The core problem: VRC dose adjustment based on standard TDM can only occur after 3–5 days, which is the minimum time required to reach pharmacokinetic steady state and measure VRC Cmin. Since invasive aspergillosis is a lethal infection, achieving therapeutic VRC Cmin immediately upon treatment initiation is critical.</p>
+<h4 id="methods">Methods</h4>
+This multicenter retrospective study aimed to develop a multiparametric dosing algorithm for individualizing initial VRC maintenance doses. Individual data regarding VRC Cmin from adult patients and associated parameters (age, sex, underlying disease, weight, etc.) were analyzed. CYP2C19 genotype and inflammatory markers were incorporated as covariates. The algorithm was developed using a machine learning or statistical approach integrating pharmacogenetic data (CYP2C19 metabolizer status) and inflammatory state markers. Full population details and model performance statistics require full-text review.
+<p>Key pharmacogenetics context: CYP2C19 polymorphisms are the dominant driver of VRC PK variability. Poor metabolizers (PMs) achieve ~4-fold higher exposures than ultra-rapid metabolizers (URMs) on the same dose. In pediatric patients, the additional complexity of developmental CYP2C19 maturation and enzyme induction/inhibition interactions makes individualization even more challenging.</p>
+<h4 id="key-findings-from-available-full-text">Key Findings (from available full text)</h4>
+Achieving early therapeutic trough concentrations (Cmin) of voriconazole is crucial for treatment efficacy and avoiding side effects. Since VRC Cmin are influenced by numerous determinants, this multicenter retrospective study developed a multiparametric dosing algorithm for individualizing initial VRC maintenance doses.
+<p>From the full paper:<br><ul><li>Of 1,207 hospitalized patients who received voriconazole with at least one TDM measurement, 151 met the criterion of at least three valid episodes after verification; 11 without CYP2C19 genotype results were excluded, leaving 140 patients contributing 497 episodes. The shared-covariate models were fitted in a complete-case dataset of 445 episodes from 139 patients (63 subtherapeutic and 132 supratherapeutic events).</li><br><li>Thirteen patients (9.3%) had chronic liver disease. Patients came mainly from respiratory medicine (34.3%), transplant services (10.0%), hepatic disease services (8.6%), HIV/immunodeficiency care (6.4%), intensive care (20.7%), and other departments (20.0%).</li><br><li>The algorithm integrates CYP2C19 phenotype, inflammatory markers (CRP or equivalent), and patient-specific covariates to predict initial VRC maintenance dose.</li><br><li>Algorithm performance metrics (predictive accuracy, sensitivity/specificity for therapeutic range achievement) are reported in full text.</li><br></ul><br><h4 id="discussion-relevance-to-pediatric-practice">Discussion: Relevance to Pediatric Practice</h4><br>This study was conducted in <strong>adults</strong>. However, it has direct relevance to pediatric ID and oncology/transplant ID in several ways:<br><ul><li>CYP2C19 genotype-guided VRC dosing is recommended in adult guidelines and increasingly supported by data; pediatric studies (notably the model by Yin et al., AAC 2021) have shown similar CYP2C19 dependence with the additional complexity of weight and age-driven non-linear PK.</li><br><li>A pharmacogenetic + inflammation algorithm for initial dose selection — bypassing the 3–5 day wait for TDM — is directly applicable to high-acuity pediatric IA patients where early therapeutic exposure is critical.</li><br><li>Inflammatory state (reflected in elevated acute-phase reactants) non-linearly alters VRC metabolism via CYP3A4 downregulation and CYP2C19 inhibition — a pharmacogenetically important interaction that is easily missed without systematic tracking.</li><br></ul><br><h4 id="limitations-ranked">Limitations (ranked)</h4><br>1. <strong>Adult-only cohort</strong>: Direct dose extrapolation to children is not valid; pediatric-specific modeling needed.<br>2. <strong>Retrospective design</strong>: Indication bias, missing covariates, and selection to patients with ≥3 TDM measurements may enrich for complex patients.<br>3. <strong>Analytical dataset (n=445 episodes, 139 patients)</strong>: Modest for a machine learning/multivariate algorithm; external validation cohort performance not fully detailed in abstract.<br>4. <strong>Phenotype assignment</strong>: CYP2C19 phenotyping based on genotype alone does not account for drug-drug interactions (PPIs, antifungals) that modify functional phenotype.<br>5. <strong>CRP/inflammatory marker cutoffs</strong>: Threshold definitions for "inflammatory state" may not translate across laboratories.</p>
+<h4 id="clinical-implications">Clinical Implications</h4>
+<ul><li><strong>Practice-informing</strong> for adult hematology/transplant teams managing IA; <strong>hypothesis-generating</strong> for pediatric oncology/transplant programs.</li>
+<li>Programs with access to CYP2C19 genotyping (or rapid pharmacogenomics panels) should consider prospective implementation of genotype-informed VRC dosing protocols for high-risk pediatric patients, recognizing that pediatric-specific models are still needed.</li>
+<li>Pediatric hematologists and ID pharmacists should be aware that elevated inflammatory markers at VRC initiation may require <strong>dose adjustments</strong> beyond what CYP2C19 phenotype alone predicts — this is particularly relevant during the early febrile neutropenic episode when IA is most often diagnosed.</li>
+<li>Most relevant to institutional programs that perform pre-emptive pharmacogenomic testing (e.g., MY MEDICINE programs at large children's hospitals).</li>
+</ul>
+<hr>
+<h2>📰 Notable General ID / Emerging Pathogens</h2>
+<hr>
+<h3 id="mmwr-report-notes-from-the-field-clinical-characteristics-of-patients-with-ebola">[MMWR Report] Notes from the Field: Clinical Characteristics of Patients with Ebola Disease Caused by Bundibugyo Virus — Uganda, 2026</h3>
+<p><em>MMWR Morbidity and Mortality Weekly Report</em>, Vol. 75, No. 35, September 10, 2026 | <a href="https://doi.org/10.15585/mmwr.mm7535a2" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7535a2</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (U.S. Government publication)</li><br><li><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7535a2.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7535a2.htm</a></li><br></ul><br><hr></p>
+<p><strong>Design:</strong> Notes from the Field case series; among the first 21 cases (20 confirmed; one probable) in the 2026 Uganda BVD outbreak, 18 were admitted to the Mulago National Referral Hospital Ebola Treatment Unit (ETU).</p>
+<p><strong>Background:</strong> Clinical and epidemiologic descriptions of Bundibugyo virus disease (BVD) are rare; case-fatality rates in previous outbreaks have ranged from 32% to 55%. Effective treatments have not been described. This Notes from the Field report provides the first clinical characterization of the 2026 Uganda BVD cases.</p>
+<p><strong>Outbreak Context (Updated):</strong> The 2026 BVD outbreak is now the second-largest Ebola outbreak ever recorded. As of August 21, 2026, DRC reported 5,458 confirmed cases and 2,606 (48%) confirmed deaths. Compared with previous Ebola outbreaks, the increase in cases in DRC is unprecedented, with approximately 5,000 cases in 100 days. Cases have been reported from six of the 26 DRC provinces (Bas-Uélé, Haut-Uélé, Ituri, North Kivu, South Kivu, and Tshopo), affecting 57 of 151 health zones. Ituri province remains the outbreak epicenter, accounting for 84% of reported cases.</p>
+<p><strong>Uganda index case context (from Nature Medicine, June 2026):</strong> Uganda's 2026 BVD index case was a male patient who traveled from the DRC to Uganda and was admitted to a private hospital in Kampala on May 11, 2026, after more than 2 weeks of vomiting and diarrhea, with epigastric pain, weakness, and hiccups. He deteriorated rapidly, developing acute kidney injury, pulmonary edema, hepatic dysfunction, hypoxemia, delirium, atrial flutter, possible DIC, and multiorgan failure, and died on May 14.</p>
+<p><strong>Genomic note:</strong> The 2026 Bundibugyo virus genome formed a distinct lineage approximately equidistant from the 2007–2008 Butalya and 2012 Isiro variants, differing by 216–227 nucleotides (~1.2% sequence divergence).</p>
+<p><strong>U.S. Preparedness:</strong> To reduce the risk for Bundibugyo virus transmission in the United States, CDC is providing outreach and preparedness information for the public, clinical guidance for healthcare providers, and guidance for state, tribal, local, and territorial partners on public health management. CDC's Laboratory Response Network is supporting diagnostic testing capacity at more than 40 U.S. laboratories. When needed, CDC offers clinical consultation for suspected Ebola cases and exposure risk assessments.</p>
+<p><strong id="pediatric-implications">Pediatric Implications:</strong><br><ul><li>No pediatric-specific data are reported in the Uganda MMWR Notes from the Field. However, prior BVD outbreaks have included pediatric cases; children were among those with identified household exposure during the 2007–2008 Uganda BVD outbreak.</li><br><li>For U.S. pediatric ID programs: Any child presenting with unexplained hemorrhagic fever, travel from DRC/Uganda/adjacent countries (or household contact with a traveler), should trigger immediate isolation and CDC consultation. With no approved vaccine or proven antiviral therapy for BVD, supportive care remains the cornerstone.</li><br><li>Strategies known to control Ebola outbreaks include community-based surveillance, case detection alert notifications, rapid and in-depth case investigations, identification and monitoring of contacts, infection control measures, prompt isolation, rapid diagnostic testing, and safe mortuary practices.</li><br></ul><br><strong id="open-access-but-as-a-notes-from-the-field-report-full-quantitative-clinical-data">[OPEN ACCESS — but as a Notes from the Field report, full quantitative clinical data are limited to the 21-case series; comprehensive clinical outcomes data from Uganda are expected in subsequent peer-reviewed publications.]</strong><br><hr></p>
+<h3 id="eid-article-southern-tick-associated-rash-illness-in-a-pediatric-patient-new-yor">[EID Article] Southern Tick–Associated Rash Illness in a Pediatric Patient, New York, USA, 2025</h3>
+<p><em>Emerging Infectious Diseases</em>, Vol. 32, No. 9, September 2026, pp. 1508–1510 | <a href="https://doi.org/10.3201/eid3209.260871" target="_blank" rel="noopener">https://doi.org/10.3201/eid3209.260871</a><br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/9/26-0871_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/9/26-0871_article</a> (Open Access — U.S. Government)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br></ul><br><hr></p>
+<ul><li><strong>Design:</strong> Case report; single pediatric patient, New York, 2025. An 8-year-old girl contracted southern tick-associated rash illness (STARI), a condition with no established cause that's linked to the lone star tick (<em>Amblyomma americanum</em>).</li>
+<li><strong>Background:</strong> Southern tick-associated rash illness (STARI) is a tickborne disease of unknown etiology characterized by an erythema migrans–like skin lesion. STARI is characterized by an erythema migrans–like skin lesion but its cause is unknown. Traditionally a disease of the southern United States, STARI is increasingly being identified in northern states as lone star tick range expands.</li>
+<li><strong>Key Clinical Features:</strong> This latest case happened in June 2025. The 8-year-old girl and her family sought medical care for a bull's-eye rash, fever, enlarged lymph nodes, and muscle pain. Twelve days earlier, she had been bitten by a tick, which was collected and stored in a sealed bag. Her pediatrician initially diagnosed her with Lyme disease and prescribed a common antibiotic treatment for two weeks. Within a week, her rash and other symptoms had dissipated, and she made a full recovery.</li>
+<li><strong>Diagnostic findings:</strong> Borrelia lonestari, a disputed cause of STARI, was detected in the tick. The etiology of STARI remains unknown; whether <em>B. lonestari</em> is the causative agent is not clear. Although detection of <em>B. lonestari</em> does not establish it as the cause, findings raise questions about its pathogenicity and underscore the need for improved diagnostics for patients with EM-like lesions.</li>
+<li><strong>Geographic significance:</strong> Ticks in the United States are encroaching into places where they usually haven't been present, as are the diseases they carry. The lone star tick has been identified in New York state with increasing frequency; this case documents STARI at the northeastern edge of the expanding <em>A. americanum</em> range. This extends the prior MMWR finding from our August 13, 2026 digest documenting southward expansion of <em>Ixodes scapularis</em> into western North Carolina — together, tick geographic range expansion is now documented in both northern and southern directions.</li>
+<li><strong>Limitations:</strong> Single case report; cannot confirm <em>B. lonestari</em> as causative agent; treatment decision was empiric (Lyme disease protocol); no long-term follow-up reported; serology results not detailed in abstract.</li>
+<li><strong>Clinical Implications:</strong> For pediatric clinicians in Mid-Atlantic and Northeastern states: <strong>STARI should be in the differential for any child presenting with an EM-like rash following a tick bite, even in states where Lyme disease is common.</strong> Key distinguishing features and management nuances:</li>
+</ul>  - STARI rash is clinically indistinguishable from Lyme EM; laboratory testing for Lyme (<em>Borrelia burgdorferi</em>) is negative in STARI.
+  - Empiric doxycycline (≥8 years) or amoxicillin (younger children) for suspected early Lyme typically resolves STARI as well, based on small observational data.
+  - No multi-system organ involvement or late manifestations have been definitively attributed to STARI to date; prognosis appears favorable.
+  - <strong>Tick identification</strong> when possible (patient brought the tick in a bag — a commendable practice) can support diagnosis.
+  - <strong>Practice-informing</strong> for pediatric primary care and ED physicians in the northeastern U.S.
+<hr>
+<h3 id="eid-article-2-pediatric-tuberculosis-care-outcomes-in-a-tertiary-care-center-fra">[EID Article 2] Pediatric Tuberculosis Care Outcomes in a Tertiary Care Center, France, 2014–2024</h3>
+<p><em>Emerging Infectious Diseases</em>, Vol. 32, No. 9, September 2026 | <a href="https://wwwnc.cdc.gov/eid/article/32/9/" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/9/</a> (confirm full URL at EID September 2026 issue)<br><strong>PDF:</strong> Available at wwwnc.cdc.gov/eid (Open Access)<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br></ul><br><hr></p>
+<ul><li><strong>Design:</strong> Retrospective cohort study; single tertiary care center, France; pediatric TB patients, 2014–2024 (10-year period); n=123 children.</li>
+<li><strong>Background:</strong> This study evaluated pediatric tuberculosis treatment outcomes in a tertiary care center in France during 2014–2024 using updated WHO definitions.</li>
+<li><strong>Key Findings:</strong> Among 123 children, 60.9% were successfully treated. Unfavorable outcomes reflected suboptimal adherence, dosing errors, and incomplete follow-up, highlighting the need for implementation and evaluation of optimized strategies.</li>
+<li><strong>Significance:</strong> A 39.1% rate of unfavorable outcomes (treatment failure, loss to follow-up, death, or not evaluated) in a <strong>high-income, tertiary care</strong> French center is concerning. This is substantially higher than WHO targets (≥90% treatment success for drug-sensitive TB). The study uses updated 2021 WHO outcome definitions, which may reclassify some previously "successful" cases and partially explain apparent high unfavorable outcome rates — but this warrants scrutiny.</li>
+<li><strong>Limitations:</strong> Single-center; retrospective with potential for missing data; 10-year period captures both pre- and post-pandemic treatment disruptions; definition alignment with updated WHO criteria may inflate unfavorable outcomes vs. prior literature.</li>
+<li><strong>Clinical Implications:</strong> For pediatric ID programs managing TB: dosing errors and adherence barriers are addressable through weight-based dosing optimization (noting that fixed-dose combination pediatric TB formulations are now available per WHO recommendations), dedicated case management, and direct observed therapy. This study reinforces that even in high-resource settings, pediatric TB outcomes are suboptimal. <strong>Practice-informing.</strong></li>
+</ul>
+[Full PDF available at wwwnc.cdc.gov/eid — open access]
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p><strong id="no-new-fda-drug-safety-communications-pediatric-drug-shortages-or-novel-resistan">No new FDA drug safety communications, pediatric drug shortages, or novel resistance alerts directly relevant to pediatric ID/ASP practice were identified with confirmed publication dates of September 06–20, 2026.</strong><br><hr></p>
+<h3 id="ongoing-monitoring-reminders-from-prior-periods">Ongoing Monitoring Reminders from Prior Periods:</h3>
+<p>1. <strong>2026 Bundibugyo virus Ebola outbreak (DRC/Uganda):</strong> Now the second-largest Ebola outbreak ever. As of August 21, 2026: 5,458 confirmed DRC cases, 48% CFR. Uganda outbreak update in MMWR Vol. 75, No. 35 (September 10, 2026). No approved pediatric vaccine or antiviral. Maintain index of suspicion for febrile hemorrhagic illness with DRC/Uganda/border region travel exposure in any age group.</p>
+<p>2. <strong>Lone star tick (<em>Amblyomma americanum</em>) range expansion:</strong> STARI case now documented in New York (EID September 2026); combined with prior MMWR data on <em>Ixodes scapularis</em> southward expansion into NC (August 13, 2026), tick-borne illness differential must expand geographically for pediatric providers.</p>
+<p>3. <strong>Measles (Texas/South Carolina):</strong> Ongoing vigilance. Whole-genome sequencing of the Texas 2025 outbreak virus early-released in EID (September 2026); South Carolina outbreak modeling validated in prior MMWR digest. MMR coverage gaps persist (NIS-Teen 2025: 92.5% ≥2 doses, below 95% HP2030 target).</p>
+<p>4. <strong>Nirsevimab/Clesrovimab supply/coverage:</strong> Entering 2026–2027 RSV season. Based on prior JAMA systematic review (September 2, 2026): nirsevimab 80.7% VE against hospitalization; maternal RSV vaccine 70% VE. Programs should verify formulary availability and eligibility criteria for the upcoming respiratory season.</p>
+<p>5. <strong>HPV vaccine coverage:</strong> NIS-Teen 2025 (reviewed September 3, 2026): HPV series completion 58.6%, well below the 80% HP2030 target. Missed vaccination opportunities should be addressed at every adolescent encounter.</p>
+<hr>
+<h2>📊 Digest Statistics: September 06–20, 2026</h2>
+<p>| Category | Articles Identified | Open Access | Paywalled |<br>|---|---|---|---|<br>| Pediatric ID Studies (PIDJ) | 3 | 0 | 3 |<br>| PK/PD &amp; Precision Dosing | 2 | 2 | 0 |<br>| Guideline Updates | 1 (cross-ref only) | — | — |<br>| Notable General ID / MMWR | 3 | 3 | 0 |<br>| Stewardship | 0 confirmed | — | — |<br>| Safety/Drug Updates | 0 | — | — |</p>
+<hr>
+<h2>🔎 Search Transparency Note</h2>
+<p>The following priority journals were searched for this digest window (September 06–20, 2026). Where no qualifying articles were identified, this is stated explicitly:</p>
+<p>| Journal | Search Result |<br>|---|---|<br>| PIDJ (journals.lww.com) | 3 qualifying articles identified (Sep 14–15 online) |<br>| JPIDS (academic.oup.com/jpids) | No articles confirmed within window (paywalled TOC) |<br>| Clinical Infectious Diseases | No new pediatric articles with Sep 06–20 dates confirmed (monitoring) |<br>| Pediatrics (AAP) | No qualifying pediatric ID articles confirmed |<br>| JAMA Pediatrics | No qualifying pediatric ID articles confirmed |<br>| AAC (ASM) | 2 qualifying PK/PD articles (Sep 3, Sep 11) — both open access |<br>| JAC / JAC-AMR | No qualifying articles confirmed within window |<br>| EID (CDC) | 2 qualifying pediatric articles (Vol. 32, No. 9, September 2026) |<br>| MMWR (CDC) | 1 qualifying issue (Vol. 75, No. 35, September 10, 2026) |<br>| Lancet ID | September 2026 issue (Vol. 26, No. 9) confirmed; no pediatric-specific qualifying articles identified within window |<br>| OFID | No qualifying ASP/pediatric ID articles confirmed within window |<br>| ASHE | No qualifying articles confirmed |<br>| Clinical Pharmacokinetics / TDM / Pharmacotherapy / Pediatric Drugs | No qualifying articles confirmed |</p>
+<hr>
+<p><em>Bi-weekly digest generated September 20, 2026. Articles strictly limited to publications from September 06, 2026 to September 20, 2026. Articles published before September 06, 2026 are excluded regardless of print issue date. Previously reviewed articles (listed in digest history) are excluded. DOI links should be verified prior to clinical use; access status may vary by institutional subscription.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

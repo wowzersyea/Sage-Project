@@ -13,6 +13,9 @@ a pipeline where every citation comes from PubMed and the model only writes revi
                DOI/PubMed links and access lines are filled from PubMed, not by the model;
                every number in a review is checked against its source; loops and missing
                sections are retried
+  5b related   past reviews are searched (scripts/digest_memory.py: SQLite full-text index over every
+               earlier digest, PubMed keywords/MeSH) and the local model keeps only directly related
+               ones, which get a "Related past reviews" line linking to that digest
   6. brief     "This Fortnight in Brief" from the finished reviews, by the local model (high thinking;
                default) or Claude (headless Claude Code, no tools); dropped if it uses a number the
                reviews do not contain
@@ -49,6 +52,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import digest_memory as DM  # noqa: E402  (searchable memory of past reviews)
+import digest_verify as dv  # noqa: E402
 import generate_digest as g  # noqa: E402  (save/HTML/manifest/memory helpers and the 14-day window)
 from digest_verify import verify_digest  # noqa: E402
 
@@ -179,6 +184,7 @@ def parse_pubmed(xml_bytes: bytes) -> list[dict]:
             "journal": JOURNAL_NAMES.get(iso, jtitle), "date": date or (y or ""),
             "doi": (ids.get("doi") or "").lower() or None, "pmcid": ids.get("pmc") or None,
             "pubtypes": [p.text for p in a.findall("PublicationTypeList/PublicationType") if p.text],
+            **DM.pubmed_terms(art),
         })
     return out
 
@@ -210,6 +216,13 @@ def previously_reviewed(memory: dict) -> tuple[set, set]:
     dois |= {(a.get("doi") or "").lower().replace("https://doi.org/", "").strip() for a in memory.get("articles", [])}
     titles = {_norm(a.get("title", "")) for a in memory.get("articles", [])}
     return dois - {""}, titles - {""}
+
+
+def already_reviewed(p: dict, memory: dict, seen_dois: set, seen_titles: set) -> bool:
+    """Exact DOI/title, same PMID, or a near-identical title (catches re-worded repeats)."""
+    if (p["doi"] and p["doi"] in seen_dois) or _norm(p["title"]) in seen_titles:
+        return True
+    return any(DM.same_paper(a, p) for a in memory.get("articles", []))
 
 
 # ----------------------------------------------------------------------------- model calls
@@ -476,6 +489,8 @@ def article_block(p: dict) -> str:
              f"**PDF:** https://pmc.ncbi.nlm.nih.gov/articles/{p['pmcid']}/" if free else "**PDF:** Paywalled",
              "- **Access:** " + ("OPEN ACCESS (PubMed Central full text)" if free else "PAYWALLED"),
              p["review"]["text"]]
+    if p.get("related"):
+        lines.append(related_line(p["related"]))
     unt = p["review"].get("untraced") or []
     if unt:
         shown = ", ".join(dict.fromkeys(f"{int(n):,}" if n.isdigit() else n for n in unt))
@@ -483,6 +498,72 @@ def article_block(p: dict) -> str:
     if not free:
         lines += ["", "[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]"]
     return "\n".join(lines)
+
+
+# ----------------------------------------------------------------------------- related past reviews
+RELATED_SYSTEM = ("You link new journal articles to earlier reviews in the same literature digest. You are strict: "
+                  "a link must help a reader who remembers the earlier review read the new one.")
+RELATED_USER = """NEW ARTICLE
+Title: {title}
+Key finding: {finding}
+Review excerpt: {excerpt}
+
+EARLIER REVIEWS (from past digests)
+{candidates}
+
+Which earlier reviews are directly related to the new article: the same specific question, drug, vaccine,
+pathogen and syndrome, intervention, or exposure in the same population, so that knowing one changes how you
+read the other? Sharing only a broad area (stewardship, vaccines, sepsis, children with cancer) is NOT enough.
+Pick at most 2; picking none is normal.
+For each pick, write one sentence of at most 30 words saying how the new article relates to the earlier one
+(for example: confirms it, contradicts it, extends it to adults or to a new setting, same drug but a different
+adverse effect). Use only facts stated above. Do not use any numbers.
+Return JSON only: {{"related": [{{"id": 1, "how": "..."}}]}}"""
+
+
+def _fmt_day(iso: str) -> str:
+    try:
+        return datetime.strptime(iso, "%Y-%m-%d").strftime("%B %-d, %Y")
+    except ValueError:
+        return iso
+
+
+def find_related(p: dict, cands: list[dict], log=print) -> list[dict]:
+    """cands: Memory.candidates(p), looked up in the main thread (the SQLite index is single-threaded)."""
+    if not cands:
+        return []
+    listing = "\n".join(f"[{i}] {c['title']} ({c['journal'] or 'journal not recorded'}; digest of {_fmt_day(c['digest_date'])})\n"
+                        f"    Summary: {c['summary'][:500]}" for i, c in enumerate(cands, 1))
+    prompt = RELATED_USER.format(title=p["title"], finding=(p.get("screen") or {}).get("key_finding", ""),
+                                 excerpt=re.sub(r"\s+", " ", p["review"]["text"])[:1500], candidates=listing)
+    try:
+        r = llm([{"role": "system", "content": RELATED_SYSTEM}, {"role": "user", "content": prompt}], "nothink", 600)
+        txt = r["text"]
+        data = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+    except Exception as exc:  # noqa: BLE001
+        log(f"   related {p['pmid']}: no answer ({type(exc).__name__})")
+        return []
+    out = []
+    for item in (data.get("related") or [])[:2]:
+        try:
+            c = cands[int(item.get("id")) - 1]
+        except (TypeError, ValueError, IndexError):
+            continue
+        how = re.sub(r"\s+", " ", str(item.get("how") or "")).strip()
+        if not how or re.search(r"\d", how) or len(how.split()) > 45 or any(o["index"] == c["index"] for o in out):
+            continue   # numbers are not allowed in the sentence; drop rather than risk an invented one
+        out.append({**{k: c[k] for k in ("index", "title", "digest_date", "anchor", "score")}, "how": how})
+    return out
+
+
+def related_line(related: list[dict]) -> str:
+    parts = []
+    for r in related:
+        title = r["title"].replace("[", "(").replace("]", ")")
+        anchor = f"#{r['anchor']}" if r.get("anchor") else ""
+        how = r["how"].rstrip(".")
+        parts.append(f"[{title}](digests/{r['digest_date']}.html{anchor}) (digest of {_fmt_day(r['digest_date'])}): {how}.")
+    return "- **Related past reviews:** " + " ".join(parts)
 
 
 # ----------------------------------------------------------------------------- brief
@@ -586,7 +667,8 @@ def assemble(selected: list[dict], stats: dict, brief: str | None, brief_by: str
             f"*How this digest was made: a PubMed search of the digest's journal list found {stats['found']} new records; "
             f"{stats['screened']} were screened and {len(selected)} reviewed ({stats['fulltext']} from PubMed Central full text, "
             f"the rest from the abstract). Reviews were written on the Spark by {MODEL_LABEL}; titles, journals, dates and links "
-            f"come from PubMed, and every number in a review was checked against its source."
+            f"come from PubMed, and every number in a review was checked against its source. Related past reviews were "
+            f"found by searching every earlier digest and kept only when {MODEL_LABEL} judged them directly related."
             + (f" The brief was written by {brief_by} from the finished reviews." if brief else "") + "*"]
     return "\n".join(out) + "\n"
 
@@ -637,10 +719,14 @@ def main() -> int:
     wait_for_llm(log=log)
     memory = g.load_memory()
     seen_dois, seen_titles = previously_reviewed(memory)
+    DM.refresh_pubmed(memory.get("articles", []), log=log)
+    mem = DM.Memory(memory.get("articles", []), DM.load_blocks())
+    log(f"   memory: {len(mem.records)} past reviews indexed, "
+        f"{sum(1 for r in mem.records if r.get('verified') in DM.LINKABLE)} linkable")
 
     log("1. PubMed")
     papers = find_papers(mindate, maxdate, log=log)
-    fresh = [p for p in papers if not (p["doi"] and p["doi"] in seen_dois) and _norm(p["title"]) not in seen_titles]
+    fresh = [p for p in papers if not already_reviewed(p, memory, seen_dois, seen_titles)]
     log(f"   {len(papers)} records, {len(papers) - len(fresh)} already reviewed")
 
     log(f"2. screening {len(fresh)} with {MODEL_LABEL} (no thinking)")
@@ -677,6 +763,19 @@ def main() -> int:
         log(f"only {len(selected)} reviews succeeded; not saving a digest")
         return 1
 
+    log(f"5b. related past reviews ({MODEL_LABEL}, no thinking)")
+    for p in selected:
+        p["related"] = []
+    try:   # optional: a failure here must never stop the digest
+        cands = [mem.candidates(p, k=5) for p in selected]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.review_workers) as pool:
+            for p, rel in zip(selected, pool.map(lambda pc: find_related(pc[0], pc[1], log=log), zip(selected, cands))):
+                p["related"] = rel
+        log(f"   {sum(1 for p in selected if p['related'])}/{len(selected)} reviews linked to "
+            f"{sum(len(p['related']) for p in selected)} past reviews")
+    except Exception as exc:  # noqa: BLE001
+        log(f"   related step failed ({type(exc).__name__}: {exc}); publishing without related links")
+
     stats = {"found": len(papers), "screened": len(fresh), "fulltext": sum(1 for p in selected if p["fulltext"])}
     content = assemble(selected, stats, None)
     brief, brief_by = None, {"local": MODEL_LABEL, "claude": "Claude"}.get(args.editor)
@@ -700,6 +799,7 @@ def main() -> int:
         "reviews": [{"pmid": p["pmid"], "section": p["screen"]["section"], "relevance": p["screen"]["relevance"],
                      "source": "pmc" if p["fulltext"] else "abstract", "mode": p["review"]["mode"],
                      "untraced_numbers": p["review"]["untraced"], "problems": p["review"]["problems"],
+                     "related": [{"digest_date": r["digest_date"], "title": r["title"], "how": r["how"]} for r in p["related"]],
                      "attempts": p["review"]["attempts"]} for p in selected],
     }
     g.VERIFICATION.clear()
@@ -712,7 +812,11 @@ def main() -> int:
         "title": p["title"], "doi": f"https://doi.org/{p['doi']}" if p["doi"] else f"https://pubmed.ncbi.nlm.nih.gov/{p['pmid']}/",
         "journal": p["journal"], "date": p["date"], "topics": p["screen"].get("topics") or [],
         "key_finding": p["screen"].get("key_finding", ""), "study_type": p["screen"].get("study_type", "other"),
-        "digest_date": g.file_date} for p in selected)
+        "digest_date": g.file_date, "pmid": p["pmid"], "pmcid": p.get("pmcid") or "", "section": p["screen"]["section"],
+        "keywords": p.get("keywords") or [], "mesh": p.get("mesh") or [], "anchor": dv.article_slug(p["title"]),
+        "verified": "pubmed", "source": "local",
+        "related": [mem.records[r["index"]].get("pmid") or mem.records[r["index"]].get("title") for r in p["related"]]}
+        for p in selected)
     memory["last_run"] = g.today.isoformat()
     g.save_memory(memory)
     log(f"saved {len(selected)} reviews in {report['local_pipeline']['minutes']} min")

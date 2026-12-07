@@ -27,7 +27,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
-from digest_verify import verify_digest
+from digest_verify import article_slug, verify_digest
 
 try:
     import anthropic
@@ -115,8 +115,9 @@ def save_memory(memory):
     max_entries = 500
     memory["reviewed_dois"] = memory["reviewed_dois"][-max_entries:]
     memory["reviewed_titles"] = memory["reviewed_titles"][-max_entries:]
-    # Keep last 200 structured article records (about 2 years of bi-weekly digests)
-    memory["articles"] = memory.get("articles", [])[-200:]
+    # Structured article records are kept forever (no cap): they are the searchable memory that
+    # scripts/digest_memory.py indexes for "related past reviews" (~500 records a year, ~0.3 MB).
+    memory["articles"] = memory.get("articles", [])
 
     with open(MEMORY_FILE, 'w', encoding="utf-8") as f:
         json.dump(memory, f, indent=2)
@@ -754,15 +755,14 @@ def update_archive_manifest(new_digest):
     else:
         manifest = {"digests": []}
     
-    # Add new digest to the beginning
+    # Add new digest to the beginning (a re-run for the same date replaces its entry)
+    manifest["digests"] = [d for d in manifest["digests"] if d.get("date") != new_digest["date"]]
     manifest["digests"].insert(0, {
         "date": new_digest["date"],
         "date_range": new_digest["date_range"],
         "generated": datetime.now().strftime('%B %d, %Y')
     })
-    
-    # Keep only last 52 weeks
-    manifest["digests"] = manifest["digests"][:52]
+    # No cap: every digest stays listed in the archive (archive.html links to digests/<date>.html)
     
     with open(manifest_path, 'w', encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
@@ -795,9 +795,11 @@ def markdown_to_html(text):
         flags=re.IGNORECASE
     )
     
-    # Headers
-    html = re.sub(r'^#### (.*$)', r'<h4>\1</h4>', html, flags=re.MULTILINE)
-    html = re.sub(r'^### (.*$)', r'<h3>\1</h3>', html, flags=re.MULTILINE)
+    # Headers (article titles get an id so related-review links can point at them)
+    html = re.sub(r'^(#{3,4}) (.*$)', lambda m: f'<h{len(m.group(1))} id="{article_slug(m.group(2))}">{m.group(2)}</h{len(m.group(1))}>',
+                  html, flags=re.MULTILINE)
+    html = re.sub(r'^\*\*([^*]{20,})\*\*\s*$', lambda m: f'<strong id="{article_slug(m.group(1))}">{m.group(1)}</strong>',
+                  html, flags=re.MULTILINE)
     html = re.sub(r'^## (.*$)', r'<h2>\1</h2>', html, flags=re.MULTILINE)
     html = re.sub(r'^# (.*$)', r'<h1>\1</h1>', html, flags=re.MULTILINE)
     
@@ -883,8 +885,16 @@ JOURNAL_LIST = [
 ]
 
 
-def generate_html_page(digest_data):
-    """Generate the HTML page that displays the digest."""
+def _generated_on(digest_data) -> str:
+    """The digest's own generation date (archive pages must not show the day they were rebuilt)."""
+    try:
+        return datetime.fromisoformat(digest_data["generated_at"]).strftime('%B %d, %Y')
+    except (KeyError, TypeError, ValueError):
+        return datetime.now().strftime('%B %d, %Y')
+
+
+def build_html_page(digest_data):
+    """The HTML page that displays one digest."""
 
     total, oa, pw = _count_articles(digest_data["content"])
 
@@ -1326,7 +1336,7 @@ def generate_html_page(digest_data):
                         <circle cx="12" cy="12" r="10"/>
                         <polyline points="12 6 12 12 16 14"/>
                     </svg>
-                    Generated {datetime.now().strftime('%B %d, %Y')}
+                    Generated {_generated_on(digest_data)}
                 </span>
             </div>
         </div>
@@ -1434,10 +1444,28 @@ def generate_html_page(digest_data):
 </body>
 </html>'''
     
-    # Save the HTML page
+    return html_content
+
+
+def generate_html_page(digest_data):
+    """Write literature-monitor/index.html for the newest digest, plus its permanent archive copy."""
+    html_content = build_html_page(digest_data)
     with open("literature-monitor/index.html", "w", encoding="utf-8") as f:
         f.write(html_content)
     print("Updated literature-monitor/index.html")
+    write_digest_page(digest_data, html_content)
+
+
+def write_digest_page(digest_data, html_content=None):
+    """literature-monitor/digests/<date>.html: the page for one digest (archive.html and related-review
+    links point here). <base href="../"> keeps the page's relative links working from the subfolder."""
+    if html_content is None:
+        html_content = build_html_page(digest_data)
+    page = html_content.replace("<head>", '<head>\n    <base href="../">', 1)
+    path = f"literature-monitor/digests/{digest_data['date']}.html"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

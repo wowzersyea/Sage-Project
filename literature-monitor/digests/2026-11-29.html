@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    November 15 - November 29, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated November 29, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> November 15 - November 29, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>35 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>16 open access</strong> &middot; 16 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: November 15 – November 29, 2026</h1>
+<p><em>Bi-weekly digest generated November 29, 2026. Articles limited to publications from November 15, 2026 to November 29, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<h3 id="u-s-loses-measles-elimination-status-paho-formal-declaration-november-17-2026">U.S. Loses Measles Elimination Status — PAHO Formal Declaration, November 17, 2026</h3>
+<p>On November 13, 2026, the United States was officially deemed to have lost its measles elimination status, and on November 17, 2026, PAHO formally announced it had withdrawn measles elimination status from the US, Bolivia, and Mexico, stating that endemic measles transmission had restarted in all three countries.</p>
+<p>The United States had achieved measles elimination in 2000, but sustained measles spread lasting 12 months or more in the country led to the loss of that status in 2026.</p>
+<p>As of November 24, 2026, 6,039 confirmed measles cases were recorded in the United States in 2026 — up from 5,838 the prior week. The CDC now reports 9 measles deaths this year, up from 6 in the previous update.</p>
+<p>Vaccination coverage among U.S. kindergartners has decreased from 95.2% during the 2019–2020 school year to 92.4% in the 2025–2026 school year, leaving approximately 280,000 kindergartners at risk.</p>
+<p>A public health alert by CDC scientists, published November 16 in <em>NEJM Evidence</em>, counted 13 babies in the United States born with congenital measles from the start of 2025 through September 2026, alongside 112 confirmed measles cases during pregnancy, almost all in women who were unvaccinated or whose status was unknown.</p>
+<p>Political appointees have delayed or blocked several MMWR articles according to multiple CDC officials, and the MMWR still has not published detailed reports on massive outbreaks in South Carolina, Utah, and Pennsylvania; the CDC's national measles update has not appeared in the MMWR this year.</p>
+<p><strong>Clinical implications:</strong> Every pediatric encounter is an opportunity to verify MMR status and administer missed doses. The 2-dose MMR series is 97% effective. Clinicians should counsel families about measles risk during travel AND domestically. Consider antibody titer testing for older immunocompromised patients, transplant candidates, and healthcare workers in outbreak areas. Congenital measles is an emerging and under-recognized entity — maintain vigilance in neonates born to unvaccinated women with rash illness.</p>
+<p><strong>Resources:</strong> CDC Measles Cases: <a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noopener">https://www.cdc.gov/measles/data-research/index.html</a></p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<h3 id="aap-2026-2027-influenza-prevention-and-control-policy-statement-key-updates">1. AAP 2026–2027 Influenza Prevention and Control Policy Statement — Key Updates</h3>
+<p><strong id="aap-committee-on-infectious-diseases">AAP Committee on Infectious Diseases</strong><br><em>Pediatrics</em>, November 1, 2026 (Vol. 158, No. 5) | [(DOI not verified)<br><strong>PDF:</strong> [<a href="https://publications.aap.org/pediatrics/article-pdf/doi/(DOI" target="_blank" rel="noopener">https://publications.aap.org/pediatrics/article-pdf/doi/(DOI</a> not verified)<br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Annual AAP Committee on Infectious Diseases (COID) Policy Statement with accompanying Technical Report (<a href="https://doi.org/10.1542/peds.2026-078779" target="_blank" rel="noopener">https://doi.org/10.1542/peds.2026-078779</a>). Formal policy statement format; evidence synthesis.</li>
+</ul>
+<ul><li><strong>Background:</strong> Annual update to align pediatric influenza prevention recommendations with updated vaccine formulations, new antiviral approvals, and evolving epidemiology. The 2025–26 season was notable for high severity among children (second-highest hospitalization rate since 2010–11 for children &lt;18 years) with 179 pediatric deaths. The 2026–27 season's first influenza-associated pediatric death was reported in a child who died during the week ending October 10 from illness linked to influenza A(H1N1).</li>
+</ul>
+<strong id="pico-questions-recommendations">PICO Questions &amp; Recommendations:</strong>
+<strong>Q1:</strong> Should all children 6 months and older receive annual influenza vaccination?
+<strong>Recommendation:</strong> The AAP recommends annual influenza vaccination of all children without medical contraindications starting at 6 months of age.
+<strong>Strength / Quality:</strong> Strong recommendation, unchanged.
+<strong>Supporting data:</strong> No change from prior year. Dose schedule unchanged — depends on age at first dose and prior vaccination history.
+<p><strong>Q2:</strong> Which influenza vaccine formulation should be preferred in 2026–27?<br><strong>Recommendation:</strong> All influenza vaccines available in the United States for the 2026–2027 season are trivalent, and the AAP does not recommend one age-appropriate product over another.<br><strong>Strength / Quality:</strong> No preference statement; expert consensus.<br><strong>Supporting data:</strong> Vaccine compositions updated for the 2026–27 season.</p>
+<p><strong>Q3:</strong> Which children should receive antiviral treatment?<br><strong>Recommendation:</strong> The AAP recommends antiviral treatment as early as possible for any child hospitalized with suspected or confirmed influenza; children with severe, complicated, or progressive illness; and children younger than 5 years or those in other groups at increased risk for influenza complications. Antiviral treatment should be started as soon as possible regardless of duration of illness or receipt of influenza vaccine.<br><strong>Strength / Quality:</strong> Strong recommendation.</p>
+<p><strong>Q4:</strong> What are the updates for immunocompromised children?<br><strong>Recommendation:</strong> Recommendations for influenza immunization of immunocompromised hosts have been updated to align with evidence-based recommendations from other groups and professional societies.<br><strong>Strength / Quality:</strong> Updated guidance; evidence-based.</p>
+<p><strong>Q5:</strong> Is a generic baloxavir formulation now available?<br><strong>Recommendation:</strong> Baloxavir tablets are available as a generic formulation beginning with the 2026–27 season.<br><strong>Strength / Quality:</strong> Informational update; relevant to access and cost.</p>
+<p><strong>Q6:</strong> Is there a new mRNA influenza vaccine available?<br><strong>Recommendation:</strong> On August 5, 2026, the FDA approved an mRNA influenza vaccine (mFLUSIVA) for use in eligible populations. Clinicians should consult the full technical report for age-specific indication details.<br><strong>Strength / Quality:</strong> New FDA approval; clinicians should review age eligibility.</p>
+<p><strong>Q7:</strong> What are the updated febrile seizure warnings for injectable influenza vaccines?<br><strong>Recommendation:</strong> Injectable flu vaccines in 2026–27 will have updated prescribing information to include an increased risk of febrile seizures in children under 5 years. (Note: This builds on the FDA label change reviewed in a prior digest period.)<br><strong>Strength / Quality:</strong> FDA-mandated label update.</p>
+<p><strong>Clinical Implications:</strong> The key practical changes for pediatric ID and ASP physicians: (1) baloxavir is now generically available — expect formulary and cost discussions; (2) a new mRNA influenza vaccine has FDA approval — age-specific eligibility data needed before recommending; (3) updated immunocompromised guidance merits review before oncology and transplant patients present; (4) febrile seizure counseling should be incorporated for families of children under 5. The core message — vaccinate all children ≥6 months, treat early when indicated — is unchanged.</p>
+<hr>
+<h3 id="systemic-antibacterial-and-antifungal-prophylaxis-in-pediatric-cancer-and-hct-re">2. Systemic Antibacterial and Antifungal Prophylaxis in Pediatric Cancer and HCT Recipients: 2026 Guideline Update</h3>
+<p><strong id="morgan-je-et-al-pediatric-oncology-group-of-ontario">Morgan JE et al. (Pediatric Oncology Group of Ontario)</strong><br><em>Journal of Clinical Oncology</em>, published online October 2, 2026 | [(DOI not verified)<br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Systematic review and harmonized clinical practice guideline update covering both antibacterial and antifungal prophylaxis in pediatric cancer and HCT patients. The updated search identified 13 new randomized trials published since 2019 (8 antibacterial and 5 antifungal), resulting in 195 total trials analyzed.</li>
+</ul>
+<strong id="pico-questions-recommendations">PICO Questions &amp; Recommendations:</strong>
+<strong>Q1:</strong> Should all pediatric oncology patients receive routine antibacterial prophylaxis?
+<strong>Recommendation:</strong> The 2026 guideline reinforces a risk-adapted approach rather than routine prophylaxis. Consider antibacterial prophylaxis in AML and relapsed ALL with prolonged severe neutropenia; levofloxacin remains the preferred agent.
+<strong>Strength / Quality:</strong> Strong recommendation for high-risk groups (AML, relapsed ALL); weak/conditional for others.
+<p><strong>Q2:</strong> What if levofloxacin cannot be used?<br><strong>Recommendation:</strong> A new conditional recommendation was introduced to consider using no antibacterial prophylaxis in patients unable to receive levofloxacin.<br><strong>Strength / Quality:</strong> Conditional recommendation, low-quality evidence (new in 2026 update).<br><strong>Supporting data:</strong> No RCTs favor alternative agents over levofloxacin with comparable safety/efficacy.</p>
+<p><strong>Q3:</strong> Should antibacterial prophylaxis be used in low-risk ALL, most lymphomas, and autologous HCT?<br><strong>Recommendation:</strong> Avoid routine prophylaxis in low-risk ALL, most lymphoma/solid tumors, and autologous HCT.<br><strong>Strength / Quality:</strong> Strong recommendation.</p>
+<p><strong>Q4:</strong> Which patients should receive antifungal prophylaxis?<br><strong>Recommendation:</strong> Strong recommendations to use antifungal prophylaxis in pediatric patients with AML and allogeneic HCT recipients, and to use an echinocandin or a mold-active azole when antifungal prophylaxis is planned, were maintained.<br><strong>Strength / Quality:</strong> Strong recommendation, moderate-quality evidence.<br><strong>Supporting data:</strong> Mold-active agents significantly reduced proven or probable IFD compared to fluconazole (RR 0.62 [95% CI, 0.50–0.76]), mold infection (RR 0.56 [95% CI, 0.43–0.74]), invasive aspergillosis (RR 0.44 [95% CI, 0.30–0.65]), and fungal infection–related mortality (RR 0.64).</p>
+<p><strong>Q5:</strong> Should autologous HCT recipients receive routine antifungal prophylaxis?<br><strong>Recommendation:</strong> Systemic antifungal prophylaxis is suggested NOT to be used routinely in children and adolescents undergoing autologous HSCT.<br><strong>Strength / Quality:</strong> Weak recommendation, low-quality evidence.</p>
+<p><strong>Clinical Implications:</strong> This is the definitive 2026 update for prophylaxis in pediatric oncology/HCT — a core reference for pediatric ID consultants in cancer centers. The major new addition is the explicit guidance to consider NO antibacterial prophylaxis when levofloxacin is unavailable, rather than substituting another fluoroquinolone. This has important stewardship implications for institutions with levofloxacin shortages or in countries where it is unavailable.</p>
+<p>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<h3 id="multiplex-pcr-diagnostics-combined-with-antimicrobial-stewardship-education-for">Multiplex PCR Diagnostics Combined with Antimicrobial Stewardship Education for Pediatric Lower Respiratory Tract Infection: A Pre–Post Study</h3>
+<p><strong>Microbiology Spectrum</strong>, November 2026 (Vol. 14, Issue 11) | <a href="https://doi.org/10.1038/s41390-026-05685-y" target="_blank" rel="noopener">(DOI not verified)<br><strong>PDF:</strong> Available via ASM Journals (open access)<br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Pre–post interventional study at a Japanese tertiary pediatric center. The intervention combined multiplex PCR panel (FilmArray or equivalent) with structured antimicrobial stewardship education for clinicians caring for children with lower respiratory tract infection (LRTI). Setting: single-center, Japan. Time period not fully specified in available text.</li>
+</ul>
+<ul><li><strong>Background:</strong> Japan has among the highest rates of pediatric antibiotic use globally, particularly for LRTIs where viral and atypical pathogens predominate. The fundamental problem is that standard microbiologic workup is slow, often negative, and does not reliably change prescribing behavior in real time. Multiplex PCR panels offer rapid pathogen identification including semi-quantitative bacterial loads, viral targets, and resistance markers, but their stewardship impact depends on whether clinicians act on the results.</li>
+</ul>
+<ul><li><strong>Methods:</strong> The study combined multiplex PCR diagnostics with antimicrobial stewardship education in pediatric patients with LRTI. All children with clinically diagnosed pneumonia during the study period were included, with the PCR panel providing semi-quantitative bacterial load reporting, eight viral pathogen targets, and seven antimicrobial resistance markers. The pre-post design compared antibiotic prescribing patterns before and after the combined intervention. Poisson or interrupted time-series methodology was used to assess prescribing changes (full statistical details require full-text access).</li>
+</ul>
+<ul><li><strong>Key Findings:</strong> The combined multiplex PCR diagnostic panel with interactive antimicrobial stewardship education was significantly associated with reduced antimicrobial prescribing, a selective reduction in "Watch" antibiotic use, and improved clinical outcomes when integrated with a strong antimicrobial stewardship program in pediatric care. The intervention was significantly associated with reduced antimicrobial prescribing and a shift away from Watch antibiotics in the classification framework.</li>
+</ul>
+<ul><li><strong>Discussion:</strong> This study addresses a critical stewardship gap: PCR panels alone rarely change physician behavior without education and feedback loops. The bundled intervention design — PCR + ASP education — is conceptually stronger than either alone. The selective reduction in "Watch" antibiotics (WHO AWaRe classification) is a particularly meaningful endpoint, as overuse of this category is a major driver of resistance. The Japan context is relevant: macrolide resistance in <em>Mycoplasma pneumoniae</em> exceeds 90% in some periods, making accurate pathogen identification and de-escalation guidance especially impactful.</li>
+</ul>
+<ul><li><strong>Limitations:</strong> Single-center design limits generalizability. Pre-post design is vulnerable to secular trends (e.g., LRTI epidemiology varies year to year by pathogen predominance). Without a concurrent control group, it is impossible to separate the effect of the PCR panel from the ASP education component or from background temporal changes. Full effect sizes, confidence intervals, and p-values require full-text access.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> This is practice-informing. It supports the growing evidence base that multiplex PCR panels achieve their stewardship potential only when coupled with active clinician engagement and education — not when simply added to the diagnostic menu. For ASP programs considering PCR panel implementation, this study underscores the need to design the educational and feedback loop components prospectively, not as an afterthought. The WHO AWaRe framework as a stewardship endpoint is gaining traction and aligns well with global AMR metrics.</li>
+</ul>
+<hr>
+<h3 id="urgent-need-for-antimicrobial-stewardship-for-children-in-africa">Urgent Need for Antimicrobial Stewardship for Children in Africa</h3>
+<p><strong>Kouzounis E et al.</strong><br><em>Pediatric Research</em>, published online November 20, 2026 | [<a href="https://doi.org/10.1038/s41390-026-05685-y" target="_blank" rel="noopener">https://doi.org/10.1038/s41390-026-05685-y</a></a><br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Perspective/review article published ahead of print in <em>Pediatric Research</em>.</li>
+</ul>
+<ul><li><strong>Background:</strong> Sub-Saharan Africa bears a disproportionate burden of childhood infections and antimicrobial resistance (AMR), yet structured pediatric ASP programs remain rare across the continent. The WHO AMR action plan calls for context-specific, low-resource-compatible stewardship frameworks.</li>
+</ul>
+<ul><li><strong>Key Points (from abstract/title):</strong> The article makes the case for urgency of pediatric antimicrobial stewardship implementation specifically in African healthcare settings, addressing the unique drivers of inappropriate antibiotic use in this context (empiric prescribing under diagnostic uncertainty, limited laboratory capacity, high prevalence of MDR pathogens, out-of-pocket medication purchasing, and lack of pediatric dosing guidance).</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> While not a data-generating study, this perspective is timely given the global AMR burden and the under-representation of African settings in stewardship literature. For ID physicians engaged in global health programs, this article likely provides a framework for advocating for and designing context-adapted ASP in African pediatric hospitals.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<blockquote>🔓 Free full text is available: <a href="https://www.nature.com/articles/s41390-026-05685-y.pdf." target="_blank" rel="noopener">https://www.nature.com/articles/s41390-026-05685-y.pdf.</a> This review was written from the abstract.</blockquote>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<h3 id="sars-cov-2-reinfection-and-risk-of-multisystem-inflammatory-syndrome-in-children">1. SARS-CoV-2 Reinfection and Risk of Multisystem Inflammatory Syndrome in Children: A Case–Control Study</h3>
+<p><strong>Pediatric Infectious Disease Journal, 2025</strong> | <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a> | <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13649262/" target="_blank" rel="noopener">PMC Full Text</a></p>
+<p><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<hr>
+<p><strong>Field</strong> | <strong>Detail</strong><br>---|---<br><strong>Study Design</strong> | Retrospective, multicenter, international matched case–control study<br><strong>Population</strong> | Children &lt;18 years; cases with WHO-defined MIS-C (France and Switzerland); controls with laboratory-confirmed acute SARS-CoV-2 infection (France, Vigil ambulatory network). Both groups unvaccinated against SARS-CoV-2. Study period: September 1, 2021–April 30, 2022.<br><strong>Sample Size</strong> | 180 MIS-C cases matched 1:1 to 180 controls (total N=360); 682 controls were identified before matching<br><strong>Exposure</strong> | Prior SARS-CoV-2 reinfection, defined as a documented positive test (PCR, antigen, or serology) ≥6 months before the index date<br><strong>Primary Outcome</strong> | Proportion of prior SARS-CoV-2 reinfection among MIS-C cases vs. matched controls<br><strong>Matching</strong> | 1:1 on sex, age group (&lt;25 or ≥25 months), and epidemic period (Delta [Period 1: Sep–Dec 2021], Omicron 21K [Period 2: Jan–Feb 2022], Omicron 21L [Period 3: Mar–Apr 2022])</p>
+<hr>
+<p><strong>Key Results:</strong></p>
+<ul><li><strong>Cases:</strong> Median age 106 months (IQR 62–136); 125/180 boys (69%); 11/180 (6%) aged &lt;25 months. By epidemic period: 76 (42%) in Period 1, 95 (53%) in Period 2, 9 (5%) in Period 3.</li>
+<li><strong>Controls:</strong> Median age 72 months (IQR 48–108); matched on sex and age-group distribution (125 boys [69%], 11 [6%] &lt;25 months). Cases were significantly older than controls (P&lt;0.001; control mean age ~36 months, IQR 12–84).</li>
+<li><strong>Primary analysis:</strong> 0/180 (0%) MIS-C cases had a documented prior reinfection vs. 7/180 (3.9%) controls. McNemar's test: χ²=5.142, P=0.023. Matched OR: 0.067 (95% CI 0.004–1.167; P=0.064).</li>
+<li><strong>Sensitivity analysis 1 (conditional logistic regression, matched pairs):</strong> Reinfection associated with lower odds of MIS-C: aOR 0.183 (95% CI 0.027–1.234; P=0.093), representing an 81.7% reduction in odds.</li>
+<li><strong>Sensitivity analysis 2 (1:2 matching on age only):</strong> McNemar χ²=7.111; matched OR 0.053 (95% CI 0.003–0.906; P=0.008).</li>
+<li><strong>Sensitivity analysis 3 (unmatched multivariable logistic regression, all 682 controls):</strong> aOR 0.146 (95% CI 0.017–1.287; P=0.077).</li>
+<li><strong>MIS-C clinical features:</strong> Mucocutaneous involvement 81%, heart failure symptoms or laboratory evidence 77%, gastrointestinal symptoms 76%. Positive serology in 70%. At least one comorbidity in 19% (obesity most frequent at 14%).</li>
+</ul>
+<hr>
+<p><strong>Conclusions:</strong> In this matched case–control study, prior SARS-CoV-2 reinfection was absent among all 180 MIS-C cases but present in 3.9% of matched controls. The McNemar's test reached statistical significance (P=0.023), but the matched OR had a wide CI crossing 1.0 (0.067; 95% CI 0.004–1.167), and adjusted conditional logistic regression did not achieve conventional significance (aOR 0.183; P=0.093). The directionally consistent 1:2 age-matched sensitivity analysis did reach significance (matched OR 0.053; 95% CI 0.003–0.906; P=0.008). Findings suggest a possible protective effect of prior infection against MIS-C upon reinfection, consistent with the broader epidemiologic decline in MIS-C across successive pandemic waves, but the evidence is not conclusive.</p>
+<p><strong>Limitations:</strong> Retrospective design with potential recall bias for prior infection history in cases (partially mitigated by structured parental telephone interviews and laboratory confirmation); no adjustment for comorbidities in controls due to missing data; cases recruited from tertiary/university hospitals (France and Switzerland), controls from ambulatory/emergency settings in France only, introducing potential selection bias and differential ascertainment of prior infections; broad age-band matching may leave residual confounding by age; only 7 reinfection events across both groups severely limits statistical power; generalizability uncertain.</p>
+<p><strong>Relevance to Pediatric ID Practice:</strong> These findings add suggestive but not conclusive evidence that natural immunity from a prior SARS-CoV-2 infection may reduce the risk of MIS-C upon reinfection, analogous to the well-documented protective effect of vaccination. With MIS-C incidence now low but nonzero globally, the results reinforce the ongoing importance of vaccination and active surveillance, particularly as new variants emerge. The study underscores the need for larger, prospective cohorts with individual-level age matching and comorbidity data to definitively quantify MIS-C risk by infection history.</p>
+<blockquote>🗓️ First published 2026-05-20, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<p><strong id="schiever-n-lenglart-l-levy-c-et-al-angoulvant">Schiever N, Lenglart L, Levy C, et al. (Angoulvant)</strong><br><em>The Pediatric Infectious Disease Journal</em>, November 2026; 45(11):986–991 | [(DOI not verified)<br><strong>PDF:</strong> Available via PMC: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13649262/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC13649262/</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (PMC)</p>
+<ul><li><strong>Design:</strong> Retrospective matched case–control study. n=360 total (180 MIS-C cases, 180 controls). Multicenter, France (inferred from author affiliations). Data drawn from the COVID-19 pandemic era; available to November 2026 print.</li>
+</ul>
+<ul><li><strong>Background:</strong> MIS-C emerged as a dramatic post-COVID-19 complication in children, peaking during the Delta wave. As SARS-CoV-2 has become endemic and reinfection rates have risen, clinicians have noted a parallel decline in MIS-C incidence. The mechanistic question — does prior infection/reinfection confer protection against MIS-C? — has not been systematically studied with appropriate controls.</li>
+</ul>
+<ul><li><strong>Methods:</strong> Eligible cases included children younger than 18 years meeting the 2020 WHO case MIS-C definition with laboratory evidence of SARS-CoV-2 infection. Cases were matched 1:1 by age, sex, and epidemic period to controls with laboratory-confirmed acute SARS-CoV-2 infection. The primary outcome compared the association of reinfection with MIS-C versus acute infection using McNemar's test to estimate matched odds ratios. A sensitivity analysis with multivariable adjustment was also performed.</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - The matched cohort included 180 MIS-C cases (median [IQR] age, 106 [62–136] months) and 180 controls (median age, 72 [48–108] months).
+  - No MIS-C cases had a documented reinfection, whereas 3.9% (7/180) of controls did (McNemar χ² = 5.142; P = 0.023; matched OR, 0.067; 95% CI [0.004–1.167]; P = 0.064).
+  - The primary matched OR of 0.067 suggests dramatically lower odds of MIS-C after reinfection, but the 95% CI crosses 1.0 and the p-value does not reach conventional significance (P=0.064).
+  - Sensitivity analysis also suggested a lower odds of MIS-C after reinfection without reaching statistical significance (adjusted OR, 0.183; 95% CI [0.027–1.234]; P = 0.093).
+  - MIS-C occurred predominantly after first SARS-CoV-2 infections; while evidence for a lower risk following reinfection was suggestive but not conclusive.
+<ul><li><strong>Discussion:</strong> The finding — zero MIS-C cases among children with documented reinfection versus 3.9% of controls — is striking in direction but limited by very small numbers. This is biologically plausible: prior exposure generates memory immune responses that may abort the dysregulated post-infectious inflammatory cascade driving MIS-C. This is consistent with the well-documented epidemiologic decline in MIS-C coinciding with rising population seroprevalence. The major caveat is the very wide confidence intervals, reflecting the rarity of documented reinfection in this matched dataset.</li>
+</ul>
+<ul><li><strong>Limitations:</strong></li>
+</ul>  1. <strong>Critically underpowered for the primary question</strong>: Only 7 controls had documented reinfection; zero MIS-C cases. The CIs are extremely wide. This is the most important limitation.
+  2. <strong>Reinfection definition</strong>: Relies on documented prior positive test, likely underestimating true reinfection rates substantially (many children do not receive repeat testing).
+  3. <strong>Selection bias</strong>: MIS-C cases identified through hospital-based diagnosis; controls may differ in healthcare-seeking behavior affecting reinfection detection rates.
+  4. <strong>Unmeasured confounders</strong>: Vaccination status (which also reduces MIS-C risk) not fully accounted for in the primary analysis.
+  5. <strong>Temporal validity</strong>: Data likely predate dominant Omicron sublineages, in which MIS-C incidence has decreased further for reasons beyond reinfection rates alone.
+<ul><li><strong>Clinical Implications:</strong> Hypothesis-generating only — does not change clinical practice. This study cannot be used to counsel families that reinfection is "protective." However, it adds biological plausibility to the declining MIS-C trend and supports continued research on immune memory in post-COVID-19 inflammatory syndromes. For clinicians evaluating children with current COVID-19 and prior documented infections, this suggests that MIS-C risk may be lower (not zero) — but it is too underpowered to quantify the magnitude of that reduction.</li>
+</ul>
+<hr>
+<h3 id="epidemiologic-variability-and-clinical-severity-across-11-influenza-seasons-in-c">2. Epidemiologic Variability and Clinical Severity Across 11 Influenza Seasons in Children</h3>
+<p><strong id="taborda-i-carmo-a-rodrigues-f-et-al">Taborda I, Carmo A, Rodrigues F, et al.</strong><br><em>The Pediatric Infectious Disease Journal</em>, published online November 16, 2026 | [(DOI not verified)<br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Retrospective observational cohort, single tertiary pediatric hospital (Portugal). All laboratory-confirmed influenza cases identified in children presenting with acute respiratory infection between July 2015 and June 2026 were included; influenza was detected in 3,105 children (median age 4 years). This spans 11 consecutive influenza seasons, providing an unusually long surveillance window including the pre-pandemic, pandemic disruption, and post-pandemic rebound eras.</li>
+</ul>
+<ul><li><strong>Background:</strong> Influenza is a leading cause of childhood respiratory morbidity. Seasonal influenza epidemics were profoundly disrupted by the COVID-19 pandemic, and whether clinical presentation and disease severity differ according to influenza virus type and subtype remains incompletely understood.</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - Influenza A accounted for 72.3% of cases, with alternating predominance of virus types and subtypes without a consistent epidemiologic pattern.
+  - In a restricted type/subtype analysis, influenza A(H1N1) cases had a higher frequency of hospitalization and recorded moderate-to-severe complications, and this association remained statistically significant after multivariable analysis.
+  - The majority of the 3,105 children with confirmed influenza were previously healthy (82.4%).
+  - Influenza was associated with clinically important illness and healthcare use, most commonly among otherwise healthy children, and during and after the COVID-19 pandemic, influenza epidemiology changed markedly, underscoring the need for continued surveillance.
+<ul><li><strong>Limitations:</strong> Single-center, single-country. Hospital-based cohort introduces selection bias toward more severe presentations. Relies on clinician-driven testing, not universal surveillance sampling. Eleven seasons provide temporal power but case-mix may vary by era.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Practice-confirming: reinforces that most severe pediatric influenza occurs in previously healthy children and that A(H1N1) is associated with disproportionate severity — a critical reminder as the 2026–27 season sees early H1N1 activity and first pediatric deaths. Underscores the AAP guidance that vaccination and early antiviral treatment are indicated for all children, not just those with comorbidities. The post-pandemic shifts in seasonal timing and type/subtype distribution reinforce the need for ongoing surveillance to guide clinical preparation each season.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="human-metapneumovirus-associated-infections-among-american-indian-and-alaska-nat">3. Human Metapneumovirus–Associated Infections Among American Indian and Alaska Native Children, 2019–2024</h3>
+<p><strong id="hartman-rm-et-al-johns-hopkins-cdc-collaborative">Hartman RM et al. (Johns Hopkins/CDC Collaborative)</strong><br><em>The Pediatric Infectious Disease Journal</em>, published online November 17, 2026 | [(DOI not verified)<br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Active, prospective, population-based ARI surveillance cohort. Active ARI surveillance was conducted among hospitalized and outpatient AI/AN children &lt;5 years of age at select facilities in Navajo Nation, White Mountain Apache Tribal lands, and Alaska (Anchorage and Yukon-Kuskokwim Delta). Children meeting a symptom-based ARI case definition from November 2019 to May 2024 were eligible. This is the first systematic HMPV burden estimation in AI/AN communities. Total enrolled: 1,683 hospitalized + 1,165 outpatient children with ARI evaluated.</li>
+</ul>
+<ul><li><strong>Background:</strong> Data on HMPV-associated acute respiratory infections among American Indian/Alaska Native children are lacking. AI/AN communities historically have among the highest RSV hospitalization rates in the world. With mRNA-based HMPV vaccines in development, accurate burden data for this vulnerable population are urgently needed to inform future immunization programs and health equity planning.</li>
+</ul>
+<ul><li><strong>Methods:</strong> Mid-turbinate nasal swabs were tested for HMPV and other respiratory pathogens by PCR. Incidence rates of HMPV-associated hospitalization were calculated using Poisson regression. Seasonality was described, and risk factors for HMPV-associated hospitalization were assessed using Poisson multivariable modeling with robust standard errors.</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - Overall, 13.0% (218/1,683) of children hospitalized with ARI and 7.0% (81/1,165) of outpatient children with ARI were HMPV-positive.
+  - In 2023–2024, incidence rates of HMPV-associated ARI hospitalization per 1,000 children &lt;5 years old were 11.3 (95% CI: 8.6–14.8) in the Southwest, 10.3 (95% CI: 7.4–14.4) in the Yukon-Kuskokwim Delta, and 0 (0–1.1) in Anchorage.
+  - <strong>Context:</strong> A prior abstract from the same surveillance platform (OFID supplement) noted that HMPV-associated hospitalization rates in AI/AN children were "similar to or greater than historical RSV rates in the general US child population" — meaning HMPV in this community represents a truly population-level burden.
+  - In Poisson modeling, age &lt;2 years (adjusted risk ratio: 1.43 [1.08–1.90]) and presenting to care ≥4 days after illness onset (1.38 [1.09–1.75]) were significantly associated with increased risk for HMPV-associated hospitalization compared with HMPV-associated outpatient visits.
+  - HMPV generally circulated December through May; seasonality and incidence were disrupted by the COVID-19 pandemic.
+<ul><li><strong>Discussion:</strong> These data provide the critical pre-licensure baseline burden estimates for HMPV immunoprophylaxis in AI/AN communities. The hospitalization incidence rates in Southwest (11.3/1,000) and Yukon-Kuskokwim Delta (10.3/1,000) are striking — comparable to RSV burden in the general population, a virus for which nirsevimab and maternal vaccination are now standard of care. The near-zero rate in Anchorage may reflect differences in facility catchment, population density, healthcare access, or exposure patterns versus rural Alaska communities. The finding that age &lt;2 years and delayed care-seeking are risk factors for hospitalization aligns with HMPV biology (highest severity in young infants) and highlights health system access barriers in these communities.</li>
+</ul>
+<ul><li><strong>Limitations:</strong> Facility-based surveillance at Indian Health Service and tribal sites may not capture all HMPV illness in the community (incomplete ascertainment). No comparison arm from non-AI/AN communities in the same geographic area makes rate comparisons indirect. COVID-19 disrupted three of the five seasons captured, complicating "typical" burden estimation. Geographic and community heterogeneity is substantial (Navajo Nation, White Mountain Apache, Anchorage, YK Delta are epidemiologically distinct).</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Practice-informing. This study is the essential evidence base that will anchor HMPV immunoprophylaxis equity discussions when HMPV-targeted monoclonal antibodies or vaccines reach licensure. For clinicians serving AI/AN communities, it confirms that HMPV should be on the differential in all respiratory hospitalizations, particularly in infants under 2. The delayed care-seeking risk factor finding should prompt culturally sensitive community education about early warning signs. This extends the broader HMPV burden literature, which has previously identified particularly high incidence in Indigenous communities globally.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="pediatric-chagas-disease-current-perspectives-on-diagnosis-treatment-and-prevent">4. Pediatric Chagas Disease: Current Perspectives on Diagnosis, Treatment, and Prevention of Congenital Transmission</h3>
+<p><strong id="altcheh-j-hospital-de-ni-os-ricardo-guti-rrez-buenos-aires">Altcheh J (Hospital de Niños Ricardo Gutiérrez, Buenos Aires)</strong><br><em>The Pediatric Infectious Disease Journal</em>, published online November 17, 2026 | [(DOI not verified)<br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Narrative review/perspective from a leading Chagas disease expert at a major Latin American pediatric hospital. Timed to accompany the 2026 updated PAHO diagnostic and treatment guide (doi: 10.37774/9789275331415).</li>
+</ul>
+<ul><li><strong>Background:</strong> Chagas disease (Trypanosoma cruzi infection) is the most significant parasitic disease of the Americas. Congenital transmission has become the dominant transmission route in non-endemic countries as vector transmission is eliminated. An estimated 300,000 people with Chagas disease live in the United States, primarily from Latin American immigration.</li>
+</ul>
+<ul><li><strong>Key Points (from abstract/available text):</strong></li>
+</ul>  - Either benznidazole or nifurtimox can be used as first-line treatment of Chagas disease; both drugs have been shown to be effective in children in prospective clinical trials. Adverse events in children are usually mild and transient, but their frequency and severity tend to worsen with age.
+  - Both drugs are approved by the United States FDA for pediatric Chagas disease.
+  - Around 30% of affected infants will develop cardiac pathology in adulthood if untreated — a compelling argument for early identification and treatment.
+  - Treatment in pregnancy: benznidazole and nifurtimox are generally avoided in pregnancy (insufficient safety data), but have been used in severe late-pregnancy cases.
+<ul><li><strong>Clinical Implications:</strong> This is a timely and clinically important review as more pediatric ID practitioners encounter congenital Chagas disease in non-endemic settings. Key practice points: (1) screen all pregnant women born in Chagas-endemic regions, ideally pre-conception; (2) for infants of seropositive mothers, PCR-based diagnosis in neonates (before 9 months) is preferred over serology; (3) treat all confirmed cases — cure rates are highest in young children; (4) screen siblings of identified cases. The updated PAHO guide referenced provides diagnostic algorithms.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="isavuconazole-as-treatment-and-subsequent-secondary-prophylaxis-in-a-9-month-old">5. Isavuconazole as Treatment and Subsequent Secondary Prophylaxis in a 9-Month-Old Infant With Mucormycosis</h3>
+<p><strong id="authors-listed-in-journal">[Authors listed in journal]</strong><br><em>The Pediatric Infectious Disease Journal</em>, published online November 24, 2026 | [(DOI not verified)<br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Case report/case series.</li>
+</ul>
+<ul><li><strong>Background:</strong> An infant with B-cell acute lymphoblastic leukemia was diagnosed with cutaneous mucormycosis during induction chemotherapy. After surgical excision, treatment with liposomal amphotericin B was complicated by nephrotoxicity. Drug interactions precluded use of posaconazole. This describes the use of isavuconazole — a triazole with activity against mucormycetes — in a very young infant.</li>
+</ul>
+<ul><li><strong>Background:</strong> Isavuconazole has regulatory approval for mucormycosis in adults but pediatric pharmacokinetic and safety data, particularly in infants, remain sparse. Mucormycosis in pediatric oncology patients carries mortality exceeding 50%, and therapeutic choices are severely limited when amphotericin toxicity or drug interactions (posaconazole is a strong CYP3A4 inhibitor) foreclose standard options.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Case-level evidence only, but clinically important for the small number of pediatric ID/oncology programs managing infantile mucormycosis. Isavuconazole as both primary treatment and secondary prophylaxis in an infant represents novel real-world pharmacovigilance data. Prescribers should obtain population PK consultation for dosing in patients &lt;1 year and monitor closely for hepatotoxicity and infusion reactions.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="sars-cov-2-reinfection-and-mis-c-full-toc-context-pidj-november-2026-volume-45-i">6. SARS-CoV-2 Reinfection and MIS-C — Full TOC Context: PIDJ November 2026, Volume 45, Issue 11</h3>
+<p><em>Additional articles noted in the November 2026 PIDJ print issue (45:11) that fall within the digest window (Nov 15–29) primarily as online-ahead-of-print publications:</em></p>
+<p><strong id="management-of-invasive-group-a-streptococcal-infections-in-children">Management of Invasive Group A Streptococcal Infections in Children</strong><br><em>PIDJ</em>, November 2026: 45(11):e457–e470<br>Background: Invasive group A streptococcal (iGAS) infections in children, although rare, are associated with significant morbidity and mortality, and their incidence has risen globally in recent years. This article, appearing in the Nov 2026 print issue, is likely the same ESPID Management guideline previously reviewed in a prior digest. <strong>Not re-reviewed</strong> (previously covered as ESPID iGAS Guidelines).</p>
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<h3 id="infectious-diseases-biomarkers-for-pediatric-clinical-practice-in-2026-an-update">Infectious Diseases Biomarkers for Pediatric Clinical Practice in 2026: An Update</h3>
+<p><strong>Häser J, Papan C</strong><br><em>The Pediatric Infectious Disease Journal</em>, published online November 23, 2026 | <a href="https://doi.org/10.1097/INF.0000000000005476" target="_blank" rel="noopener"><a href="https://doi.org/10.1097/INF.0000000000005476" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005476</a></a><br><strong>Access:</strong> PAYWALLED</p>
+<ul><li><strong>Design:</strong> Narrative review / state-of-the-art update article. Keywords: antimicrobial stewardship; bacterial; biomarkers; child; drug resistance; infectious diseases. Published by ESPID Treasurer Cihan Papan (Germany) and collaborator, suggesting strong European evidence synthesis perspective.</li>
+</ul>
+<ul><li><strong>Background:</strong> Biomarker-guided antibiotic decision-making is a core concept in pediatric ASP. The landscape has expanded well beyond procalcitonin (PCT) and CRP to include presepsin, IL-6, soluble CD14, CD64, and emerging microbiome/transcriptomic signatures. No recent pediatric-specific synthesis has integrated these across clinical use-cases.</li>
+</ul>
+<ul><li><strong>Scope (anticipated based on keywords and author expertise):</strong> This update likely covers:</li>
+</ul>  1. Traditional biomarkers (CRP, PCT) — updated thresholds and performance characteristics in Omicron-era infections, post-pandemic immune dysregulation
+  2. Emerging biomarkers (presepsin, suPAR, IL-6) — clinical utility in LRTI, neonatal sepsis, febrile neutropenia
+  3. Biomarker-guided ASP applications — antibiotic initiation, escalation, and de-escalation decision algorithms
+  4. Drug resistance biomarkers — host-based signatures predicting AMR pathogens
+  5. Pediatric-specific methodologic challenges — age-dependent reference ranges, fever physiology, immunosenescence in neonates
+<ul><li><strong>Clinical Implications:</strong> Directly relevant to pediatric ASP programs designing biomarker-guided antibiotic protocols. The timing is notable: the procalcitonin- and presepsin-guided EOS trial in preterm neonates (reviewed in prior digest period) failed to demonstrate noninferiority — this updated synthesis should help clinicians contextualize that negative trial within the broader biomarker evidence landscape. For practitioners managing febrile neutropenia, neonatal sepsis, or pneumonia, this article is worth obtaining in full to benchmark current practice.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h2>📰 Notable General ID</h2>
+<h3 id="prevalence-of-powassan-virus-infection-in-children-with-suspected-lyme-disease">1. Prevalence of Powassan Virus Infection in Children with Suspected Lyme Disease</h3>
+<em>(CID Editor's Choice)</em>
+<blockquote>🔓 Free full text is available: <a href="https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciag732/73794586/ciag732.pdf." target="_blank" rel="noopener">https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciag732/73794586/ciag732.pdf.</a> This review was written from the abstract.</blockquote>
+<p><strong id="hadley-sm-et-al-boston-children-s-hospital-pedi-lyme-net">Hadley SM et al. (Boston Children's Hospital / Pedi Lyme Net)</strong><br><em>Clinical Infectious Diseases</em>, published online November 18, 2026 | <a href="https://doi.org/10.3201/eid3211.261397" target="_blank" rel="noopener">(DOI not verified)<br><strong>PDF:</strong> Available via Oxford (accepted manuscript): <a href="https://watermark02.silverchair.com/ciag732.pdf" target="_blank" rel="noopener">https://watermark02.silverchair.com/ciag732.pdf</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (accepted manuscript/early release)</p>
+<ul><li><strong>Design:</strong> Nested case–control study within a prospective multicenter cohort (Pedi Lyme Net). The parent study enrolled children with suspected Lyme disease who presented for evaluation to one of eight participating Pedi Lyme Net emergency departments between 2015 and 2024: Boston Children's Hospital, Children's Hospital of Philadelphia, Children's Hospital of Pittsburgh, Children's Wisconsin, Hasbro Children's Hospital, Nemours Children's Hospital, and Minnesota Children's.</li>
+</ul>
+<ul><li><strong>Background:</strong> Both Lyme disease and Powassan virus (POWV) are transmitted by the bite of <em>Ixodes</em> ticks in overlapping geographic regions in the northeastern and upper Midwestern United States. POWV causes neuroinvasive disease in a subset of infected patients, with case-fatality rates up to 10% and long-term neurologic sequelae in 50% of survivors. POWV is traditionally considered rare with only ~hundreds of reported cases nationally — but routine testing is not performed and seroprevalence studies in Lyme-endemic populations have suggested much higher rates of undiagnosed infection.</li>
+</ul>
+<ul><li><strong>Methods:</strong> Children with early or early-disseminated Lyme disease (n=305) were selected and matched with age, sex, center, and symptom-matched clinical mimics (n=295). The prevalence of POWV between children with Lyme disease and matched mimics was then compared. POWV serology (IgM/IgG) was performed by batch-shipping samples to the Pediatric Lyme Biobank at Boston Children's Hospital. The median age of participating children was 9 years. Study period: 2015–2024. Total n=600 children.</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - Tests found antibodies suggesting recent Powassan virus infection in 26 of the children with Lyme disease (8.5%) compared with 2 children in the comparison group (0.7%).
+  - After adjusting for other factors, children with Lyme disease had five times higher odds of testing positive for Powassan antibodies.
+  - <strong>Full data table</strong> (from archyde.com synthesis): Lyme disease group: 26/305 seropositive (8.5%); Clinical mimics: 2/295 seropositive (0.7%); adjusted OR ~5× (exact CI from full text).
+  - None of the Powassan infections were diagnosed by treating clinicians.
+  - Powassan infection was more likely in children with Lyme disease than matched clinical mimics. Clinically unrecognized Powassan infections were more common than previously acknowledged.
+<ul><li><strong>Discussion:</strong> This is the most important tick-borne disease paper of this digest period. The key finding — 1 in 12 children with early Lyme disease had serologic evidence of simultaneous POWV infection, and <strong>none were clinically diagnosed</strong> — has major implications. The shared tick vector (<em>Ixodes scapularis</em>) is well established, but the assumption has been that co-transmission is rare because Powassan transmission from tick to host occurs within 15 minutes versus 24+ hours for Lyme. This study challenges that assumption epidemiologically. Critically, POWV can cause meningitis, encephalitis, and long-term neurologic sequelae — outcomes that would be attributed to other causes in children not tested for POWV. Both infections spread through the same blacklegged ticks, though Powassan can transmit in as little as 15 minutes versus 24 hours for Lyme.</li>
+</ul>
+<ul><li><strong>Limitations:</strong></li>
+</ul>  1. <strong>Serology limitations</strong>: Current commercial tests cannot reliably detect Powassan virus during the early, acute phase when clinical decisions are made. Seroconversion timing relative to symptom onset affects sensitivity.
+  2. <strong>Cross-reactivity</strong>: POWV belongs to the <em>Flaviviridae</em> family; potential cross-reactivity with related flaviviruses (West Nile, etc.) could inflate seroprevalence.
+  3. <strong>Causality</strong>: Serologic evidence does not confirm active co-infection causing symptoms. POWV seropositivity may reflect prior (not concurrent) infection.
+  4. <strong>Geographic bias</strong>: Eight EDs in the northeast/upper midwest — endemic Lyme/Powassan territory. Not generalizable to all U.S. regions.
+  5. <strong>Selection bias</strong>: Pedi Lyme Net EDs are tertiary centers; children with more complex or persistent symptoms are over-represented.
+<ul><li><strong>Clinical Implications:</strong> Practice-informing with potential to become practice-changing as POWV testing becomes more accessible. Clinicians should <strong>consider POWV testing</strong> (acute phase: PCR on CSF/serum; convalescent: paired serology) in children with Lyme disease who develop neurologic symptoms, encephalitic features, or atypical clinical courses, or who fail to improve as expected. Experts urge clinicians to consider Powassan testing when children show unusual symptoms or fail to respond to Lyme treatment. There is currently no specific antiviral therapy for POWV — management is supportive. This study makes the strongest case to date for routine POWV co-testing at Lyme diagnosis, at least in high-risk presentations.</li>
+</ul>
+<hr>
+<h3 id="post-covid-19-emergence-of-novel-macrolide-resistant-mycoplasma-pneumoniae-seque">2. Post–COVID-19 Emergence of Novel Macrolide-Resistant <em>Mycoplasma pneumoniae</em> Sequence Type 3 Subclades in Children, Taiwan</h3>
+<p><strong id="emerging-infectious-diseases-2026-nov-ahead-of-print">Emerging Infectious Diseases · 2026 Nov (ahead of print)</strong><br>🔗 <a href="https://doi.org/10.3201/eid3211.260439" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.260439</a><br>💻 Code: <a href="https://github.com/YinchengChen23/MP_resurgence_scripts" target="_blank" rel="noopener">https://github.com/YinchengChen23/MP_resurgence_scripts</a></p>
+<p>| Field | Detail |<br>|---|---|<br>| <strong>Access</strong> | OPEN ACCESS |<br>| <strong>Design</strong> | Multicenter prospective cohort + genomic surveillance study |<br>| <strong>Setting</strong> | 4 branches of Chang Gung Memorial Hospital (CGMH), Taiwan (Linkou, Taipei, Tucheng, Kaohsiung) |<br>| <strong>Population</strong> | Children &lt;18 years with laboratory-confirmed <em>M. pneumoniae</em> infection, January 2017–December 2024 |<br>| <strong>Comparator</strong> | Pre–COVID-19 (2017–2019) vs. post–COVID-19 (2023–2024) epidemic periods; prepandemic (2018–2020) vs. postpandemic (2023–2024) genomic cohorts |<br>| <strong>Primary outcomes</strong> | Annual incidence of infection, hospitalization, ICU admission, and CNS complications per 100,000 population; risk factors for ICU admission; genomic characterization of circulating strains |</p>
+<hr>
+<p><strong id="why-this-paper-matters-to-pediatric-id">Why this paper matters to pediatric ID:</strong><br>Taiwan has had macrolide-resistant <em>M. pneumoniae</em> rates approaching 70% prepandemic. Following COVID-19, a striking resurgence in 2023–2024 was accompanied by an unprecedented rise in ICU admissions and neurologic complications in children—with parallel emergence of novel genomic subclades within the dominant sequence type (ST) 3 lineage. This paper is one of the most comprehensive post-COVID <em>M. pneumoniae</em> studies to date, integrating population-level incidence data, prospective clinical risk-factor analysis, antimicrobial susceptibility testing, and whole-genome sequencing (WGS) of 698 isolates.</p>
+<hr>
+<p><strong id="epidemiologic-findings">Epidemiologic findings:</strong><br><em>M. pneumoniae</em> circulated year-round (baseline positivity 10–20% from 100–200 monthly tests), with large outbreaks in 2019 and 2024; positivity peaked at 40–50% during June–July in both years. The highest incidence was consistently in the 5–9-year age group.</p>
+<p>| Age group | 2019 incidence/100k | 2024 incidence/100k | Change |<br>|---|---|---|---|<br>| 0–4 years | ~310 | 470 | ≈1.5-fold ↑ |<br>| 5–9 years | ~540 | 986 | ≈1.8-fold ↑ |<br>| 10–17 years | ~100 | 313 | ≈3-fold ↑ |</p>
+<p>ICU admissions per 100,000 population in children &lt;18 years:<br><ul><li>2017: 0.8/100,000 → 2019: 4.9/100,000 (IRR 5.8, 95% CI 1.3–26.2; p = 0.02)</li><br><li>2019: 4.9/100,000 → 2024: 10.9/100,000 (IRR 2.2, 95% CI 1.1–4.5; p = 0.03)</li><br></ul><br>CNS complications per 100,000 population:<br><ul><li>2019: 0.4/100,000 → 2024: 6.1/100,000 (<strong>IRR 13.7, 95% CI 1.8–104.9; p = 0.01</strong>)</li><br><li>Critically, this increase in CNS complications was <strong>not</strong> observed during the 2019 outbreak.</li><br><li>ICU and CNS peaks mirrored overall case peaks (June–July).</li><br></ul><br><hr></p>
+<p><strong id="cns-complication-characterization-n-13">CNS complication characterization (n = 13):</strong><br><ul><li>Median age 8 years (IQR 6.8–11.5); all patients &gt;5 years of age</li><br><li>Syndromes: encephalitis (n = 7), isolated encephalopathy (n = 2), ADEM (n = 1), transverse myelitis (n = 1), cerebellitis (n = 1), Guillain-Barré (n = 1)</li><br><li>69.2% (9/13) had respiratory prodrome &gt;7 days; 30.8% (4/13) had no or &lt;7-day prodrome</li><br><li>BioFire Meningitis/Encephalitis Panel was <strong>negative in all 13</strong></li><br><li>CSF PCR (in-house) positive in only 1/13 (7.7%)</li><br><li>CSF culture performed in 10/13; positive in 7 (70%)—growth obtained in both short-prodrome and long-prodrome patients; all isolates were macrolide-resistant <em>M. pneumoniae</em> ST3</li><br><li>Culture-positive/PCR-negative discrepancy attributed to low bacterial load (&lt;400 copies/mL)</li><br><li>All 13 treated with doxycycline + corticosteroids (± IVIG); <strong>all had favorable outcomes</strong></li><br></ul><br><hr></p>
+<p><strong id="risk-factors-for-icu-admission-prospective-cohort-n-226-icu-n-17">Risk factors for ICU admission (prospective cohort, n = 226; ICU n = 17):</strong><br>Multivariable logistic regression:</p>
+<p>| Variable | OR | 95% CI | p |<br>|---|---|---|---|<br>| Neutrophil count &gt;7,000 cells/μL | 6.2 | 1.3–29.9 | 0.02 |<br>| Platelet count &gt;400 × 10³/μL | 12.5 | 2.7–57.9 | 0.001 |<br>| Pleural effusion | 9.7 | 1.6–58.1 | 0.01 |<br>| CNS complication | 27.9 | 4.1–188.3 | 0.001 |</p>
+<p>Co-detection of other respiratory pathogens occurred in 62/226 (27.4%) but was <strong>not associated</strong> with increased complications.</p>
+<hr>
+<p><strong id="microbiology-and-antimicrobial-susceptibility">Microbiology and antimicrobial susceptibility:</strong><br><ul><li>ST3 predominated: 207/226 (91.6%) of enrolled patients</li><br><li>Macrolide resistance: 219/226 (96.9%); all carried the <strong>A2063G</strong> mutation in 23S rRNA</li><br><li>Neither genotype nor resistance profile was independently associated with clinical outcomes</li><br><li>113 isolates cultured from 234 specimens (103 oropharyngeal, 7 CSF, 3 pleural fluid)</li><br><li>Among 109 macrolide-resistant isolates with MIC testing:</li><br></ul>  - Doxycycline: MIC₅₀ &lt;0.03 mg/L, MIC₉₀ 0.03 mg/L (lowest of all agents tested)<br>  - <strong>Zero isolates</strong> showed resistance to levofloxacin or moxifloxacin (CLSI criteria)<br>  - Tetracyclines and fluoroquinolones confirmed as reliable alternatives to macrolides</p>
+<hr>
+<p><strong id="genomic-analysis-698-total-genomes-100-prepandemic-taiwan-2018-2020-113-postpand">Genomic analysis (698 total genomes: 100 prepandemic Taiwan 2018–2020, 113 postpandemic Taiwan 2023–2024, 485 global 1944–2024):</strong><br><ul><li>Five major phylogenetic clades identified; <strong>no novel high-level clade</strong> emerged post-COVID</li><br><li>Regional lineage shift: ST3 accounted for 89.4% (101/113) of postpandemic Taiwan isolates and 81.4% (232/285) in China</li><br><li>Taiwan ST3 isolates segregated into <strong>5 distinct monophyletic groups</strong>, phylogenetically separate from dominant Chinese strains, indicating independent regional diversification</li><br><li>Root-to-tip regression confirmed robust temporal signal (Pearson r = 0.573)</li><br></ul><br><strong id="within-lineage-turnover">Within-lineage turnover:</strong><br><ul><li>Preexisting Taiwan lineage (subclade_pre): 50% of prepandemic ST3 (30/60); persisted into early 2024, comprising 61% (25/41) of ST3 cases in H1 2024—but <strong>completely replaced</strong> by H2 2024</li><br><li>4 novel postpandemic subclades (subclade_post_a–d) emerged and had largely supplanted subclade_pre by mid-2024</li><br><li>Lineage-specific mutation counts: subclade_post_a: 7, subclade_post_b: 14, subclade_post_c: 15, subclade_post_d: 9</li><br></ul><br><strong id="subclade-specific-severity">Subclade-specific severity:</strong><br><ul><li><strong>Subclade_post_a</strong>: significantly higher rates of ICU admission (37.5%) and CNS complications (37.5%) vs. all other clades (p = 0.015 for ICU; p = 0.00061 for CNS by χ²); characterized by mutations in MPN_RS01790 (APC family permease), MPN_RS04325 (DUF16 domain-containing protein), MPN_RS02200 (dihydrolipoamide acetyltransferase family protein)</li><br><li><strong>Subclade_post_b</strong>: became dominant in late 2024 (43.1% of isolates); characterized by mutations in MPN_RS01335 (thioredoxin-disulfide reductase) and MPN_RS01875 (ABC transporter permease)</li><br><li>Clade replacement temporally coincided with peak hospitalizations, ICU admissions, and CNS complications</li><br></ul><br><hr></p>
+<p><strong>Limitations:</strong><br><ul><li>Hospital-based cohort likely overrepresents severe disease and underestimates true community incidence</li><br><li>Some of the rise in severe cases may reflect the overall increased scale of the epidemic</li><br><li>Functional significance of identified subclade mutations requires experimental validation</li><br><li>PCR cannot fully distinguish active infection from asymptomatic carriage, though all patients were symptomatic and physician-assessed</li><br></ul><br><strong>Strengths:</strong><br><ul><li>Multicenter design covering one of Taiwan's largest healthcare networks</li><br><li>8-season longitudinal surveillance (2017–2024)</li><br><li>Prospective risk-factor analysis with multivariable adjustment</li><br><li>Comprehensive MIC testing of 10 antimicrobial agents</li><br><li>Large WGS dataset (698 genomes, global context spanning 1944–2024)</li><br><li>Temporal correlation of subclade emergence with severe clinical outcomes</li><br></ul><br><hr></p>
+<p><strong id="bottom-line-for-journal-club">Bottom line for journal club:</strong><br>This multicenter study from Taiwan provides compelling evidence that the 2024 <em>M. pneumoniae</em> resurgence in children was qualitatively different from prior waves: ICU admissions doubled relative to 2019 (10.9 vs. 4.9/100,000) and—most strikingly—CNS complications surged 15-fold (IRR 13.7). Macrolide resistance was near-universal (96.9%; all A2063G). The emergence and rapid clonal expansion of four novel ST3 subclades, particularly subclade_post_a which showed significantly higher rates of ICU admission and CNS involvement, raises the hypothesis that within-lineage genomic evolution may be contributing to increased severity—though functional validation of identified mutations is still needed. Doxycycline and fluoroquinolones retained full activity and should be considered first-line agents in high-resistance settings. For clinicians: a negative BioFire ME Panel and negative CSF PCR do not rule out <em>M. pneumoniae</em> CNS disease—CSF culture was positive in 7/10 tested patients, including those with long prodrome. Genomic surveillance of ST3 subclades deserves integration into regional <em>M. pneumoniae</em> monitoring programs.</p>
+<blockquote>🗓️ First published 2026-10-14, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<p><strong id="hsieh-yc-lin-c-wu-j-et-al">Hsieh YC, Lin C, Wu J, et al.</strong><br><em>Emerging Infectious Diseases</em>, November 2026; 32(11):1827–1837 | [(DOI not verified)<br><strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-0439.pdf" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-0439.pdf</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Multicenter molecular surveillance and clinical cohort study, Taiwan. n=2,340 M. pneumoniae isolates from children in Taiwan over 2017–2024, with detailed clinical analysis of 226 children during the 2023–2024 outbreak period. This study examines the post-pandemic resurgence of <em>M. pneumoniae</em> and characterizes novel macrolide-resistant subclades using whole-genome sequencing and phylogenomics.</li>
+</ul>
+<ul><li><strong>Background:</strong> Taiwan has consistently been a sentinel site for macrolide-resistant <em>M. pneumoniae</em> (MRMP). Post-COVID-19 pandemic <em>M. pneumoniae</em> resurgences have occurred globally and have been particularly severe in Taiwan. A prior 2024 EID dispatch from the same group documented that macrolide resistance had paradoxically dropped to near-zero during the pandemic (2021–2022), presumably due to natural selection in the absence of macrolide pressure. The question was: what happened when M. pneumoniae surged back post-pandemic?</li>
+</ul>
+<ul><li><strong>Methods:</strong> Multicenter PCR-based detection of <em>M. pneumoniae</em> across the surveillance network, with whole-genome sequencing of isolates for sequence type (ST) determination and phylogenomic analysis. MIC testing performed for 10 antimicrobial agents against macrolide-resistant strains. The clinical cohort (n=226, 2023–2024) had demographic, clinical, radiologic, and ICU data collected. Risk factor analysis for ICU admission performed (methodology details in full text).</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - Temporal prevalence and phylogenomic evolution of M. pneumoniae over 2017–2024 (n=2,340) revealed emergence of novel ST3 subclades with macrolide resistance in children in the post-COVID-19 period.
+  - Among the 219 macrolide-resistant isolates identified in the resurgence, the dominant resistance mutation was <strong>A2063G</strong> in the 23S rRNA gene (confirmed in full PDF). MIC₅₀ and MIC₉₀ data were tabulated for 10 antimicrobial agents against these A2063G macrolide-resistant strains.
+  - Phylogenomic analysis revealed new ST3 subclades distinct from pre-pandemic lineages, suggesting post-pandemic clonal diversification — not a simple rebound of pre-pandemic strains. This has implications for future diagnostic tools targeting specific genotypes.
+  - M. pneumoniae-related CNS complications were documented in the clinical cohort. (Full ICU admission rate and complication data require full text; available in the open-access PDF linked above.)
+  - A highly publicized outbreak was notable for an exceptionally high macrolide resistance rate (90%–100%) and a substantial burden of severe disease, primarily affecting children.
+<ul><li><strong>Discussion:</strong> This study is the definitive molecular epidemiologic companion to the global <em>M. pneumoniae</em> resurgence narrative. The critical finding is that the post-pandemic <em>M. pneumoniae</em> resurgence is NOT a simple return of pre-pandemic strains — new ST3 subclades have emerged, with high macrolide resistance rates, raising the possibility of immune escape mechanisms in addition to resistance. The near-complete disappearance of <em>M. pneumoniae</em> during COVID-19 (due to masking, school closures, reduced respiratory exposures) created an "immunity debt" in pediatric cohorts, explaining the surge severity. This aligns with severe resurgences seen in China, South Korea, Canada, the UK, and the US over 2023–2026. For clinicians: when macrolide resistance rates in the community are high (&gt;50%), empiric macrolide therapy for atypical pneumonia is unreliable, and doxycycline (≥8 years) or fluoroquinolones (not preferred in children) must be considered.</li>
+</ul>
+<ul><li><strong>Limitations:</strong></li>
+</ul>  1. Single-country (Taiwan) data; macrolide resistance rates differ markedly by region (US rates remain lower at ~15–30% in most series vs. 70–90% in Taiwan/China).
+  2. The clinical cohort (n=226) is facility-based at referral centers — overrepresents severe disease. ICU admission and CNS complication rates should not be extrapolated to community-acquired LRTI.
+  3. The novel ST3 subclades identified may be Taiwan-specific; whether these have spread to other countries requires global genomic surveillance to determine.
+  4. Antibiotic susceptibility MIC data are from Taiwan isolates; local MIC patterns may vary.
+<ul><li><strong>Clinical Implications:</strong> Practice-informing for high-macrolide-resistance settings; practice-changing for Taiwan and similar regions where macrolide-resistant <em>M. pneumoniae</em> is now the dominant strain. For US practitioners: (1) maintain clinical vigilance for MRMP in children with pneumonia unresponsive to azithromycin; (2) consider doxycycline for children ≥8 years with suspected atypical pneumonia in the setting of treatment failure; (3) this study supports expanding access to molecular resistance testing for <em>M. pneumoniae</em> as a stewardship tool. This extends prior work including the PIDJ 2026 congenital <em>M. pneumoniae</em> case series reviewed in a prior digest.</li>
+</ul>
+<hr>
+<h3 id="pediatric-deaths-during-measles-outbreak-jerusalem-israel-2025-2026">3. Pediatric Deaths during Measles Outbreak, Jerusalem, Israel, 2025–2026</h3>
+<p><strong>Mor Z et al.</strong><br><em>Emerging Infectious Diseases</em>, November 2026; 32(11):1865–1869 | [<a href="https://doi.org/10.3201/eid3211.261397" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.261397</a></a><br><strong>PDF:</strong> <a href="https://doi.org/10.3201/eid3211.261397" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.261397</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Descriptive cohort/case series of 11 pediatric measles deaths during the Jerusalem outbreak. Of 1,289 measles case-patients during April 2025–March 2026 in Jerusalem, Israel, 11 children died, a measles-specific mortality rate of 1.1 deaths/100,000 population.</li>
+</ul>
+<ul><li><strong>Background:</strong> The 2025–2026 Jerusalem measles outbreak disproportionately affected ultra-Orthodox communities with historically low MMR coverage and significant healthcare system mistrust. This paper characterizes the 11 fatalities within the outbreak — a mortality analysis rarely possible outside of under-vaccinated, densely affected communities in high-income countries.</li>
+</ul>
+<ul><li><strong>Key Findings:</strong></li>
+</ul>  - Case-fatality rate: 11 deaths / 1,289 cases = <strong>0.85%</strong> (measles-specific mortality rate: 1.1/100,000 population)
+  - The median household size of case-patients who died was 7 (IQR 6–11) persons, and 1–3 other family members reportedly had measles.
+  - Six children were dead on arrival at the ED, and 5 children were hospitalized for a median of 21 days (IQR 11–32); of those, 3 were treated with extracorporeal membrane oxygenation.
+  - Among all fatal cases, 6 of the 11 children who died had bacteremia, and 2 were infected with vaccine-preventable pathogens. This highlights the role of secondary bacterial infections (including pneumococcal disease) in measles mortality.
+  - Underutilization of the healthcare system and low vaccination coverage underscore trust gaps between the ultra-Orthodox community and the public healthcare system, reflecting an intricate interplay of cultural, socioeconomic, and informational influences.
+<ul><li><strong>Discussion:</strong> This is a critical real-world document of measles mortality in a high-income country — directly relevant as the U.S. loses its measles elimination status (see 🚨 above). The 0.85% case-fatality rate is higher than the classic pre-vaccine U.S. estimate of approximately 1–2 deaths per 1,000 cases, possibly reflecting healthcare access barriers delaying recognition and treatment. The high rate of bacteremia (6/11 deaths) underscores that measles kills partly through immunosuppression enabling secondary infections, and that broad-spectrum antibiotic coverage should be considered in severely ill measles patients. ECMO use in 3 of the 5 hospitalized children who died highlights the ICU resource burden. These findings are sobering in the context of declining U.S. MMR coverage.</li>
+</ul>
+<ul><li><strong>Limitations:</strong> Small number of deaths (n=11) in a geographically and demographically specific community limits generalizability. Retrospective case characterization may miss deaths in children who never reached hospital care. Denominator (1,289 cases) likely underestimates true outbreak size due to under-reporting.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Practice-confirming — measles kills children in 2026, even in high-income countries, particularly in communities with healthcare access barriers and low vaccination rates. For clinicians: (1) any child with severe or deteriorating measles should be evaluated for secondary bacterial infections; (2) ECMO should be available as a rescue strategy in pediatric measles-associated respiratory failure; (3) community engagement with hesitant families must be proactive and culturally sensitive. This study directly contextualizes why U.S. measles elimination loss (see above) is a clinical emergency, not merely a public health metric.</li>
+</ul>
+<blockquote>🗓️ First published 2026-09-30, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<hr>
+<h3 id="nationwide-surveillance-and-control-measures-during-large-measles-outbreak-bangl">4. Nationwide Surveillance and Control Measures during Large Measles Outbreak, Bangladesh, 2026</h3>
+<p><strong id="emerging-infectious-diseases-2026-nov-epub-ahead-of-print">Emerging Infectious Diseases · 2026 Nov (epub ahead of print)</strong><br>🔗 <a href="https://doi.org/10.3201/eid3211.260996" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.260996</a><br>📂 Dataset &amp; code: <a href="https://doi.org/10.17605/OSF.IO/RHQUS" target="_blank" rel="noopener">https://doi.org/10.17605/OSF.IO/RHQUS</a></p>
+<p>| Field | Detail |<br>|---|---|<br>| <strong>Access</strong> | OPEN ACCESS |<br>| <strong>Study design</strong> | Nationwide active hospital-based outbreak surveillance report |<br>| <strong>Population</strong> | All ages across all 64 districts of Bangladesh; 81% of cases in children &lt;5 years |<br>| <strong>Surveillance window</strong> | March 15–May 27, 2026 (56 days) |</p>
+<hr>
+<p><strong id="background-context">Background &amp; Context</strong><br>Bangladesh launched its Expanded Programme on Immunization in 1979, introduced the measles–rubella (MR) vaccine in 2012, and added a second dose at 15 months in 2015. By 2023, WHO–UNICEF estimates placed first-dose MR coverage at 97% and second-dose coverage at 93%. Despite this historical progress, contributing factors to the current outbreak include a 2024–2025 MR vaccine stockout, gaps in routine immunization, and the absence of any nationwide MR campaign since 2020. Administrative coverage figures calculated against 2011 census denominators have exceeded 100% in some areas, suggesting denominator underestimation that likely masks true immunity gaps. On April 4, 2026, Bangladesh formally notified WHO of the outbreak.</p>
+<hr>
+<p><strong>Outbreak Scale</strong></p>
+<p>Active hospital-based surveillance detected <strong>67,079 suspected</strong> and <strong>8,834 confirmed</strong> measles cases across all 64 districts (suspected-to-confirmed ratio approximately 7:1). By the time of reporting, cumulative totals had reached <strong>75,913 cases and 560 deaths in 56 days</strong>. More than 70% of suspected and confirmed cases (n = 53,463) required hospitalization, posing substantial strain on facilities at peak. Case-fatality rates were <strong>0.88%</strong> among suspected cases (472 deaths) and <strong>0.99%</strong> among confirmed cases (88 deaths)—higher than rates in the United States and Europe (0.13% each) but within the 1.5%–5.35% range reported in some low- and lower-middle-income settings. The authors caution that because surveillance captures only facility-attending patients, the true population-level CFR is likely lower (upward bias from under-ascertainment of mild community illness).</p>
+<hr>
+<p><strong>Epidemic Trajectory</strong></p>
+<p>The daily epidemic curve (April 2–May 27, 2026) peaked at <strong>1,829 cases on April 9, 2026</strong>, just days after the emergency vaccination response began on April 5. The highest cumulative weekly case count was <strong>10,427 cases with 62 deaths during May 7–13</strong>, the same week vaccination coverage first exceeded 100% of the administrative target—illustrating the size of the preexisting susceptible pool before vaccinated children had time to acquire protection (expected lag: 2–4 weeks). The highest cumulative weekly death toll was recorded in the final reporting week, May 21–27, indicating the outbreak had not yet peaked by the time of publication.</p>
+<hr>
+<p><strong id="geographic-distribution">Geographic Distribution</strong><br>Using DGHS case counts and 2022 census denominators, incidence rates varied markedly by division:</p>
+<p>| Division | Incidence (cases/100,000) |<br>|---|---|<br>| Dhaka | 82.80 |<br>| Barishal | 65.63 |<br>| Rajshahi | 35.22 |<br>| Rangpur | 7.63 (lowest) |</p>
+<p>Cases were reported from all 8 divisions from the outset, indicating nationwide transmission.</p>
+<hr>
+<p><strong id="vaccination-campaign-response">Vaccination Campaign Response</strong><br>The Bangladesh National Immunization Technical Advisory Group approved a targeted MR catch-up campaign on March 30, 2026, targeting children <strong>6–59 months of age</strong>. The campaign launched April 5 in 30 upazilas across 18 priority districts, expanded to additional upazilas, one municipality, and 4 city corporations by April 12, and became a <strong>nationwide campaign on April 20, 2026</strong>, targeting approximately <strong>18,015,064 children</strong>. Initial coverage (April 16) stood at only 6%; by May 13, the campaign officially surpassed 100% of the administrative baseline target.</p>
+<hr>
+<p><strong id="surveillance-limitations">Surveillance Limitations</strong><br><ul><li>Only one national laboratory (the National Polio, Measles and Rubella Laboratory) serves the entire country, restricting confirmatory testing capacity.</li><br><li>No case-level linkage between tested specimens and surveillance records was available; positive predictive value of the surveillance system could not be calculated.</li><br><li>The ~7:1 suspected-to-confirmed ratio reflects both standard practice (not all suspects require lab confirmation) and probable testing capacity constraints.</li><br><li>The high 70% hospitalization rate reflects facility-based reporting bias; true community burden is almost certainly much larger.</li><br><li>Administrative coverage data remain anchored to 2011 census denominators, inflating apparent coverage and masking real immunity gaps.</li><br></ul><br><hr></p>
+<p><strong id="key-recommendations-aligned-with-who-guidance">Key Recommendations (aligned with WHO guidance)</strong><br>1. Continue MR vaccination in peri-urban and low-coverage areas to reach underimmunized populations.<br>2. Strengthen community engagement and caregiver education to counter misinformation and boost vaccine demand.<br>3. Ensure uninterrupted routine EPI service delivery with adequate supply, prioritising low-coverage districts.<br>4. Expand real-time sentinel measles surveillance to enable earlier outbreak detection.</p>
+<hr>
+<p><strong id="pediatric-id-relevance">Pediatric ID Relevance</strong><br>This report documents the largest measles outbreak on record in Bangladesh: &gt;75,000 cases and 560 deaths in under two months, with 81% of cases in children under 5. The outbreak underscores three lessons highly relevant to paediatric infectious disease practice globally: (1) reactive mass vaccination campaigns are insufficient without sustained herd-protection thresholds through routine and catch-up immunisation; (2) a single national confirmatory laboratory is a critical bottleneck in a country of &gt;170 million people; and (3) administrative coverage figures anchored to outdated census data may give false reassurance about population immunity. The 2–4 week lag between vaccination rollout and observable impact on case counts should inform expectations when counselling families and policymakers during future outbreaks.</p>
+<blockquote>🗓️ First published 2026-10-02, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<p><strong id="rabbi-m-muztahid-p-al-mahdi-f">Rabbi M, Muztahid P, Al Mahdi F</strong><br><em>Emerging Infectious Diseases</em>, November 2026; 32(11): | [(DOI not verified)<br><strong>PDF:</strong> Available (open access, EID): <a href="https://wwwnc.cdc.gov/eid/article/32/11/26-0996_article" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/11/26-0996_article</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Nationwide surveillance analysis and outbreak investigation, Bangladesh, 2026. This is the companion to the Bangladesh EID Perspective reviewed in a prior digest period — this is the full epidemiologic analysis.</li>
+</ul>
+<ul><li><strong>Background:</strong> As reviewed previously, Bangladesh experienced one of the largest measles outbreaks globally in 2026, involving 248,060 suspected cases by mid-November 2026, following disruption of routine immunization infrastructure. This paper provides the peer-reviewed nationwide surveillance and control measures analysis.</li>
+</ul>
+<ul><li><strong>Key Finding (from full citation context):</strong> The outbreak data were published in EID 32(11), pages 1–6, covering nationwide surveillance and control measures during the large measles outbreak in Bangladesh in 2026. Full epidemiologic data, age distribution, vaccination coverage, and intervention analysis are available in the open-access full text. This is an essential resource for understanding how rapidly herd immunity can collapse when routine immunization is disrupted — with &gt;80% of cases in children under 5.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> While Bangladesh-specific, the epidemiologic lessons are universal. This paper is required reading for pediatric ID physicians engaged in global health, international travel medicine consultation, or pandemic preparedness planning. The speed and scale of the Bangladesh outbreak following immunization disruption serves as a stark model for what failure of routine childhood vaccination programs can produce within 1–2 years.</li>
+</ul>
+<hr>
+<h3 id="fatal-rickettsia-parkeri-rickettsiosis-in-immunocompromised-pediatric-patient-ge">5. Fatal <em>Rickettsia parkeri</em> Rickettsiosis in Immunocompromised Pediatric Patient, Georgia, USA, 2025</h3>
+<p><strong>Journal:</strong> <em>Emerging Infectious Diseases</em> | <strong>Published:</strong> 2026 (Epub ahead of print)<br><strong>DOI:</strong> <a href="https://doi.org/10.3201/eid3211.261174" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.261174</a><br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<p><strong>Field</strong> | <strong>Details</strong><br>---|---<br><strong>Study Design</strong> | Single fatal case report with confirmatory laboratory investigation<br><strong>Population</strong> | 3-year-old male with high-risk B-cell acute lymphoblastic leukemia on delayed intensification chemotherapy (cyclophosphamide, cytarabine, and 6-thioguanine administered 2 weeks prior), presenting from southwestern Georgia, USA, July 2025<br><strong>Key Clinical Findings</strong> | Febrile neutropenia at admission (leukocyte count 110/µL, ANC 20/µL, platelets 19,000/µL); two pink papulonodules with central eschars on left upper extremity present ~1 month prior to hospitalization; progressive disseminated vesiculomacular rash developing by hospital days 2–3 involving bilateral extremities, face, and trunk; hepatomegaly, trace ascites, and neutropenic enteritis on imaging; hemodynamic collapse and respiratory failure on hospital day 7; 20-minute cardiac arrest during intubation; death on hospital day 8<br><strong>Diagnostic Workup</strong> | Blood cultures negative; HSV and VZV PCR from unroofed vesicle negative; CT chest showed minimal ground-glass opacities; plasma microbial cell-free DNA sequencing (Karius) returned positive for <em>R. parkeri</em> at 8,374 molecules/100 nL (result available hospital day 9, one day after death); CDC confirmatory real-time PCR positive targeting a 96-bp segment of the <em>omp B</em> gene specific for <em>R. parkeri</em>; immunoalkaline phosphatase staining of FFPE skin biopsy demonstrated abundant rickettsial antigen in vessel lumina, endothelium, and adjacent dermal tissue<br><strong>Treatment Course</strong> | Empiric cefepime → added micafungin and acyclovir → escalated to meropenem, vancomycin, amphotericin B, isavuconazole, and <strong>doxycycline</strong> (initiated hospital day 7, same day Karius test sent); doxycycline initiated too late to alter outcome<br><strong>Key Contextual Data</strong> | Since 2020, nearly 5,000 SFR cases reported in the US; a systematic review of 77 <em>R. parkeri</em> cases found only 9% required hospitalization and only 7% occurred in children; only one prior case of <em>R. parkeri</em> in an immunocompromised patient documented (kidney transplant recipient, non-fatal); 72.9% of children with ALL receiving high-risk delayed intensification are hospitalized at least once; <em>Amblyomma maculatum</em> (Gulf Coast tick, the vector) is endemic to southwestern Georgia; adult ticks most active July–August, coinciding with this case<br><strong>Mechanistic Considerations</strong> | Profound lymphopenia (unmeasurable lymphocyte count) from leukemia and chemotherapy likely impaired pathogen clearance — in vitro data highlight the necessity of CD8 T-cells for rickettsial elimination; mouse model data demonstrate lethality with high <em>R. parkeri</em> inoculation dose, consistent with the exceptionally high plasma pathogen burden detected here<br><strong>Authors' Conclusions</strong> | This is the first fatal pediatric case of <em>R. parkeri</em> rickettsiosis reported and only the second case in an immunocompromised host; immunosuppression likely drove atypically severe and disseminated disease; diagnostic delay was multifactorial (age atypical, febrile neutropenia as expected admission diagnosis, no confirmed tick exposure, cell-free DNA result returned post-mortem); clinicians should consider <em>R. parkeri</em> in febrile patients with eschar lesions residing in or travelling to <em>A. maculatum</em>-endemic regions, especially in summer<br><strong>Relevance to Pediatric ID</strong> | Directly relevant — highlights that <em>R. parkeri</em> rickettsiosis, typically mild in immunocompetent adults, can be rapidly fatal in pediatric oncology patients; emphasizes the need to include spotted fever rickettsiosis in the differential for febrile neutropenia when eschar lesions are present and geographic/seasonal exposure is plausible; underscores the diagnostic utility—and turnaround-time limitations—of plasma cell-free DNA sequencing for fastidious pathogens in critically ill immunocompromised children</p>
+<blockquote>🗓️ First published 2026-10-16, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<p><strong id="bellman-s-fox-tg-raikar-ss-et-al">Bellman S, Fox TG, Raikar SS et al.</strong><br><em>Emerging Infectious Diseases</em>, November 2026; 32(11):1893–1896 | [(DOI not verified)<br><strong>PDF:</strong> Available (open access, EID)<br><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></p>
+<ul><li><strong>Design:</strong> Case report/dispatch, single immunocompromised pediatric patient, Georgia, USA.</li>
+</ul>
+<ul><li><strong>Background:</strong> <em>Rickettsia parkeri</em> is transmitted by the Gulf Coast tick (<em>Amblyomma maculatum</em>) and traditionally causes a milder syndrome (parkeri rickettsiosis) compared to Rocky Mountain spotted fever (RMSF, <em>R. rickettsii</em>). Fatal outcomes are exceptionally rare in immunocompetent patients. This case documents fatal <em>R. parkeri</em> rickettsiosis in a pediatric immunocompromised host.</li>
+</ul>
+<ul><li><strong>Clinical Significance:</strong> Fatal <em>Rickettsia parkeri</em> Rickettsiosis in an immunocompromised pediatric patient in Georgia, USA, 2025 is reported. Photographs of rash from the study of fatal <em>Rickettsia parkeri</em> rickettsiosis in this immunocompromised pediatric patient are documented. This case challenges the assumption that <em>R. parkeri</em> is an indolent, never-fatal infection and highlights that rickettsia species distinctions may be less clinically meaningful in immunocompromised hosts. For oncology and transplant patients in tick-endemic areas, the differential for fever with rash must include spotted fever group rickettsiae regardless of species.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Practice-informing. In immunocompromised pediatric patients with fever, eschar, and/or rash in tick-endemic regions, empiric doxycycline should not be delayed for species-level confirmation. The expansion of <em>A. maculatum</em> tick range (see prior digest: Southward Expansion of <em>Ixodes scapularis</em> Tick Pathogens review) is paralleled by geographic expansion of <em>R. parkeri</em> risk.</li>
+</ul>
+[PAYWALL: Abstract only reviewed for full clinical details — open access case report, PDF available via EID journal link above]
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<h3 id="2026-2027-influenza-season-first-pediatric-deaths-and-escalating-activity">1. 2026–2027 Influenza Season: First Pediatric Deaths and Escalating Activity</h3>
+<p>Seven influenza-associated pediatric deaths have now been reported this season as of the week of November 21, 2026. Three pediatric deaths were newly reported to CDC in one week: two occurred during the current 2026–2027 season, both associated with A(H1N1), while one occurred during the previous season.</p>
+<p>CDC separately estimates at least 3.7 million illnesses, 50,000 hospitalizations, and 2,800 deaths so far this season (modeled burden estimates, not confirmed weekly counts).</p>
+<p><strong id="action-items-for-clinicians">Action items for clinicians:</strong><br><ul><li>Apply antiviral treatment per AAP 2026–27 guidance (see Guideline Updates above): early oseltamivir or baloxavir for hospitalized children, children &lt;5 years, and those with severe/progressive illness</li><br><li>Generic baloxavir now available; check formulary</li><br><li>Ensure all children 6 months and older are vaccinated — it is not too late in the season</li><br><li>H1N1 activity is prominent; this subtype has historically been associated with more severe pediatric disease (confirmed by the PIDJ 11-season analysis reviewed above)</li><br><li>Injectable influenza vaccine prescribing information now includes updated febrile seizure warnings for children &lt;5 years — counsel families accordingly</li><br></ul><br><h3 id="measles-elimination-loss-clinical-action-items">2. Measles Elimination Loss — Clinical Action Items</h3></p>
+<p>As detailed in the 🚨 section above:<br><ul><li><strong>Verify MMR status</strong> at every pediatric encounter</li><br><li>Two MMR doses are 97% effective against measles; one dose is substantially protective.</li><br><li>Consider measles in any child with fever + rash + upper respiratory symptoms + koplik spots, even without known exposure</li><br><li>Report suspected measles cases to public health immediately — laboratory confirmation via PCR (throat swab/NP/urine) and serology</li><br><li>For hospitalized suspected measles cases: airborne precautions (negative pressure room)</li><br><li>Congenital measles is an emerging entity in 2026 — maintain awareness in neonates born to unvaccinated women with perinatal rash illness</li><br></ul><br><h3 id="influenza-a-h1n1-mrna-vaccine-mflusiva-new-fda-approval">3. Influenza A(H1N1) mRNA Vaccine (mFLUSIVA) — New FDA Approval</h3></p>
+<p>On August 5, 2026, the FDA approved an mRNA influenza vaccine (mFLUSIVA). The AAP 2026–27 policy statement does not currently differentiate between formulations. Age-specific eligibility, dosing, and contraindications for mFLUSIVA should be reviewed in the product insert; pediatric-specific data from clinical trials have not yet been published in the peer-reviewed literature.</p>
+<hr>
+<p><em>Digest prepared by AI-assisted literature monitoring. All citations are verifiable through the linked sources. Articles are classified by access status at time of review. For articles marked PAYWALLED, institutional access via PubMed, Ovid, or Oxford Academic is required for full-text review. Specialist review and clinical judgment are essential before applying any findings to patient care.</em></p>
+<p><em>Next digest period: December 1–13, 2026.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

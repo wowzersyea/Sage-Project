@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    July 12 - July 26, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated July 26, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> July 12 - July 26, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>4 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>3 open access</strong> &middot; 9 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: July 12–July 26, 2026</h1>
+<p><em>Bi-weekly digest generated July 26, 2026. Articles limited to publications from July 12, 2026 to July 26, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p>IDSA and ESCMID have published Part 1 of a landmark joint guideline on <em>Staphylococcus aureus</em> bacteremia (SAB) in adults and children, covering seven consensus statements focused on risk stratification, diagnostic evaluation (follow-up blood cultures, echocardiography, [¹⁸F]FDG-PET/CT), and duration of therapy. Part 2 (MRSA/MSSA-specific treatment) is forthcoming. This is the first IDSA-endorsed SAB guidance since the 2011 MRSA guidelines and replaces fragmented expert opinion on many contested management questions. <strong>The pediatric-specific statements are discussed in detail in the Guideline Updates section below.</strong></p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<h3 id="2026-idsa-escmid-clinical-practice-guidelines-on-staphylococcus-aureus-bacteremi"><strong>2026 IDSA/ESCMID Clinical Practice Guidelines on <em>Staphylococcus aureus</em> Bacteremia: Risk Stratification, Diagnostic Evaluation, and Management of Adults and Children — Part 1</strong></h3>
+<em>IDSA &amp; ESCMID, Published July 2026</em> | Full guideline hub: <a href="https://www.idsociety.org/2026-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america-and-european-society-of-clinical-microbiology-and-infectious-diseases-on-staphylococcus-aureus-bacteremia-risk-stratification-diagnostic-evaluation-and-management-of-adults/" target="_blank" rel="noopener">https://www.idsociety.org/2026-clinical-practice-guidelines-by-the-infectious-diseases-society-of-america-and-european-society-of-clinical-microbiology-and-infectious-diseases-on-staphylococcus-aureus-bacteremia-risk-stratification-diagnostic-evaluation-and-management-of-adults/</a>
+<p>Individual consensus statement PDFs: <a href="https://www.idsociety.org/globalassets/idsa/practice-guidelines/sab/consensus-statement-7-manuscript.pdf" target="_blank" rel="noopener">https://www.idsociety.org/globalassets/idsa/practice-guidelines/sab/consensus-statement-7-manuscript.pdf</a></p>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (consensus statement documents are freely available from IDSA)</li>
+<li><strong>Design:</strong> Consensus guideline (not GRADE-based; expert panel consensus methodology). Consensus statements 1–7 were developed without the GRADE methodology; instead, the panel reviewed existing literature and applied structured expert consensus. The panel included 23+ panelists: nine from IDSA, ten from ESCMID, and one each from PIDS, ESPID, SHEA, and ASHP.</li>
+<li><strong>Scope of Part 1:</strong> Seven consensus statements on (1) risk stratification framework, (2) follow-up blood cultures (adults), (3) follow-up blood cultures (pediatrics), (4) TTE (adults), (5) TEE (adults), (6) echocardiography (pediatrics), and (7) treatment duration for increased-risk SAB without deep-seated foci.</li>
+</ul>
+<strong>Methods:</strong>
+This group of clinical questions was developed as consensus statements rather than using the GRADE methodology. The panel included physicians and pharmacists with expertise in adult and pediatric infectious diseases and clinical microbiology from diverse geographic regions. The scope includes seven consensus statements focused on risk stratification, diagnostic evaluation (follow-up blood cultures, echocardiography, [¹⁸F]FDG-PET/CT), and duration of therapy.
+<p><strong id="pico-questions-recommendations">PICO Questions &amp; Recommendations:</strong><br><strong>Q1:</strong> [Population: Children with SAB | Intervention: Risk stratification approach | Comparator: No formal stratification | Outcome: Identification of low-risk children for de-escalated workup]<br><strong>Recommendation:</strong> Data are insufficient to define a subgroup of children with SAB who are at low risk for deep-seated or metastatic foci of infection or relapsed bacteremia. Therefore, all children with SAB should be treated as potentially "increased risk" pending further prospective data.<br><strong>Strength / Quality:</strong> Consensus statement (not GRADE); low-quality evidence base for pediatric risk stratification<br><strong>Supporting data:</strong> No validated pediatric risk score identified in literature review; adult risk scores (e.g., PREDICT score, Fowler criteria) have not been validated in children</p>
+<p><strong>Q2:</strong> [Population: Pediatric patients with SAB | Intervention: Follow-up blood cultures (FUBC) | Comparator: Single clearance culture or none | Outcome: Detection of persistent bacteremia]<br><strong>Recommendation:</strong> In pediatric patients with SAB, the panel suggests FUBC be obtained at 48 hours after sampling of the first positive blood culture and then repeated every 24 to 48 hours until negative to document blood culture clearance.<br><strong>Strength / Quality:</strong> Consensus suggestion; extrapolated from adult data and pediatric clinical experience<br><strong>Supporting data:</strong> No RCT data in children; adult data support 48-hour FUBC sensitivity for persistent bacteremia</p>
+<p><strong>Q3:</strong> [Population: Pediatric patients with SAB without identified deep-seated/metastatic foci | Intervention: TTE | Comparator: No echocardiography | Outcome: Detection of endocarditis]<br><strong>Recommendation:</strong> The panel suggests not performing routine TTE in all pediatric patients with SAB without identified deep-seated or metastatic foci after diagnostic evaluation — a notable departure from adult recommendations, where TTE is suggested routinely.<br><strong>Strength / Quality:</strong> Consensus suggestion; low-quality evidence<br><strong>Supporting data:</strong> Low pediatric endocarditis prevalence in uncomplicated SAB; operator-dependent TTE quality in pediatrics; risk-benefit analysis favoring selective use</p>
+<p><strong>Q4:</strong> [Population: Pediatric patients with SAB without deep-seated/metastatic foci after full diagnostic evaluation | Intervention: 14-day antibiotic duration | Comparator: Shorter or longer courses | Outcome: Clinical cure, relapse]<br><strong>Recommendation:</strong> In pediatric patients with SAB without deep-seated or metastatic foci of infection after diagnostic evaluation, the panel suggests antibiotic treatment for 14 days.<br><strong>Strength / Quality:</strong> Consensus suggestion; moderate-quality evidence<br><strong>Supporting data:</strong> Consistent with prior IDSA MRSA guidance; no pediatric RCT comparing durations; adult SABATO trial (7 vs. 14 days) excluded children</p>
+<p><strong>Q5 (adults):</strong> [Population: Adult patients with SAB | Intervention: Routine TTE | Comparator: TEE without TTE | Outcome: Detection of endocarditis]<br><strong>Recommendation:</strong> The panel suggests routinely performing TTE in all adults with SAB, since the panel could not identify criteria to clearly define a population at very low risk of infective endocarditis.<br><strong>Strength / Quality:</strong> Consensus suggestion; moderate-quality evidence<br><strong>Supporting data:</strong> Landmark observational studies show ~10–25% IE prevalence in unselected SAB; TTE sensitivity for IE in adults is ~70–80%</p>
+<p><strong>Q6 (adults):</strong> [Population: Adult patients with SAB | Intervention: TEE after negative TTE | Comparator: TTE alone | Outcome: Detection of endocarditis]<br><strong>Recommendation:</strong> The panel suggests that TEE may be unnecessary in adults with SAB who have a negative good-quality TTE and are without any endocarditis increased-risk features.<br><strong>Strength / Quality:</strong> Consensus suggestion; moderate-quality evidence<br><strong>Supporting data:</strong> Good-quality TTE negative predictive value for vegetations is high when TTE windows are adequate; TEE adds cost and procedural risk</p>
+<p><strong>Q7 (adults):</strong> [Population: Adults with "increased-risk" SAB (e.g., community onset, persistent bacteremia) without deep-seated/metastatic foci | Intervention: Extended antibiotic therapy | Comparator: Standard 14-day course | Outcome: Relapse, mortality]<br><strong>Recommendation:</strong> Extended duration therapy (e.g., beyond standard 14 days) may be appropriate for increased-risk patients without evidence of deep-seated foci; exact duration individualized based on risk factors.<br><strong>Strength / Quality:</strong> Consensus suggestion; moderate-quality evidence<br><strong>Supporting data:</strong> Positive blood cultures obtained ≥48 hours after the first positive blood culture may be associated with the presence of deep-seated or metastatic foci of infection (e.g., osteomyelitis, endocarditis, septic thrombophlebitis).</p>
+<p><strong id="clinical-implications-for-pediatric-id-asp-programs">Clinical Implications for Pediatric ID/ASP Programs:</strong><br>This guideline is <strong>practice-changing</strong> for pediatric SAB management in two key areas:<br>1. <strong>TTE is NOT routinely recommended in all children with SAB</strong> — unlike adults. This may permit more selective echocardiography in uncomplicated, low-risk pediatric cases, reducing procedural burden and cost.<br>2. <strong>14-day treatment duration is now formally consensus-supported</strong> for pediatric SAB without deep-seated foci, providing defensible backing for shorter courses in selected cases.<br>3. <strong>All children with SAB should receive follow-up cultures at 48h and every 24–48h until clearance</strong> — this should be codified in institutional order sets.<br>4. The absence of a validated pediatric risk score is highlighted as a significant gap; ID consultation for all pediatric SAB cases remains strongly implied by the guideline's complexity.</p>
+<blockquote>⚠️ <strong>Note:</strong> Part 2 of this guideline covering MRSA and MSSA-specific antibiotic selection and therapy optimization is still forthcoming. Continue current institutional protocols for antibiotic choice pending that publication.</blockquote>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<h3 id="universal-vre-screening-in-a-high-acuity-picu-clinical-yield-infection-outcomes"><strong>Universal VRE Screening in a High-Acuity PICU: Clinical Yield, Infection Outcomes, and Implications for Surveillance Program Design</strong></h3>
+<em>The Pediatric Infectious Disease Journal, Published Online July 22, 2026</em> | <a href="https://www.ovid.com/jnls/pidj" target="_blank" rel="noopener">https://www.ovid.com/jnls/pidj</a> (DOI pending indexing — access via Ovid PIDJ advance online)
+<ul><li><strong>Access:</strong> PAYWALLED (advance online article, abstract available)</li>
+<li><strong>Design:</strong> Single-center, retrospective cohort study. This study evaluated universal VRE surveillance by describing the clinical characteristics and risk profiles of asymptomatic VRE-colonized patients in a newly established, high-acuity, 54-bed PICU; it included all patients with positive admission or weekly rectal VRE screening cultures between October 2023 and October 2024.</li>
+<li><strong>Background:</strong> Routine surveillance for VRE colonization remains standard practice in many ICUs; however, in high-acuity PICUs where clinical VRE infections are uncommon, universal screening may impose substantial financial and operational burdens with uncertain clinical benefits.</li>
+<li><strong>Key Findings:</strong> In this high-acuity PICU with robust infection prevention infrastructure, VRE colonization, including colonization with high-risk <em>E. faecium</em> strains, did not progress to clinical infection. These findings suggest that in high-acuity PICUs with established infection control excellence, the clinical yield of universal VRE screening may be marginal compared with its operational costs, supporting a transition toward targeted, risk-based surveillance.</li>
+<li><strong>Limitations:</strong> Single center; 12-month observation window; generalizability to PICUs with less-robust infection control or higher community VRE prevalence is limited. Absence of progression to infection may reflect excellent IPC rather than low inherent risk of VRE-colonized PICU patients.</li>
+<li><strong>Clinical Implications:</strong> Practice-informing for ASP and infection prevention teams reconsidering universal VRE surveillance programs. This is consistent with emerging evidence from adult ICU settings questioning the cost-effectiveness of universal screening. Programs should evaluate their local VRE infection rates, IPC infrastructure, and MDRO burden before abandoning universal protocols.</li>
+</ul>
+`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<h3 id="duration-of-bacteremia-and-orthopedic-outcomes-in-children-with-s-aureus-acute-h"><strong>1. Duration of Bacteremia and Orthopedic Outcomes in Children with <em>S. aureus</em> Acute Hematogenous Osteoarticular Infection (AHOAI): A Two-Center Prospective Surveillance Cohort</strong></h3>
+<em>The Pediatric Infectious Disease Journal, Published Online July 21, 2026</em> | <a href="https://www.ovid.com/jnls/pidj" target="_blank" rel="noopener">https://www.ovid.com/jnls/pidj</a> (DOI pending indexing — access via Ovid PIDJ advance online)
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Prospective cohort study (nested within prospective surveillance). Children ≤18 years old with AHOAI secondary to <em>S. aureus</em> from 2011 to 2021 were identified through prospective surveillance studies at Texas Children's Hospital and St. Louis Children's Hospital. <em>S. aureus</em> is the predominant cause of acute hematogenous osteoarticular infection (osteomyelitis or bacterial arthritis) in children and is commonly associated with bacteremia.</li>
+<li><strong>Background:</strong> Current guidelines suggest that persistent bacteremia may warrant more aggressive treatment, but supporting data in children are limited. The clinical significance of bacteremia duration on long-term orthopedic outcomes in pediatric AHOAI has not been well characterized in large prospective cohorts.</li>
+<li><strong>Methods:</strong> Outcomes of children with <em>S. aureus</em> AHOAI were evaluated with respect to bacteremia duration; orthopedic complications included pathologic fractures, avascular necrosis, angular deformity, and chronic osteomyelitis. Per prior conference abstract of the same dataset (OFID 2023), prolonged bacteremia was defined <em>a priori</em> as the upper quartile of duration, n=532 total cases, 343 with ≥1 positive blood culture; primary outcome was orthopedic complications.</li>
+<li><strong>Key Findings (based on abstract and prior preliminary data):</strong> Overall, 532 cases were identified, of which 343 (64.5%) had ≥1 positive blood culture; 61 developed orthopedic complications (11.4%). The median duration of bacteremia was 1 day (IQR: 1–3 days). This is the most comprehensive published pediatric dataset on this question from high-volume centers with prospective capture.</li>
+<li><strong>Limitations:</strong> Two academic tertiary centers limit generalizability; classification of bacteremia duration relies on number of positive cultures rather than continuous measurement; unmeasured confounders (imaging findings, surgical timing) may affect outcomes.</li>
+<li><strong>Clinical Implications:</strong> This dataset directly informs the clinical dilemma of how aggressively to escalate therapy in children with prolonged bacteremia in AHOAI — a question highlighted but not resolved by the new IDSA/ESCMID SAB guidelines. Practice-informing for inpatient pediatric orthopedic ID teams.</li>
+</ul>
+`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`
+<hr>
+<h3 id="molecular-epidemiology-and-genotypic-shift-of-coxsackievirus-a16-and-co-circulat"><strong>2. Molecular Epidemiology and Genotypic Shift of Coxsackievirus A16 and Co-circulating Enteroviruses in Pediatric Hand, Foot, and Mouth Disease — Multicenter Surveillance, China</strong></h3>
+<em>The Pediatric Infectious Disease Journal, Published Online July 22, 2026</em> | <a href="https://www.ovid.com/jnls/pidj" target="_blank" rel="noopener">https://www.ovid.com/jnls/pidj</a> (DOI pending indexing — access via Ovid PIDJ advance online)
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Prospective-retrospective molecular epidemiology surveillance study. Epidemiologic data and clinical specimens were collected from reported HFMD cases; pan-enterovirus, EV-A71, CVA16, CVA6, and CVA10 were detected by real-time PCR; VP1 regions of CVA6 and CVA16 were amplified, sequenced, and phylogenetically analyzed.</li>
+<li><strong>Background:</strong> HFMD is a common pediatric infectious disease that frequently causes outbreaks in the Asia-Pacific region; the causative pathogens are dynamically changing, with a notable genotypic shift observed in CVA16 across China. Following introduction of EV-A71 vaccines, CVA6 has emerged as the dominant HFMD pathogen in many regions, with CVA16 continuing to co-circulate. Understanding real-time genotypic dynamics is critical for vaccine development targeting post-EV-A71 era pathogens.</li>
+<li><strong>Key Findings:</strong> Among 2,596 specimens, 2,148 (82.7%) were enterovirus-positive; proportions were: CVA6 52.8%, CVA16 23.8%, CVA10 5.0%, EV-A71 0.3%. CVA6 predominated in 2020, 2022, and 2023; CVA16 predominated in 2021 and 2024. Phylogenetic analysis of CVA16 VP1 sequences demonstrated emergence of a new subgenotype (B1c) supplanting previously dominant B1a/B1b lineages.</li>
+<li><strong>Limitations:</strong> China-specific data; limited clinical severity outcomes reported; enterovirus testing was specimen-type dependent; phylogenetic conclusions require corroboration with global surveillance.</li>
+<li><strong>Clinical Implications:</strong> Practice-informing for U.S. pediatric ID clinicians counseling families on HFMD outbreaks: CVA6 remains dominant and causes more atypical/severe presentations (including eczema herpeticum-like rash, onychomadesis) than classic CVA16. The CVA16 B1c genotypic shift has unknown virulence implications but warrants monitoring. EV-A71 remains negligible (&lt;0.3%), reflecting vaccine impact in China. No available treatment or active surveillance program for these pathogens in the U.S. — supportive management is standard.</li>
+</ul>
+`<span class="paywall-notice">PAYWALL: Abstract only reviewed</span>`
+<hr>
+<h2>📰 Notable General ID / MMWR</h2>
+<h3 id="genotype-specific-detection-of-measles-virus-using-wastewater-surveillance-wisco"><strong>Genotype-Specific Detection of Measles Virus Using Wastewater Surveillance — Wisconsin, February 2026</strong></h3>
+<em>MMWR Morbidity and Mortality Weekly Report, Vol. 75, No. 27, July 16, 2026</em> | DOI: <a href="https://doi.org/10.15585/mmwr.mm7527a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7527a1</a>
+<strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7527a1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7527a1.htm</a> (OPEN ACCESS)
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Design:</strong> Field investigation / public health laboratory report (descriptive case study with molecular epidemiology). Two unrelated measles cases reported in Wisconsin, February 2026, with concurrent wastewater surveillance data.</li>
+<li><strong>Background:</strong> Wastewater surveillance (WWS) has emerged as an early-warning tool for measles during the ongoing U.S. outbreak — as of July 23, 2026, 2,318 confirmed measles cases have been reported in the United States in 2026 — making surveillance system sensitivity paramount. Prior wastewater work in Colorado and Oregon demonstrated that WWS can precede clinical case reporting by days. There have been 35 new outbreaks reported in 2026, and 93% of confirmed cases (2,153 of 2,318) are outbreak-associated.</li>
+<li><strong>Methods:</strong> The CDC-validated wastewater assay for measles uses a reverse transcription droplet digital PCR (RT-ddPCR) targeting the nucleoprotein (N) gene. Wisconsin tested archived wastewater samples against two confirmed measles cases in February 2026 — one genotype D8 (dominant circulating strain in U.S. outbreaks), one genotype B3 (internationally circulating variant).</li>
+<li><strong>Key Findings — The Critical Technical Problem:</strong></li>
+</ul>During the period after the original assay was released (May 2025–February 2026), 75% (169 of 226) of available measles B3 sequences contained a mutation in the N-gene probe-binding region that the original assay targeted. Sample collection dates suggest this variant has been the predominant B3 variant in international circulation since July 2024.
+<p>In practical terms:<br>  - <strong>Case 1 (genotype D8):</strong> Wastewater detection preceded clinical case report — functioning as intended.<br>  - <strong>Case 2 (genotype B3):</strong> Wastewater <strong>FAILED TO DETECT</strong> the case due to the N-gene mutation. CDC found that wastewater surveillance failed to detect an internationally circulating measles genotype that accounted for about 5% to 10% of U.S. measles cases in 2025. The second case, caused by the international B3 genotype, was undetected; public health officials later released a modified laboratory procedure that improved detection of the B3 genotype.<br>  <br>  The modified B3 probe sequence was released in March 2026: an adenine-to-guanine (A-to-G) mutation in the probe-binding region of genotype B3 caused the mismatch; a modified probe was added in March 2026.</p>
+<ul><li><strong>Discussion:</strong> This report identifies a fundamental limitation of sequence-targeting wastewater assays: pathogen evolution can silently degrade surveillance sensitivity. The B3 genotype failure affected systems that had not yet updated to the March 2026 modified probe. This is the molecular equivalent of influenza antigenic mismatch — a reminder that wastewater assay performance must be continuously re-validated against circulating strains. The clinical significance is that WWS-negative results in a community experiencing HFMD-like or rash illness should not be used to exclude measles circulation when the B3 genotype is plausible (e.g., recent international travel link in community).</li>
+</ul>
+<ul><li><strong>Limitations:</strong> Descriptive two-case report; cannot quantify assay sensitivity systematically from n=2; the Wisconsin cases may not be representative of the national B3 prevalence. B3 accounts for a minority of current U.S. cases (5–10%), so the overall impact of the original assay failure on national surveillance sensitivity is likely modest but not trivial.</li>
+</ul>
+<ul><li><strong>Clinical Implications for Pediatric ID Clinicians:</strong></li>
+</ul>  1. <strong>Do NOT use a negative wastewater result to rule out measles</strong> in a child with compatible illness in a community where international travelers circulate (B3 is more common internationally).
+  2. <strong>Labs using wastewater for measles surveillance should confirm their assay has been updated</strong> to the March 2026 modified B3 probe.
+  3. <strong>The updated case count — 2,318 as of July 23, 2026 — represents a genuine increase</strong> from 2,073 YTD reported in the prior digest. The outbreak-associated fraction (93%) means ongoing transmission chains are the dominant driver, not sporadic importations.
+  4. This is <strong>practice-informing</strong> for public health decisions but does not change clinical diagnostic algorithms (PCR of nasopharyngeal swab and/or urine remain the standard for clinical diagnosis).
+<hr>
+<h2>⚠️ Measles Situational Update — July 23–26, 2026</h2>
+<p>As of July 23, 2026, <strong>2,318 confirmed measles cases</strong> have been reported in the United States in 2026. There have been 35 new outbreaks reported in 2026, and 93% of confirmed cases (2,153 of 2,318) are outbreak-associated (782 from outbreaks starting in 2026 and 1,371 from outbreaks that started in 2025). For the full year of 2025, a total of 2,289 confirmed measles cases were reported in the United States — meaning 2026 has already surpassed the full-year 2025 count with 5+ months remaining.</p>
+<p><strong id="implications-for-pediatric-practice">Implications for pediatric practice:</strong><br><ul><li>Measles vaccination verification is now urgent at every clinical encounter. Children with documented two-dose MMR history are protected; first-dose efficacy (~93–95%) is sufficient for most exposures but insufficient in high-density outbreak settings.</li><br><li>Wastewater surveillance is now an active tool in many U.S. states but has the B3 genotype detection blind spot described above (now corrected in updated assays).</li><br><li>IG supply pressure (IGIM and IGIV) should be anticipated during ongoing outbreak periods. Contact your pharmacy team regarding institutional stock.</li><br></ul><br><hr></p>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p><strong id="no-new-pediatric-pk-pd-population-pharmacokinetic-modeling-tdm-or-auc-guided-dos">No new pediatric PK/PD, population pharmacokinetic modeling, TDM, or AUC-guided dosing publications meeting inclusion criteria (July 12–26, 2026) were identified in priority journals (Clinical Pharmacokinetics, Therapeutic Drug Monitoring, Pharmacotherapy, Pediatric Drugs, AAC) during this search period.</strong><br><blockquote><em>Note: The AAC journal homepage as of the search date showed the most recent pediatric-relevant PK article from March–April 2026 (Staphylococcus capitis NRCS-A daptomycin resistance in a German NICU, published March 24, 2026), which is outside the current window. AAC and JAC will be re-searched in the next digest cycle.</em></blockquote></p>
+<hr>
+<h2>🦠 Additional PIDJ August 2026 Early Online Articles (Online Ahead of Print — Confirm Exact Dates Before Use)</h2>
+<p>The following articles have appeared on the PIDJ Ovid platform listed under <strong>August 2026 (Vol. 45, Issue 8)</strong> and appear to have gone online during the July 12–26 window, but exact online-ahead-of-print dates require institutional Ovid/LWW access confirmation. They are flagged here for awareness but are <strong>not fully reviewed</strong> because publication dates could not be independently verified within the July 12–26 window:</p>
+<ul><li><strong>Coronavirus and cardiac outcomes in pediatric patients</strong> (Di Chiara et al., Italian multicenter): PIDJ 45(7):620-622, July 2026 — subclinical cardiac dysfunction post-SARS-CoV-2 in children (potentially related to the previously reviewed PIDJ article on Treg response/cardiac dysfunction; verify for duplication)</li>
+<li><strong>HFMD enteroviruses (Ihling et al., Heidelberg):</strong> PIDJ 45(7):630-634, July 2026</li>
+<li>A series of <strong>August 2026 issue articles</strong> now available online: PIDJ August 2026: 45(8):724-732 and multiple co-articles (45(8):733-741) will be reviewed in the next digest cycle if their online publication dates fall within July 12–26.</li>
+</ul>
+<hr>
+<h2>📋 JPIDS Update</h2>
+<p>The most recent JPIDS advance article confirmed was published April 25, 2026 (piag033). <strong>No new JPIDS articles were identified with publication dates of July 12–26, 2026</strong> in advance article or issue format during this search period. The journal appears to have paused advance publication activity. JPIDS will be rechecked at the next digest cycle.</p>
+<hr>
+<h2>🏥 Ebola/Bundibugyo Virus (BVD) — Ongoing PHEIC Update</h2>
+<p>No new MMWR or WHO guidance on BVD was published within the July 12–26 window (the July 2 MMWR Vol. 75, No. 25, covered Legionellosis in the U.S. Virgin Islands and was not BVD-related). The July 23 MMWR Vol. 75, No. 28 contained only a brief lab misidentification field note (Neisseria meningitidis, Utah — lab exercise concern, not a clinical outbreak). The CDC website still features the BVD outbreak risk assessment prominently as an ongoing concern. Clinicians should continue monitoring the IDSA/CDC outbreak pages for interim updates between digest cycles.</p>
+<hr>
+<h2>🔑 Digest Summary Table</h2>
+<p>| Article | Journal | Date | Design | Access | Priority |<br>|---|---|---|---|---|---|<br>| IDSA/ESCMID SAB Guidelines Part 1 | IDSA/ESCMID | July 2026 | Consensus Guideline | Open | 🔴 High |<br>| Measles Wastewater — B3 Detection Failure, Wisconsin | MMWR Vol. 75 No. 27 | July 16, 2026 | Field Investigation | Open | 🟡 High |<br>| S. aureus AHOAI bacteremia duration &amp; orthopedic outcomes | PIDJ (online) | July 21, 2026 | Prospective Cohort | Paywalled | 🟡 Medium |<br>| HFMD CVA16/CVA6 molecular epidemiology, China | PIDJ (online) | July 22, 2026 | Molecular Surveillance | Paywalled | 🟡 Medium |<br>| Universal VRE Screening in PICU — Yield Questioned | PIDJ (online) | July 22, 2026 | Retrospective Cohort | Paywalled | 🟡 Medium |</p>
+<hr>
+<p><em>Search strategy: PIDJ/Ovid advance articles, JPIDS Oxford advance articles, CID Oxford advance articles, CDC MMWR index 2026, IDSA guidelines portal, Guideline Central, PubMed for AAC/JAC/CMI, accessed July 26, 2026. Articles were excluded if publication date could not be confirmed within July 12–26, 2026.</em></p>
+<p><em>Next digest: August 9, 2026. Priority searches will include PIDJ August 2026 issue (Vol. 45, Issue 8) full TOC, JPIDS advance articles, IDSA SAB Guidelines Part 2 (MRSA/MSSA treatment), and MMWR Vol. 75 Nos. 29–30.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

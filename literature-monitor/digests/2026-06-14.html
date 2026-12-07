@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    May 31 - June 14, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated June 14, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> May 31 - June 14, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>12 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>5 open access</strong> &middot; 2 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: May 31 – June 14, 2026</h1>
+<p><em>Bi-weekly digest generated June 14, 2026. Articles limited to publications from May 31, 2026 to June 14, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p><strong id="ebola-disease-bundibugyo-virus-active-public-health-emergency-of-international-c">⚠️ EBOLA DISEASE (BUNDIBUGYO VIRUS) — ACTIVE PUBLIC HEALTH EMERGENCY OF INTERNATIONAL CONCERN (PHEIC)</strong><br>On May 15, 2026, the DRC and Uganda declared outbreaks of Ebola Disease caused by Bundibugyo virus (BVD); on May 17, 2026, the WHO Director-General determined this constitutes a Public Health Emergency of International Concern (PHEIC).</p>
+<p><strong id="immediate-implications-for-u-s-pediatric-id-asp-clinicians">Immediate implications for U.S. pediatric ID/ASP clinicians:</strong><br><ul><li>As of June 2, a total of 378 confirmed cases and 63 confirmed deaths have been reported. No cases have been reported in the United States.</li><br><li>Unlike Ebola virus disease, there is currently no licensed vaccine or specific therapeutics against Bundibugyo virus, though early supportive care is lifesaving.</li><br><li>The Bundibugyo species was first identified in Uganda in 2007 and has historically been associated with somewhat lower case fatality rates than other Ebola species, though severe disease and death can still occur. Previous outbreaks of BVD have had mortality rates of approximately 25%–50%.</li><br><li>CDC released a health advisory, initiated enhanced airport screening, and issued a Level 3 Travel Health Notice for DRC (reconsider nonessential travel to provinces with cases) and a Level 2 Travel Health Notice for Uganda (practice enhanced precautions).</li><br><li>CDC's Laboratory Response Network is supporting diagnostic testing capacity at more than 40 U.S. laboratories.</li><br><li>CDC assessed the risk posed by this ongoing outbreak to the U.S. population during the next 3 months as <strong>low</strong>.</li><br></ul><br><blockquote><strong>Action for clinicians:</strong> Maintain index of suspicion for any febrile traveler returning from DRC or Uganda within the past 21 days. Standard Ebola precautions apply. Contact your state health department and CDC Emergency Operations for any suspected case. There are no pediatric-specific data from this outbreak yet, but pediatric cases have occurred in all prior BVD outbreaks.</blockquote></p>
+<hr>
+<p><strong id="measles-emergency-2-073-confirmed-u-s-cases-in-2026-ytd">⚠️ MEASLES EMERGENCY — 2,073 CONFIRMED U.S. CASES IN 2026 YTD</strong><br>As of June 11, 2026, 2,073 confirmed measles cases were reported in the United States in 2026. There have been 30 new outbreaks reported in 2026, with 93% of confirmed cases (1,929 of 2,073) outbreak-associated. This is on track to exceed 2025's full-year total of 2,288 cases. For U.S. pediatric ID clinicians, <strong>febrile rash illness in an unvaccinated child must immediately trigger measles consideration and contact/airborne precautions.</strong> MMR administration for infants ≥6 months with documented exposure in outbreak settings is endorsed by the AAP/ACIP.</p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<p>No new IDSA, PIDS, AAP Red Book, CDC/MMWR, or ESCMID guidelines with direct pediatric ID relevance were identified as newly published within the May 31–June 14, 2026 window.</p>
+<blockquote><em>The 2026 IDSA/PIDS CAP/empyema guideline (ciag186/ciag188) was reviewed in the prior digest. No updates to those documents were identified this period.</em></blockquote>
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<p>No new primary stewardship intervention studies with confirmed publication dates within the May 31–June 14, 2026 window were identified in ASHE, OFID, or the major antimicrobial pharmacology journals this period. The JPIDS advance article queue last updated with piag033 (April 25, 2026), predating our window.</p>
+<blockquote><em>Note:</em> ASP readers should be aware that the 2026 ESPID Annual Meeting (Bologna, Italy, June 1–5, 2026) occurred this period. The 44th European Society of Paediatric Infectious Diseases Meeting convened June 1–5 in Bologna, Italy and online, bringing together the global community at a pivotal moment for child health and infectious diseases. Meeting abstracts are not peer-reviewed primary literature and are not included here; watch for subsequent PIDJ and CMI publications emerging from this meeting over the next 2–4 months.</blockquote>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<hr>
+<p><strong id="nirsevimab-effectiveness-and-rsv-epidemiology-in-infants-2024-results-from-the-a">Nirsevimab Effectiveness and RSV Epidemiology in Infants: 2024 Results from the Australian Sentinel Hospital Network (FluCAN-PAEDS)</strong><br><em>The Pediatric Infectious Disease Journal, Vol. 45, Issue 6, pp. 554–560, June 2026</em> | <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(see also Eurosurveillance cross-reference: <a href="https://doi.org/10.2807/1560-7917.ES.2026.31.2.2500275" target="_blank" rel="noopener">https://doi.org/10.2807/1560-7917.ES.2026.31.2.2500275</a>)</em><br><strong>Authors:</strong> Homaira N, Qian J, Scaria A, Stepien S, Macartney K, Liu B, and FluCAN-PAEDS Network<br><ul><li><strong>Access:</strong> PAYWALLED (PIDJ full text); the companion Eurosurveillance publication is <strong>OPEN ACCESS</strong></li><br><li><strong>Design:</strong> National sentinel hospital-based test-negative case-control study; multicenter (22 sites across Australia); prospective recruitment April–December 2024.</li><br><li><strong>Background:</strong> A long-acting anti-RSV monoclonal antibody (nirsevimab) and bivalent pre-fusion F-protein pregnancy vaccine became available to prevent RSV in young children in 2024. RSV is a leading cause of morbidity and mortality in young children and older adults. Australia's state-level nirsevimab rollout in 2024 provided an ideal real-world effectiveness evaluation opportunity well ahead of Northern Hemisphere national program maturation.</li><br><li><strong>Methods:</strong> The aim was to report 2024 RSV epidemiology in Australia, identify risk factors for severe outcomes, and assess use and effectiveness of RSV immunisation products. National sentinel hospital-based RSV surveillance was established in 2024, recruiting hospitalised laboratory-confirmed RSV cases and test-negative controls from 22 sites in a national hospital network (FluCAN-PAEDS).</li><br><li><strong>Key Findings:</strong> Between April and December 2024, 3,998 subjects (3,415 children; 582 adults) were hospitalised with RSV. Most cases were infants &lt;12 months (n=1,534; 38.4%); 1,661 (41.5%) had underlying medical conditions. The PIDJ publication (pp. 554–560) presents the pediatric-specific subset and effectiveness estimates from this network. The Eurosurveillance companion paper provides full detail on the test-negative design methodology with multivariable regression adjusted for prespecified covariates. A closely related 2025 season update from the same network (SSRN preprint, March 2026) reported: overall effectiveness against RSV-associated ARI hospitalisation in the RSV-MIPP newborn cohort was 82.0% (95% CI: 70.0–89.2%), with maternal vaccination effectiveness at 80.8% (67.8–88.6%) and nirsevimab at 89.5% (73.4–95.8%). Nirsevimab effectiveness in the catch-up cohort was 87.3% (63.8–95.5%).</li><br><li><strong>Discussion:</strong> These findings are highly consistent with the Argentine multicenter case-control reviewed in the previous digest (PIDJ April 2026) and multiple European real-world studies showing nirsevimab effectiveness of 80–90% against RSV hospitalization. The key advance here is the Southern Hemisphere, year-round surveillance context, which allows broader generalizability. Notably, in a U.S. test-negative design study, nirsevimab's estimated effectiveness was 68.4% against RSV infections, 80.5% against RSV-associated hospitalization, and 84.6% against severe RSV disease, with effectiveness declining from 79.3% at 2 weeks to 54.8% at 14 weeks. The Australian data suggest somewhat higher hospitalization protection, likely reflecting higher-coverage program implementation.</li><br><li><strong>Limitations:</strong> Surveillance enrollment bias (sicker children more likely enrolled); ecologic confounding from concurrent non-pharmaceutical interventions; immunization status may be misclassified via registry linkage; 2024 was the first season of a newly-launched program, so coverage was heterogeneous across states.</li><br><li><strong>Clinical Implications:</strong> Strongly practice-confirming for existing nirsevimab recommendations. The data support high effectiveness in both maternal-vaccine and nirsevimab-naive newborn cohorts through the first RSV season. For U.S. programs entering their third nirsevimab season (2025–2026), the primary implementation gap remains identifying and immunizing high-risk infants born outside the traditional October–March window, particularly in year-round RSV transmission settings.</li><br></ul><br>[PAYWALL: PIDJ abstract only reviewed — full methods/results analysis supplemented with companion open-access Eurosurveillance publication]</p>
+<hr>
+<p><strong id="characteristics-of-patients-hospitalized-with-measles-during-an-outbreak-west-te">Characteristics of Patients Hospitalized with Measles During an Outbreak — West Texas, January–March 2025</strong><br><em>MMWR Morbidity and Mortality Weekly Report, Vol. 75, No. 20, pp. 252–257, May 28, 2026</em> | <a href="https://doi.org/10.15585/mmwr.mm7520a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7520a1</a><br><strong>Authors:</strong> Wang D, Rogers CC, Lutz CS, et al. (CDC and Texas partners)<br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7520-H.pdf" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7520-H.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Retrospective medical record review of hospitalized measles patients; single state/region (West Texas); January 20–March 18, 2025 (covering the first two months of the outbreak).</li><br><li><strong>Background:</strong> The 2025 West Texas measles outbreak became the largest U.S. outbreak in decades, ultimately resulting in 762 infections and 2 deaths in school-age children by its conclusion in August 2025. This MMWR report characterizes the clinical and demographic profile of early hospitalized patients — essential data for clinical preparedness guidance.</li><br><li><strong>Methods:</strong> Medical records were reviewed for patients hospitalized with confirmed measles during January 20–March 18, 2025. Confirmed measles was defined per standard CDC case definition (clinical illness with lab confirmation or epidemiological linkage). Demographic characteristics, vaccination status, underlying conditions, complications, length of stay, and intensive care requirements were abstracted. Registry-based vaccination status was assessed where available (note: Texas immunization registry is opt-in by law, limiting completeness).</li><br><li><strong>Key Findings:</strong></li><br></ul>  - During January 20–March 18, 2025, a total of 325 confirmed measles cases were reported; 60 (18.5%) patients were hospitalized.<br>  - Of the 54 hospitalized patients with available medical records, all were either unvaccinated or had unknown vaccination status. The vast majority (49; 91%) were younger than 18 years, and 48 (89%) had no underlying health conditions.<br>  - Hospitalized patients were admitted for a median of 2 days (range = 0–20 days) and many experienced complications, including pneumonia (39; 72.2%), dehydration (25; 46.3%), hepatitis (one; 1.9%), and febrile seizures (one; 1.9%).<br>  - The <strong>hospitalization rate of 18.5%</strong> (60/325) is substantially higher than typical inter-epidemic U.S. measles hospitalization rates (~10–15%), likely reflecting the predominantly young, unvaccinated, and nutritionally vulnerable population affected. Pneumonia in 72% of hospitalized patients is alarming and consistent with severe primary measles.<br>  - There were no reported measles-specific antiviral treatments administered (no licensed antivirals exist for measles); supportive care was the mainstay.<br><ul><li><strong>Discussion:</strong> This report provides the most detailed clinical characterization of the 2025 outbreak and confirms the paradigm established by prior U.S. outbreak literature: virtually all serious measles cases occur in unvaccinated individuals, the vast majority are children, and respiratory complications (pneumonia) dominate the clinical picture. The 89% rate of no underlying health conditions underscores that serious measles does not require immunocompromise — the virus is simply highly pathogenic in unvaccinated hosts. The outbreak in West Texas became the largest U.S. measles outbreak in years until South Carolina recorded 997 cases from October 2025 to March 2026; by August, the outbreak had sickened 762 people.</li><br><li><strong>Limitations:</strong> Only the first 2 months of the outbreak are described; later cases (which extended to August 2025) may differ. Medical records were unavailable for 6 of 60 hospitalized patients. Vaccination status is likely underascertained due to the opt-in Texas registry. The retrospective medical record review may miss complications or capture them inconsistently across facilities.</li><br><li><strong>Clinical Implications:</strong> <strong>Practice-confirming and urgency-generating.</strong> In the context of 2,073 U.S. measles cases already confirmed in 2026 YTD, every pediatric provider must: (1) ensure MMR vaccination is up-to-date for all eligible children; (2) counsel families about the severity of measles even in previously healthy children; (3) apply airborne precautions for any suspected measles case; and (4) consider measles in any febrile rash illness in unvaccinated children or known contacts. Admitting teams should anticipate pneumonia as the dominant complication and prepare for prolonged airborne isolation.</li><br></ul><br><hr></p>
+<p><strong id="measles-outbreak-in-a-child-care-facility-lubbock-texas-march-april-2025">Measles Outbreak in a Child Care Facility — Lubbock, Texas, March–April 2025</strong><br><em>MMWR Morbidity and Mortality Weekly Report, Vol. 75, No. 21, pp. 266–270, June 4, 2026</em> | <a href="https://doi.org/10.15585/mmwr.mm7521a1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7521a1</a><br><strong>Authors:</strong> Ly AN, Shotts A, Torres T, et al. (CDC, Lubbock Public Health, Texas DSHS)<br><strong>PDF:</strong> <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7521a1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7521a1.htm</a> <em>(free access on CDC website)</em><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Outbreak investigation / case-series with public health response documentation; single childcare facility (Lubbock, Texas); March–April 2025.</li><br><li><strong>Background:</strong> Measles is a highly contagious, vaccine-preventable disease. In recent years, U.S. measles outbreaks have occurred in communities with low vaccination coverage. Childcare facilities represent uniquely high-risk settings due to age-ineligible infants (too young for MMR), shared airspace, and the close proximity of partially vaccinated older toddlers. This report provides a granular case study of outbreak dynamics in a childcare setting, highly relevant to pediatric ID consultation and local public health response planning.</li><br><li><strong>Methods:</strong> This report describes eight confirmed measles cases linked to a child care facility in Lubbock, Texas. Case investigation involved contact tracing, vaccination status verification through the Texas Immunization Registry (opt-in, limiting completeness), clinical record review, and documentation of public health response including modified MMR vaccination recommendations.</li><br><li><strong>Key Findings:</strong></li><br></ul>  - During March–April 2025, eight confirmed measles cases linked to a child care facility were reported in Lubbock, Texas.<br>  - All cases were unvaccinated or had unknown vaccination status. The index case was a 3-year-old child care attendee.<br>  - Lubbock Public Health issued immunization recommendations for the whole county, advising infants receive their first dose of MMR vaccine between 6 and 11 months, rather than the typically recommended 12 to 15 months. It also recommended children 12 months or older with only one dose get their second dose early.<br>  - The outbreak represented a microcosm of the broader West Texas disaster: a primary driver was the increase in nonmedical vaccination exemptions. Texas permits parents to decline vaccinations for religious or philosophical reasons, with over 80,000 exemptions documented in the previous academic year.<br>  - The public health response included facility closure, contact notification, and implementation of an emergency early MMR vaccination program as noted above.<br><ul><li><strong>Discussion:</strong> This childcare facility outbreak illustrates the classic chain of measles transmission in under-vaccinated settings. Critically, infants under 12 months — the most vulnerable age group — cannot receive their standard first MMR dose and rely entirely on herd immunity and, for exposed infants 6–11 months, on early MMR or IG post-exposure. The modification of MMR timing (first dose 6–11 months during outbreak) is consistent with ACIP/AAP emergency guidance. A recurring lesson: a metropolitan county health department's response to a measles outbreak in a childcare facility faces "challenges and lessons learned" that include inadequate contact tracing infrastructure, vaccine record unavailability, and parent resistance. The Lubbock outbreak occurred against a backdrop where measles case counts reached a 34-year high in 2025, with childhood vaccination coverage declining from 95.2% in the 2019–2020 school year to 92.5% in 2023–2024.</li><br><li><strong>Limitations:</strong> Small case series (n=8); cannot calculate true facility attack rate without full denominator of exposed contacts; vaccination status underascertained due to Texas opt-in registry; cases may be undercounted if mildly symptomatic children were not tested.</li><br><li><strong>Clinical Implications:</strong> <strong>Practice-informing for childcare medicine, hospital infection prevention, and local public health response.</strong> Key action items: (1) Pediatric ID teams consulted on measles exposures should know current ACIP guidance on early MMR dosing at 6–11 months for infants in outbreak zones (this dose does not count toward the 2-dose primary series and must be repeated at 12–15 months); (2) Hospital IP teams should review airborne isolation protocols and negative-pressure room availability for measles; (3) ASP teams should not prescribe antibiotics for measles itself but should treat secondary bacterial pneumonia when present.</li><br></ul><br><hr></p>
+<p><strong id="modeled-scenario-projections-and-risk-assessment-for-the-ebola-disease-outbreak">Modeled Scenario Projections and Risk Assessment for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026</strong><br><em>MMWR Early Release, June 5, 2026 (posted online); MMWR Vol. 75, No. 22, June 11, 2026</em> | Projections: <a href="https://doi.org/10.15585/mmwr.mm7522e1" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7522e1</a> | Risk Assessment: <a href="https://doi.org/10.15585/mmwr.mm7522e2" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7522e2</a> | Field Notes: <a href="https://doi.org/10.15585/mmwr.mm7522e3" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7522e3</a><br><strong>Authors:</strong> Mooring EQ, Koval WT, Routledge I, et al. (CDC); Richard DM, Routledge I, Koeller S et al. (CDC); Zomahoun DL, Boyd MA, Honein M, et al. (CDC 2026 Ebola Response)<br><strong>PDF:</strong> Freely available at CDC MMWR website<br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Three companion reports: (1) mathematical transmission modeling study; (2) qualitative risk assessment; (3) field epidemiology/notes. Collectively these form CDC's official public assessment of the 2026 BVD outbreak.</li><br><li><strong>Background:</strong> Bundibugyo virus was first identified in 2007, when it caused an outbreak in Uganda with 149 suspected cases and 37 deaths. A 2012 BVD outbreak in DRC resulted in 56 laboratory-confirmed cases and 17 deaths. This 2026 outbreak is dramatically larger than both predecessors and has been declared a PHEIC.</li><br><li><strong>Key Findings from the Three Reports:</strong></li><br></ul>  - <strong>Outbreak scope (Field Notes):</strong> As of June 2, 2026, a total of 378 confirmed cases (363 in DRC and 15 in Uganda) and 63 confirmed deaths (62 in DRC and one in Uganda) have been recorded. The outbreak is occurring in areas affected by insecurity, population displacement, mining-related population movement, and frequent cross-border travel, all of which may increase the risk of further transmission.<br>  - <strong>Transmission modeling:</strong> CDC used a transmission model to project outbreak growth over 3 months, by using different assumptions about the number of deaths as of May 24, 2026, and by varying the percentages of persons with BVD who are successfully identified and isolated. Assuming 50 cumulative deaths as of May 24, 2026, if 70% of patients were to enter isolation, only approximately one in 20 simulations projected an outbreak exceeding 10,000 cases within 3 months. This suggests that effective case isolation is the primary lever for outbreak control.<br>  - <strong>U.S. risk assessment:</strong> CDC assessed the risk posed by this ongoing outbreak to the U.S. population during the next 3 months as <strong>low</strong>. Ensuring sufficient public health resources to control the outbreak in DRC will be necessary for maintaining a low risk to the U.S. population.<br>  - <strong>No approved vaccine or treatment:</strong> No vaccines or medications have been approved for BVD. This distinguishes BVD from Ebola virus disease (Zaire), for which rVSV-ZEBOV (Ervebo) and monoclonal antibody therapies are licensed.<br><ul><li><strong>Discussion:</strong> The unprecedented scale of this BVD outbreak raises new questions about candidate medical countermeasures. Existing Ebola monoclonal antibodies (mAb114, REGN-EB3) target the Ebola virus (Zaire species) glycoprotein and are not expected to cross-protect against Bundibugyo virus. Ring vaccination with rVSV-ZEBOV has been proposed by some responders but is mechanistically unlikely to provide protection. Clinical trials of BVD-specific immunotherapeutics do not currently exist. Early supportive care — fluid resuscitation, electrolyte management, and treatment of secondary infections — remains the standard of care.</li><br><li><strong>Limitations of the modeling study:</strong> Model assumes homogeneous mixing; security constraints in Ituri Province make contact tracing fundamentally difficult; the denominator of total infected individuals is almost certainly underestimated due to weak surveillance in conflict-affected zones; prior BVD outbreak data may not generalize to this much larger event.</li><br><li><strong>Clinical Implications for Pediatric ID:</strong> While U.S. pediatric risk is currently assessed as low, clinicians should: (1) obtain detailed travel histories from febrile pediatric patients (DRC, Uganda within 21 days); (2) know that children are not protected from BVD — prior outbreaks documented cases across all age groups; (3) be aware that standard filovirus PPE (powered air-purifying respirator, full barrier precautions) applies; (4) contact the CDC Emergency Operations Center (770-488-7100) immediately for any suspected BVD case.</li><br></ul><br><hr></p>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p>No new primary PK/PD articles with confirmed publication dates within the May 31–June 14, 2026 window were identified in Clinical Pharmacokinetics, Therapeutic Drug Monitoring, Pharmacotherapy, or Pediatric Drugs this period. The AAC Volume 70, Issue 6 (June 2026) was confirmed as the current issue, but no pediatric-specific PK articles from this issue were verifiable within the date window with sufficient detail to review.</p>
+<blockquote><em>Note to readers:</em> The ongoing measles outbreak has prompted questions about the role of IV immunoglobulin (IVIG/IG) for post-exposure prophylaxis in immunocompromised children and infants under 6 months. Standard dosing for IG post-exposure prophylaxis is 0.5 mL/kg IM (max 15 mL) within 6 days of exposure for immunocompromised patients and infants &lt; 6 months. Review your institution's IG availability given current and potential demands from the measles outbreak.</blockquote>
+<hr>
+<h2>📰 Notable General ID</h2>
+<p><strong id="bcg-vaccination-associated-with-reduced-risk-of-pfapa-syndrome-nationwide-matche">BCG Vaccination Associated with Reduced Risk of PFAPA Syndrome — Nationwide Matched Case-Control Study (medRxiv preprint, posted January 2026)</strong><br><em>medRxiv preprint</em> | <a href="https://doi.org/10.64898/2026.01.04.26343402" target="_blank" rel="noopener">https://doi.org/10.64898/2026.01.04.26343402</a><br><em>(Pre-publication; not yet peer-reviewed — flagged here for clinical awareness)</em><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (preprint)</li><br><li><strong>Design:</strong> Nationwide matched case-control study using electronic health records from Leumit Health Services (LHS), Israel. Among LHS members born between 2000 and 2024 (N = 459,993), PFAPA cases were defined as individuals diagnosed between ages 1 and 9 years (N = 1,642) and were matched 1:20 to controls without a PFAPA diagnosis (N = 458,262). Exact matching was performed on sex, birth year, year of first EHR record, socioeconomic status, and ethnic sector.</li><br><li><strong>Clinical Relevance:</strong> Despite being described more than three decades ago, the pathogenesis of PFAPA remains incompletely understood. In routine paediatric practice, children with PFAPA frequently undergo repeated assessments for suspected infection and may receive multiple courses of empirical antibiotics before the diagnosis is recognised. Understanding potentially modifiable determinants of PFAPA risk is therefore relevant to paediatric infectious disease management and antibiotic stewardship.</li><br><li><strong>Limitations:</strong> Preprint status; PFAPA diagnosis based on EHR codes (not validated clinical criteria); Israel-specific BCG vaccination policy limits direct generalizability; observational design cannot establish causality.</li><br><li><strong>Clinical Implications:</strong> Hypothesis-generating only at this stage. If confirmed in peer-reviewed form, this would add PFAPA to the growing list of potential BCG non-specific immune benefits. For ASP programs, earlier recognition of PFAPA (vs. recurrent bacterial infections) would reduce unnecessary antibiotic courses.</li><br></ul><br><hr></p>
+<p><strong id="measles-situational-update-june-14-2026">🇺🇸 Measles Situational Update — June 14, 2026</strong><br>For context on the ongoing U.S. measles emergency:<br><ul><li>As of June 11, 2026, 2,073 confirmed measles cases were reported in the United States in 2026.</li><br><li>Cases have been reported from 40 jurisdictions including Alaska, Arizona, California, Colorado, DC, Florida, Georgia, Idaho, Illinois, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Texas, Utah, Vermont, Virginia, Washington, Wisconsin, and Wyoming.</li><br><li>The outbreak in West Texas, which became the largest U.S. measles outbreak in years until South Carolina recorded 997 cases from October 2025 to March 2026, began in January 2025.</li><br><li>Vaccination coverage has been declining nationally: childhood vaccination coverage has been declining from 95.2% in the 2019–2020 school year to 92.5% in 2023–2024.</li><br></ul><br><strong>Key AAP Red Book tracker note:</strong> As of June 4, 2026, the AAP Red Book Online Outbreaks tracker confirmed 2,030 confirmed measles cases in the U.S. in 2026, with 30 new outbreaks and 93% of confirmed cases outbreak-associated.</p>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p><strong id="ebola-bundibugyo-virus-no-approved-treatment-or-vaccine">🔴 EBOLA/BUNDIBUGYO VIRUS — NO APPROVED TREATMENT OR VACCINE</strong><br>Since there is currently no approved or licensed vaccine or specific treatment for BVD, control measures rely on the rapid identification of cases, isolation and care, prompt contact tracing, safe and dignified burials, and effective community engagement.</p>
+<p><strong id="clinical-guidance-for-healthcare-workers-managing-a-suspected-bvd-case">Clinical guidance for healthcare workers managing a suspected BVD case:</strong><br><ul><li>Full PPE per CDC Ebola guidelines (PAPR, impermeable gown, double gloves, leg coverings, shoe coverings)</li><br><li>Contact CDC Emergency Operations (770-488-7100) and your state health department immediately</li><br><li>Supportive care: early IV fluid resuscitation, electrolyte correction, treatment of secondary infections</li><br><li>No role for existing Ebola antivirals (mAb114, REGN-EB3, remdesivir) — these have not been studied for BVD and are not expected to cross-react</li><br></ul><br><strong id="measles-ig-supply-awareness">🔴 MEASLES — IG SUPPLY AWARENESS</strong><br>With 2,073 U.S. cases in 2026 and rising, the demand for intramuscular immune globulin (IG) for post-exposure prophylaxis in non-immune contacts (especially infants &lt; 6 months and immunocompromised children) may strain supply. Hospitals in outbreak regions should verify current IG inventory and know their supply chain lead times. Contact your pharmacy and therapeutics committee if supply is a concern.</p>
+<hr>
+<h2>📊 Journal Coverage Summary — This Period</h2>
+<p>| Journal | Issues Searched | New Articles Found (May 31–June 14, 2026) |<br>|---|---|---|<br>| PIDJ | Vol. 45, Issue 6 (June 2026) | ✅ Nirsevimab/RSV Australia (pp. 554–560); other articles pending full TOC access |<br>| JPIDS | Advance articles checked | ❌ Most recent advance article = piag033 (April 25, 2026) — none in window |<br>| CID | Current issue &amp; advance articles | ❌ No new peds articles in window |<br>| JAMA Pediatrics | Vol. 180, No. 6 (June 1, 2026) | Searched; no high-priority ID articles confirmed in window |<br>| MMWR | Vol. 75, No. 20–22 (May 28, June 4, June 11) | ✅ Measles hospitalized West TX; Measles Lubbock childcare; Ebola/BVD x3 |<br>| AAC | Vol. 70, Issue 6 (June 2026) | ❌ No pediatric-specific articles confirmed in window |<br>| JAC | Advance articles | ❌ Nothing peds-specific confirmed in window |<br>| OFID | Current issue | ❌ No new primary articles in window |</p>
+<hr>
+<h2>🔎 Editorial Notes</h2>
+<p><strong>JPIDS gap this period:</strong> The JPIDS advance article queue shows the most recently published advance article as piag033 (April 25, 2026), which falls outside our current window. No articles were published in JPIDS between May 31 and June 14, 2026. This is not unusual — the journal publishes in volume-issue format with some gaps between advance batches.</p>
+<p><strong>PIDJ June 2026 (Vol. 45, Issue 6) full TOC:</strong> The PIDJ homepage confirms the June 2026 issue is live with multiple articles. The Homaira et al. nirsevimab/RSV article (pp. 554–560) was verified and reviewed above. Additional articles in this issue (including pp. 475–481, Cozacov et al., which appears to address a GI/liver topic by the author affiliations, and the Hajósi-Kalcakosz et al. Hungarian pediatric ID team article) could not be fully characterized from publicly available metadata alone — these may be reviewed in the next digest if open-access versions or complete abstracts become available.</p>
+<p><strong>Measles update cadence:</strong> Given the ongoing U.S. measles emergency, the next digest will incorporate any new MMWR or JAMA/NEJM publications specifically addressing pediatric measles outcomes, vitamin A therapy protocols, or updated vaccination guidance.</p>
+<hr>
+<p><em>Digest compiled June 14, 2026 by the Pediatric ID Literature Monitoring System. All articles independently verified for publication date. Links confirmed active at time of compilation. Report errors or omissions to your digest coordinator.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

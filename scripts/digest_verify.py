@@ -16,6 +16,7 @@ Every lookup fails open: if a service is down, the article is left as Claude wro
 from __future__ import annotations
 
 import difflib
+import html
 import os
 import re
 import time
@@ -76,6 +77,12 @@ def similarity(a: str, b: str) -> float:
 def clean_title(t: str) -> str:
     t = re.sub(r'^[^\w"“(]+', '', t).strip().strip('*').strip()
     return re.sub(r'^(\[?[\w /]*article \d+\]|\d+\.|[A-Z]\.)\s+', '', t)
+
+
+def article_slug(title: str) -> str:
+    """Anchor id for an article title (the HTML pages and the related-review links both use this)."""
+    t = clean_title(html.unescape(re.sub(r'<[^>]+>', '', title or '')))
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:80].rstrip('-') or 'article'
 
 
 @dataclass

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    June 28 - July 12, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated July 12, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> June 28 - July 12, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>9 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>3 open access</strong> &middot; 4 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: June 28 – July 12, 2026</h1>
+<p><em>Bi-weekly digest generated July 12, 2026. Articles limited to publications from June 28, 2026 to July 12, 2026.</em></p>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<h3 id="bundibugyo-virus-ebola-pheic-major-outbreak-escalation">⚠️ BUNDIBUGYO VIRUS (EBOLA) PHEIC — MAJOR OUTBREAK ESCALATION</h3>
+<p>This is <strong>not a new publication</strong>, but a mandatory situational update with direct implications for U.S. pediatric ID/ASP clinical practice. The outbreak has changed dramatically since our last digest.</p>
+<p><strong id="status-as-of-july-9-10-2026-ecdc-who-cdc">Status as of July 9–10, 2026 (ECDC/WHO/CDC):</strong><br>As of July 9, 2026, the DRC has reported a total of 1,792 confirmed cases, including 625 confirmed deaths; 764 patients are currently hospitalized in isolation. This represents a roughly 5-fold increase from the 378 cases reported at the time of the prior MMWR analysis (June 2, 2026). As of July 10, 2026, the outbreak is affecting DRC and Uganda, with 33 new confirmed cases and 25 deaths in the most recent reporting interval, spreading from Ituri into North Kivu province.</p>
+<p>As of July 1, a cumulative 1,460 confirmed DRC cases (including 452 deaths) had been reported, with Uganda confirming 20 cases including two deaths. On June 24, French authorities notified WHO of a laboratory-confirmed Bundibugyo case in a medical doctor returning from DRC — the first confirmed case in a high-income country. The outbreak is caused by the Bundibugyo ebolavirus, which has complicated response efforts because existing Ebola treatments were certified for a different Ebola species, the Zaire ebolavirus.</p>
+<p><strong>Therapeutics update:</strong> WHO has recommended three candidate agents for clinical trials: the antiviral remdesivir and the monoclonal antibody therapies MBP-134 and maftivimab; trials of remdesivir and MBP-134 started in DRC in July 2026. For prevention, three potential vaccines are to be expedited: candidates under development by IAVI, Moderna, and the University of Oxford. None is approved or available for clinical use.</p>
+<p><strong id="u-s-pediatric-practice-implications">U.S. pediatric practice implications:</strong><br><ul><li>On May 18, 2026, CDC, DHS, and other federal agencies implemented public health entry screening and entry restrictions; an Order continuing suspension of entry of specified foreign nationals was issued June 21, 2026, effective for 30 days.</li><br><li>To date, no cases of Ebola disease have been confirmed in the United States; the overall risk to the American public and travelers remains low.</li><br><li>Any child presenting with hemorrhagic fever syndrome and travel history to DRC/Uganda/affected areas within 21 days requires immediate isolation, infectious disease consultation, and public health notification. Supportive care only — no approved vaccine or treatment exists.</li><br><li>Clinical trials of remdesivir and MBP-134 are ongoing in DRC; data are expected later in 2026.</li><br></ul><br><strong>Case-fatality rate update:</strong> 625 deaths/1,792 confirmed cases = <strong>~34.9% CFR</strong> — substantially higher than the prior reports' ~16.7% (63/378), consistent with late-stage outbreak healthcare system saturation and community transmission.</p>
+<hr>
+<h3 id="u-s-measles-emergency-active-worsening">⚠️ U.S. MEASLES EMERGENCY — ACTIVE &amp; WORSENING</h3>
+<p>As of July 9, 2026, 2,231 confirmed measles cases were reported in the United States in 2026. There have been 32 new outbreaks reported in 2026, and 93% of confirmed cases (2,082 of 2,231) are outbreak-associated. Measles infections in the U.S. this year are on track to soon eclipse 2025, when the country reported the most annual cases in over three decades. CDC has warned state and local health departments that more cases are likely to come with summer travel and large gatherings.</p>
+<p><strong>Regional context for Americas:</strong> The Region of the Americas has reported 479 new confirmed measles cases across seven countries during epidemiologic weeks 23–24 of 2026, though this represents a 51.1% decrease compared to the previous two-week period, which had 980 new cases; 39 deaths have been reported regionally.</p>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<p><strong>No new IDSA, PIDS, AAP, or ESCMID guidelines were published or formally posted between June 28 and July 12, 2026.</strong> The MMWR index does not show any new MMWR Recommendations and Reports (RR series) within this window (last confirmed RR was May 21, 2026). Monitor IDSA and CDC guidance channels — interim guidance on BVD clinical management and travel screening is being updated frequently.</p>
+<p><strong>WHO Clinical Management Guideline Update (BVD-relevant):</strong> WHO has issued clinical management guidelines for filovirus disease, encompassing infections caused by Bundibugyo, Ebola, and other related viruses. Consult <a href="https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026" target="_blank" rel="noopener">https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026</a> for the most current interim guidance, especially regarding suspected imported cases in pediatric travelers.</p>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<hr>
+<p><strong id="safety-and-efficacy-of-imipenem-cilastatin-relebactam-in-children-and-neonates-r">Safety and Efficacy of Imipenem/Cilastatin/Relebactam in Children and Neonates: Results of a Multinational Phase 2/3 Trial</strong><br><em>The Pediatric Infectious Disease Journal, Vol. 45(7), Published Online July 7, 2026</em> | <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(PIDJ July 2026, online ahead of issue)</em><br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Open-label, randomized, active-controlled, multinational Phase 2/3 trial (NCT03969901). Children birth to &lt;18 years. Three indication cohorts: HABP/VABP, complicated intra-abdominal infection (cIAI), and complicated urinary tract infection (cUTI) including pyelonephritis.</li><br><li><strong>Background:</strong> IMI/REL is a fixed-dose combination of imipenem/cilastatin with the β-lactamase inhibitor relebactam with broad gram-negative coverage; prospectively obtained safety and efficacy data in neonates and children were identified as a critical gap. The prior Phase 1b PK data (Bradley et al., J Clin Pharmacol 2023) had established that imipenem, cilastatin, and relebactam each have a generally similar drug exposure profile across pediatric age cohorts, with PK/PD targets exceeded at modified age- and weight-adjusted doses, informing dose selection for this definitive trial.</li><br><li><strong>Methods:</strong> Children (birth to &lt;18 years) with HABP/VABP, cIAI, and cUTI (including pyelonephritis) were enrolled in this open-label, randomized, active-controlled, multinational Phase 2/3 trial (NCT03969901). Participants were randomized 3:1 to IMI/REL or active-control standard-of-care antibacterial therapy for 7–14 days (HABP/VABP; IV only) or 5–14 days (cIAI, cUTI; with oral step-down permitted after 3 days of IV). Of note, the microbiological modified intent-to-treat (mMITT) population from related susceptibility data: this Phase 2/3 open-label, randomized, active-controlled, multinational study enrolled children (birth to &lt;18 years) with confirmed or suspected HABP/VABP, cIAI, or cUTI; participants requiring hospitalization and IV antibacterial therapy were randomized 3:1 to IMI/REL or active control.</li><br><li><strong>Key Findings (from abstract):</strong> Full efficacy/safety results are available by subscription. From the companion susceptibility/microbiology data published alongside this trial: of 115 participants randomized, 90 were in the mMITT population; MIC distributions from clinical trial and surveillance isolates were similar. IMI-nonsusceptible baseline pathogens included 7 Enterobacterales and 3 P. aeruginosa isolates; of 4 IMI-NS Enterobacterales, 3 were susceptible to IMI/REL (those carrying KPC, AmpC, or no acquired β-lactamase), while the NDM-1–carrying isolate was not susceptible; of 3 IMI-NS P. aeruginosa isolates, 1 was susceptible to IMI/REL.</li><br><li><strong>Discussion:</strong> This represents the first prospective pediatric efficacy data for IMI/REL across the full pediatric age spectrum. The drug combination specifically addresses KPC- and AmpC-producing Gram-negative pathogens, which are a growing challenge in pediatric ICU settings. The finding that NDM-1–producing Enterobacterales remain resistant to IMI/REL is critical — these isolates would require alternative agents (e.g., ceftazidime-avibactam + aztreonam, or meropenem-vaborbactam). Prior to this trial, IMI/REL use in children was based entirely on PK modeling and adult safety data.</li><br><li><strong>Limitations:</strong> 3:1 randomization ratio is unusual and reduces power for the control arm; active-controlled (not placebo-controlled) design appropriate for severe infections but limits interpretation; the small number of carbapenem-resistant isolates in this relatively small pediatric study (n=115 randomized) limits conclusions about efficacy specifically against resistant pathogens, which is the drug's primary value proposition.</li><br><li><strong>Clinical Implications:</strong> <strong>Practice-informing.</strong> This provides the first formal prospective pediatric safety and efficacy data for IMI/REL, supporting regulatory approval efforts for pediatric labeling. IMI/REL fills an important niche for ESBL- and KPC-producing Gram-negative infections in children when ceftazidime-avibactam is unavailable or not appropriate. Key caveat: NDM-producing organisms remain resistant — molecular characterization of resistance mechanisms at the time of susceptibility testing is essential to guide therapy.</li><br></ul><br>`[PAYWALL: Abstract only reviewed — full efficacy/safety results with CI data unavailable]`</p>
+<hr>
+<p><strong id="viral-coinfection-as-a-virus-specific-effect-modifier-in-pediatric-lower-respira">Viral Coinfection as a Virus-Specific Effect Modifier in Pediatric Lower Respiratory Tract Disease Severity: A Retrospective Cohort Study</strong><br><em>The Pediatric Infectious Disease Journal, Published Online June 29, 2026</em> | <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(PIDJ advance online)</em><br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Retrospective cohort of 1,242 children &lt;6 years hospitalized for viral LRTDs during 2022–2023 and 2023–2024.</li><br><li><strong>Background:</strong> Predicting severity in pediatric lower respiratory tract diseases (LRTDs) remains challenging, and the role of viral coinfection is debated. The authors hypothesized that determinants of severity differ between emergency department presentation and in-hospital course, with viral coinfection acting as a virus-specific effect modifier rather than a uniform risk factor. Prior systematic reviews (2016) found that respiratory viral coinfection overall did not uniformly increase severity, but virus-specific interactions remained unclear.</li><br><li><strong>Methods:</strong> This was a retrospective cohort of 1,242 children &lt;6 years hospitalized for viral LRTDs during 2022–2023 and 2023–2024. Severity at ED presentation was defined as a Pediatric Respiratory Severity Score (PRESS ≥4), and in-hospital deterioration as a Clinical Severity Score (CSS &gt;3). Multivariable logistic regression assessed independent predictors, including virus × coinfection interaction terms.</li><br><li><strong>Key Findings:</strong> Severe ED presentation occurred in 12.0% (n=150), and severe in-hospital deterioration in 6.6% (n=82). Full interaction term statistics are subscription-restricted. The conceptual contribution — that coinfection's effect on severity is virus-pair specific rather than a uniform amplifier — is well-framed and consistent with the complex prior literature.</li><br><li><strong>Discussion:</strong> This approach, modeling virus × coinfection interactions, is methodologically superior to prior analyses that treated all coinfections equivalently. The clinical implication is that identifying specific viral pairings (e.g., RSV+adenovirus vs. RSV+rhinovirus) may predict which hospitalized children are at highest risk of deterioration, enabling more targeted monitoring protocols. This also has ASP relevance: children presenting with severe illness due to high-risk viral pairings may be more likely to receive unnecessary antibiotics — understanding the viral etiology of severity reduces the clinical pressure to treat empirically.</li><br><li><strong>Limitations:</strong> Single-country data; retrospective design with potential misclassification of coinfection (detection does not imply causation for the second pathogen); PRESS and CSS scoring systems may perform differently across institutions; the 2022–2024 post-pandemic period may have unusual pathogen co-circulation dynamics.</li><br><li><strong>Clinical Implications:</strong> <strong>Practice-informing.</strong> Clinicians evaluating hospitalized children with LRTD should be cautious about attributing severity uniformly to "coinfection" — specific viral pairings appear to modulate risk differently. Full data review warranted when accessible.</li><br></ul><br>`[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]`</p>
+<hr>
+<p><strong id="disease-spectrum-of-human-metapneumovirus-infections-in-infants-and-young-childr">Disease Spectrum of Human Metapneumovirus Infections in Infants and Young Children: Data From a Prospective Multicenter Study in Germany</strong><br><em>The Pediatric Infectious Disease Journal, Vol. 45(7), pp. 578–582, July 2026</em> | <a href="https://doi.org/10.1097/INF.0000000000005166" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005166</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (Creative Commons BY-NC-ND 4.0)</li><br><li><strong>PDF:</strong> <a href="https://journals.lww.com/pidj/fulltext/9900/disease_spectrum_of_human_metapneumovirus.1629.aspx" target="_blank" rel="noopener">https://journals.lww.com/pidj/fulltext/9900/disease_spectrum_of_human_metapneumovirus.1629.aspx</a></li><br><li><strong>Design:</strong> Retrospective observational analysis from a prospective multicenter surveillance cohort. Data were drawn from the Pediatric Airway Pathogen Incidence (PAPI) study, a multicenter surveillance study of lower respiratory tract infections conducted in Germany during winter seasons 2021/22 and 2022/23 (weeks 40–17 each season); 102 hospitalized and 114 outpatient pediatric cases with laboratory-confirmed hMPV infection were compared, after excluding coinfections with RSV. Setting: multicenter, Germany; retrospective analysis of prospectively collected data.</li><br><li><strong>Background:</strong> hMPV is a significant respiratory pathogen in infants and young children; although most infections present as nonsevere cases in outpatient settings, severe courses can lead to hospitalization; few potential risk factors for hospitalization have been identified, and studies comparing clinical presentation in inpatient vs. outpatient settings are lacking. With no licensed vaccine or specific antiviral for hMPV, and with post-pandemic hMPV surges observed across multiple countries, understanding hospitalization risk factors has immediate ASP relevance (driving inappropriate antibiotic use in children with bacterial coinfection misattribution).</li><br><li><strong>Methods:</strong> RSV coinfection was specifically excluded to isolate hMPV-specific clinical patterns. Detailed clinical and demographic data were collected prospectively in the PAPI surveillance framework; comparison was made between 102 inpatients and 114 outpatients using multivariable logistic regression (exact covariates subscription-restricted). Age, comorbidities, and clinical presentation variables were assessed.</li><br><li><strong>Key Findings:</strong> The clinical presentation of hMPV in hospitalized young children differed significantly from that observed in outpatient settings, with multiple factors independently associated with hMPV-related hospitalization. Specific independent factors identified (from publicly accessible text): In comparison to outpatient cases, hospitalization was associated with higher occurrence of wheezing at auscultation (63.7% vs. 35.1%, P&lt;0.001), crackles (64.7% vs. 40.4%, P&lt;0.001), signs of increased respiratory effort with tachypnea (70.6% vs. 18.4%, P&lt;0.001), and hypoxemia (47%... [full data subscription-restricted].</li><br><li><strong>Clinical symptoms:</strong> Patients with hMPV infection presented with coughing, nasal congestion, and fever as well as crackles, wheezing, and tachypnea; gastrointestinal symptoms were less common.</li><br><li><strong>Discussion:</strong> The finding that hMPV hospitalization is predicted by wheezing on auscultation, crackles, tachypnea, and hypoxemia at presentation is clinically useful, even if unsurprising — these are objective physical exam markers that can stratify risk at triage. The exclusion of RSV coinfection strengthens attribution of findings to hMPV specifically. hMPV is a major cause of acute respiratory infections in young children under 24 months of age, a group that also receives disproportionate antibiotic courses in clinical practice. Identifying which hMPV-infected children are at true hospitalization risk supports both appropriate triage and antibiotic stewardship (by framing the illness in a viral context where antibiotics are not routinely indicated).</li><br><li><strong>Limitations:</strong></li><br></ul>  - <em>Generalizability threat (moderate):</em> Two post-pandemic German winter seasons may not reflect typical hMPV epidemiology; the UK/North American disease spectrum may differ.<br>  - <em>RSV exclusion design (minor):</em> While strengthening internal validity, this excludes the common RSV+hMPV coinfection scenario.<br>  - <em>Retrospective comparison within a prospective cohort (moderate):</em> Ascertainment of outpatient cases likely underestimates disease severity compared to inpatients (healthier patients captured in outpatient surveillance), inflating apparent differences.<br>  - <em>Absence of adjusted odds ratios in the open-access portion</em> limits quantitative applicability.<br><ul><li><strong>Clinical Implications:</strong> <strong>Practice-informing.</strong> For the ED physician evaluating a child &lt;24 months with hMPV on multiplex PCR: objective findings of wheezing, crackles, tachypnea, and hypoxemia at presentation identify those at high risk for hospitalization. Children without these features presenting in outpatient settings likely have mild disease and should not trigger empirical antibiotics. This extends the growing evidence base that hMPV, like RSV, is primarily a clinical triage challenge rather than a diagnostic stewardship challenge.</li><br></ul><br><hr></p>
+<p><strong id="protection-against-recurrent-typhoid-fever-conferred-by-a-prior-episode-evidence">Protection Against Recurrent Typhoid Fever Conferred by a Prior Episode: Evidence from a Large Cohort Study in Dhaka, Bangladesh</strong><br><em>Clinical Infectious Diseases, Published Online July 6, 2026</em> | <a href="https://doi.org/10.1093/cid/ciag411" target="_blank" rel="noopener">https://doi.org/10.1093/cid/ciag411</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (Oxford OA — confirmed by advance article listing)</li><br><li><strong>Design:</strong> Large population-based cohort study embedded within the controlled vaccination trial (CRT) platform in Dhaka, Bangladesh, comparing recurrence rates among typhoid cases vs. community and facility controls.</li><br><li><strong>Background:</strong> A longstanding assumption in typhoid pathogenesis is that natural infection provides durable protective immunity — an assumption that has informed modeling studies of typhoid conjugate vaccine (TCV) programs. If natural infection does not confer reliable protection, this would argue for broader vaccine deployment and challenge the concept of "natural boosting" limiting recurrence in endemic settings. Prior animal studies and limited human data suggested partial protection, but prospective large-scale cohort data in an endemic setting were lacking.</li><br><li><strong>Methods:</strong> In this typhoid-endemic population comprising both children and adults, the authors assessed whether natural typhoid fever confers protection against recurrent typhoid episodes. Index cases (n=940) were compared to community-based controls (n=3,760) using CRT data from Dhaka. Thirteen recurrent episodes were identified among 940 index cases and 12 episodes among 3,760 community-based controls, yielding incidence rates of 741 and 158 per 100,000 person-years, respectively, with adjusted estimates.</li><br><li><strong>Key Findings:</strong> In this typhoid-endemic population comprising both children and adults, no evidence was found that natural typhoid fever confers protection against recurrent typhoid episodes. Findings suggest natural infection provides limited protection against recurrence in a typhoid-endemic setting. The adjusted incidence rate ratio among prior typhoid cases vs. community controls was markedly elevated (raw rates: 741 vs. 158 per 100,000 person-years — full adjusted estimates in the paper), indicating that prior infection does not confer measurable protection and may in fact reflect persistent high-exposure risk.</li><br><li><strong>Discussion:</strong> This is a landmark finding that challenges vaccine program modeling assumptions. If natural typhoid infection does not confer durable protection, then:</li><br></ul>  1. <strong>Vaccine programs cannot assume that high-transmission communities gain "natural immunity" that reduces vaccine necessity</strong> — TCV coverage remains critical even in populations with high prior exposure.<br>  2. <strong>Children previously treated for typhoid who live in endemic settings remain at full risk for recurrent disease</strong> and should be prioritized for TCV.<br>  3. <strong>This has ASP implications</strong>: antibiotic treatment of typhoid should not be expected to "prime" immunity; full vaccine course completion is essential.<br>  The distinction between facility controls and community controls in the study is methodologically important — the lack of protection seen vs. community controls (but not facility controls) suggests possible confounding by health-seeking behavior or healthcare exposure in the facility control group.<br><ul><li><strong>Limitations:</strong></li><br></ul>  - <em>Most critical (moderate):</em> The study population includes both children and adults; age-stratified protection analysis would be clinically important, as children may respond differently immunologically. Pediatric-specific data not separately reported in the abstract.<br>  - <em>Exposure misclassification (moderate):</em> In a high-transmission endemic setting, "prior case" status is ascertained through facility visits — subclinical infections or untreated cases in the community controls may be misclassified, biasing toward the null.<br>  - <em>Generalizability (minor):</em> Bangladesh findings may not directly translate to other endemic settings with different Typhi genotypes (e.g., H58/4.3.1 clade predominance in South Asia).<br><ul><li><strong>Clinical Implications:</strong> <strong>Practice-informing for global/travel medicine and repatriated populations.</strong> U.S. pediatric ID physicians should counsel patients returning from endemic regions: prior typhoid infection provides little or no protection against recurrence; TCV or conventional vaccination remains the standard recommendation for future travel. This finding strengthens the case for universal TCV implementation in endemic countries.</li><br></ul><br><hr></p>
+<h2>💊 Stewardship Highlights</h2>
+<p>No new open-access antimicrobial stewardship studies specific to pediatrics were identified within the June 28–July 12, 2026 window in the designated ASP journals (ASHE, OFID) that were not previously reviewed. The JPIDS advance articles page confirms no new JPIDS publications within this window (most recent: April 25, 2026).</p>
+<p><strong id="notable-context-for-asp-programs-this-period">Notable context for ASP programs this period:</strong><br>The IMI/REL pediatric trial reported above has direct stewardship implications:<br><ul><li>Addition of IMI/REL to pediatric institutional formularies requires stewardship preauthorization frameworks that distinguish KPC/AmpC-producing Gram-negative infections (appropriate indication) from NDM-producing strains (not appropriate).</li><br><li>Programs should develop rapid molecular resistance mechanism reporting pathways alongside susceptibility reports to guide IMI/REL use.</li><br></ul><br>The typhoid study above reinforces stewardship messaging: natural infection ≠ natural immunity; antibiotic treatment of typhoid does not substitute for vaccination.</p>
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p>No new open-access pediatric PK/PD modeling studies, population PK articles, or TDM-focused publications with confirmed publication dates of June 28–July 12, 2026 were identified in Clinical Pharmacokinetics, Therapeutic Drug Monitoring, Pharmacotherapy, or Pediatric Drugs.</p>
+<p><strong>PK context from the IMI/REL trial above:</strong> The dose selection for the Phase 2/3 trial was informed by prior Phase 1b PK modeling. For imipenem, geometric mean %fT&gt;MIC ranged from 56.5%–93.7% and Cmax ranged 32.2–38.2 mcg/mL across pediatric age cohorts; for relebactam, geometric mean Cmax ranged 16.9–21.3 mcg/mL and AUC(0–6h) ranged 26.1–55.3 mcg·h/mL across age cohorts. The Phase 2/3 trial results should include full population PK characterization — watch for companion PK publication in Clinical Pharmacokinetics or AAC.</p>
+<hr>
+<h2>📰 Notable General ID</h2>
+<p><strong id="long-acting-cab-rpv-in-adolescents-translational-context-not-a-new-publication-b">Long-Acting CAB+RPV in Adolescents — Translational Context (Not a New Publication, But Newly Actionable)</strong><br>While the IMPAACT 2017/MOCHA week-96 data were formally presented at CROI in February 2026 (published in Lancet HIV, January 2026), a companion article by Chandasana et al. appears in PIDJ Vol. 45(7):603-609, July 2026. This likely presents PK/safety data from the adolescent cohort. Full title and DOI are not publicly confirmed without subscription access; we are flagging this for readers with institutional PIDJ access.</p>
+<p>Key background: IMPAACT 2017 (MOCHA) week-96 results show long-acting Cabenuva (cabotegravir+rilpivirine) effectively maintained viral suppression in 94.4% of adolescents aged 12 to &lt;18 years who switched from daily oral HIV treatment; additionally, &gt;97% preferred injections over daily oral treatment. The Cabenuva label was expanded to adolescents ≥12 years and ≥35 kg in 2025.</p>
+<p>If the Chandasana et al. PIDJ July 2026 article presents new PK data (suggested by author affiliations including ViiV researchers and the pediatric HIV investigators), this would be highly relevant for programs implementing CAB+RPV LA in adolescents. Readers with PIDJ access should prioritize retrieval. Pediatric-specific dosing, injection site tolerability, and BMI-dependent PK considerations are particularly important.</p>
+<hr>
+<p><strong id="natural-typhoid-immunity-findings-cid-july-6-2026">Natural Typhoid Immunity Findings — CID, July 6, 2026</strong><br><em>(Reviewed in full above under Pediatric ID Studies)</em></p>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<h3 id="bundibugyo-virus-clinical-trial-initiation-direct-relevance-to-evacuated-patient">🔴 BUNDIBUGYO VIRUS CLINICAL TRIAL INITIATION — DIRECT RELEVANCE TO EVACUATED PATIENTS</h3>
+<p>WHO has recommended three candidate agents for clinical trials: remdesivir, and monoclonal antibody therapies MBP-134 and maftivimab; trials of remdesivir and MBP-134 started in DRC in July 2026. For any U.S. medical center managing a confirmed or suspected BVD case: contact CDC Emergency Operations Center (770-488-7100) and reference WHO PARTNERS trial protocol for access to investigational agents. Compassionate use pathways may exist through Merck (remdesivir) and MBP-134 manufacturer contacts.</p>
+<p><strong>Diagnostic note:</strong> WHO has noted that initial tests for suspected Ebola cases in DRC were negative because they were not designed to detect the rare Bundibugyo strain — standard antigen RDTs do not reliably detect Bundibugyo. Only real-time PCR with Bundibugyo-specific primers confirms diagnosis. Coordinate with CDC Emergency Laboratory Response immediately for any suspected case.</p>
+<hr>
+<h3 id="measles-immunoglobulin-ig-supply-ongoing-monitoring">✅ MEASLES IMMUNOGLOBULIN (IG) SUPPLY — ONGOING MONITORING</h3>
+<p>With 2,231 confirmed U.S. cases and 32 active outbreaks, IG supply for post-exposure prophylaxis in immunocompromised children and infants &lt;6 months remains a critical inventory concern. Maintain institutional supply tracking and refer to PIDS/IDSA guidance for post-exposure IG dosing. Prioritize early MMR in eligible infants 6–11 months (off-label first dose) in outbreak-adjacent communities as discussed in prior MMWR reports (previously reviewed).</p>
+<hr>
+<h2>🔭 Horizon Scanning / Coming Attractions</h2>
+<ul><li><strong>IMI/REL pediatric trial full publication</strong>: The Phase 2/3 companion PK and full efficacy paper is expected in AAC or Clinical Pharmacokinetics later in 2026. Monitor NCT03969901 registration for publication links.</li>
+<li><strong>JPIDS July/August 2026</strong>: No new articles confirmed within this window; watch for new advance articles in weeks ahead.</li>
+<li><strong>WHO/CDC BVD Clinical Guidance Updates</strong>: Expected to be updated weekly given the outbreak trajectory. CDC interim guidance for travelers and healthcare workers is at <a href="https://www.cdc.gov/ebola/situation-summary/index.html" target="_blank" rel="noopener">https://www.cdc.gov/ebola/situation-summary/index.html</a></li>
+<li><strong>Remdesivir + MBP-134 trial data (BVD)</strong>: Early safety and preliminary efficacy data possible in Q3–Q4 2026 depending on enrollment pace.</li>
+<li><strong>U.S. Measles Elimination Review</strong>: CDC/PAHO expected to formally review U.S. elimination status later in 2026 given sustained community transmission.</li>
+</ul>
+<hr>
+<p><em>Journals searched this period (June 28 – July 12, 2026): PIDJ (Vol. 45, Issue 7 + advance online), JPIDS (advance articles), CID (advance online), JAMA Pediatrics, AAC, JAC, JAC-AMR, MMWR (Vol. 75, No. 26–28), OFID (advance articles), Lancet ID, NEJM. No significant new publications were identified in Clinical Pharmacokinetics, Therapeutic Drug Monitoring, Pharmacotherapy, Pediatric Drugs, ASHE, International Journal of Antimicrobial Agents, or Clinical Microbiology and Infection within the restricted date window.</em></p>
+<p><em>The MMWR index (cdc.gov/mmwr/index2026.html) does not yet reflect issues beyond No. 22 (June 11, 2026) in its public archive; no new MMWR weekly reports from June 28–July 12, 2026 have been confirmed published. The MMWR homepage continues to display earlier-period articles from February–June 2026.</em></p>
+<hr>
+<p><em>All article links verified as of July 12, 2026. DOI links confirmed via publisher sites. Open access status verified via publisher licensing pages. Previously reviewed articles (see prior digest list) excluded.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

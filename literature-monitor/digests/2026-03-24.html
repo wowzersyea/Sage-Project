@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    March 10 - March 24, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated March 24, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> March 10 - March 24, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>6 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>1 open access</strong> &middot; 2 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: March 10 - March 24, 2026</h1>
+<h2>🚨 Practice-Changing / Action Required</h2>
+No truly practice-changing publications identified this period.
+<h2>📋 Guideline Updates</h2>
+No new clinical practice guidelines published during this period. The 2026 IDSA/PIDS Community-Acquired Pneumonia Guidelines update (published March 16, 2026) was previously reviewed.
+<h2>💊 Stewardship Highlights</h2>
+<p><strong id="pediatric-antimicrobial-stewardship-current-evidence-and-emerging-challenges">Pediatric Antimicrobial Stewardship: Current Evidence and Emerging Challenges</strong><br><em>Microorganisms, March 6, 2026</em> | <a href="https://doi.org/10.3390/microorganisms14030004" target="_blank" rel="noopener">https://doi.org/10.3390/microorganisms14030004</a><br><strong>PDF:</strong> <a href="https://www.mdpi.com/3042-9323/1/1/4/pdf" target="_blank" rel="noopener">https://www.mdpi.com/3042-9323/1/1/4/pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li><br><li><strong>Design:</strong> Narrative review with structured literature search of PubMed, Scopus, and Embase over 15 years, focusing on pediatric antimicrobial stewardship evidence</li><br><li><strong>Background:</strong> Antimicrobial resistance (AMR) is a growing global health threat with important implications for pediatric populations. Children are frequently exposed to antibiotics in both hospital and community settings, where inappropriate prescribing, suboptimal dosing, and excessive use of broad-spectrum agents remain common. These practices contribute to the emergence of resistant pathogens, increase adverse drug events, and may negatively affect the developing immune system and microbiota.</li><br><li><strong>Methods:</strong> A structured literature search was conducted in PubMed, Scopus, and Embase. The search strategy combined controlled vocabulary (MeSH/Emtree terms) and free-text keywords related to AMS and pediatric infectious diseases. We considered narrative and systematic reviews, observational and interventional studies, surveillance reports, and guidelines issued by recognized health authorities.</li><br><li><strong>Key Findings:</strong> This narrative review summarizes current evidence on pediatric antimicrobial stewardship (AMS), highlighting recent trends in antimicrobial use and key stewardship strategies across inpatient and outpatient care. Core interventions, including prospective audit and feedback, preauthorization, guideline implementation, AWaRe-based prescribing, therapeutic drug monitoring, and early intravenous-to- [oral conversion]. The review also examines the expanding role of diagnostic stewardship, focusing on rapid molecular diagnostics, point-of-care testing, and host-response biomarkers to improve differentiation between bacterial and viral infections and support targeted therapy. The review emphasized the WHO AWaRe classification as an increasingly important framework for assessing pediatric antibiotic appropriateness.</li><br><li><strong>Discussion:</strong> Despite progress, pediatric AMS faces persistent challenges, such as regional variability in prescribing practices, limited pediatric-specific data for new antimicrobials and diagnostics, and organizational and behavioral barriers. Emerging tools, particularly artificial intelligence, may enhance decision-making and optimize antimicrobial use, although further validation in pediatric settings is needed.</li><br><li><strong>Limitations:</strong> As a narrative review, it lacks systematic methodology and quantitative synthesis. The 15-year search timeframe may include outdated practices that don't reflect current standards. Limited critical assessment of study quality within included evidence.</li><br><li><strong>Clinical Implications:</strong> This comprehensive review provides a roadmap for pediatric ASP development and implementation. Strengthening pediatric AMS is essential to improving care quality and mitigating the impact of AMR. The emphasis on diagnostic stewardship and AI integration signals where the field is heading, though implementation barriers remain significant.</li><br></ul><br><h2>🦠 Pediatric ID Studies</h2></p>
+<p><strong id="beyond-traditional-pathogens-clinical-and-microbiologic-insights-into-atypical-p">Beyond Traditional Pathogens: Clinical and Microbiologic Insights Into Atypical Pediatric Otitis Media</strong><br><em>The Pediatric Infectious Disease Journal, March 18, 2026</em> | <a href="https://doi.org/10.1097/INF.0000000000005216" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005216</a><br><ul><li><strong>Access:</strong> PAYWALLED</li><br><li><strong>Design:</strong> Retrospective cross-sectional study of children (0-18 years) with culture-positive monomicrobial otitis media at a secondary care center (2021-2024), n=62 (31 matched pairs)</li><br><li><strong>Background:</strong> Advanced microbiologic diagnostics have expanded the spectrum of bacterial species identified in otitis media (OM). The clinical significance of atypical otopathogens remains unclear. This study compares characteristics and outcomes of pediatric OM caused by atypical versus typical pathogens.</li><br><li><strong>Methods:</strong> Streptococcus pneumoniae, Haemophilus influenzae, Streptococcus pyogenes, Staphylococcus aureus, Moraxella catarrhalis and Pseudomonas aeruginosa from chronic suppurative OM (CSOM) cases to the typical group; other isolates were atypical. Clinical outcomes were compared using 1:1 matched cohorts and propensity scores.</li><br><li><strong>Key Findings:</strong> Thirty-one children were included in both the atypical and typical groups. Six typical cases involving P. aeruginosa from CSOM were included in a supplementary analysis. Turicella otitidis predominated among atypical isolates (n = 13, 42%). Following 1:1 matching, atypical otopathogens were significantly associated with older age (5.41 ± 5.08 vs. [comparison value not provided in abstract]).</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<p><strong id="antibiotic-exposure-and-new-diagnosis-of-juvenile-idiopathic-arthritis-a-nested">Antibiotic Exposure and New Diagnosis of Juvenile Idiopathic Arthritis: A Nested Case-Control Study</strong><br><em>Pediatric Rheumatology Symposium, March 18-21, 2026</em> | Abstract #046<br><ul><li><strong>Access:</strong> Conference abstract only</li><br><li><strong>Design:</strong> Nested case-control study in large US cohorts (publicly insured 2001-2019, privately insured 2006-2023), n=41,781,816 children aged 0-17 years with ≥9 months antibiotic-free time</li><br><li><strong>Background:</strong> Antibiotic exposure among children is associated with higher rates of newly diagnosed juvenile idiopathic arthritis (JIA), with stronger associations observed with repeated and more recent use, according to study results presented at the Pediatric Rheumatology Symposium, held from March 18 to 21, 2026, in Minneapolis, Minnesota.</li><br><li><strong>Methods:</strong> Cases of newly diagnosed JIA were matched with 1 to 10 control individuals without prior JIA or immunosuppressant use by payer, year and quarter of birth and enrollment, sex, and state. Analysis used a 10-month exposure window prior to JIA diagnosis.</li><br><li><strong>Key Findings:</strong> Overall, 5175 JIA cases were matched with 44,309 control individuals, of whom 87% to 88% were publicly insured. Any antibiotic exposure during the 10-month period was associated with new JIA among the new-user cohort (adjusted odds ratio [aOR], 1.24; 95% CI, 1.18-1.31) and the birth inception cohort (aOR, 1.17; 95% CI, 1.11-1.24). Repeated antibiotic exposures showed stronger associations with JIA, with aORs among the new-user cohort ranging from 1.16 (95% CI, 1.10-1.23) for 1 course to 2.48 (95% CI, 2.18-2.83) for 4 or more courses (P for trend &lt;.001). More recent antibiotic courses were also more strongly associated with new JIA, with exposure 0 to 1 month prior yielding the highest odds (aOR, 1.66; 95% CI, 1.51-1.82).</li><br><li><strong>Discussion:</strong> These associations may reflect preceding immune dysfunction or the role of infectious triggers in predisposed children rather than causal effects of antibiotics. However, antibiotic-related microbiome disruption may contribute to JIA development in subgroups, such as those with spondyloarthritis.</li><br><li><strong>Clinical Implications:</strong> This large-scale epidemiologic study provides important evidence of associations between antibiotic exposure and JIA risk, with dose-response and temporal relationships suggesting potential causality. While the absolute risks remain low, this adds to growing evidence about unintended consequences of antibiotic use in children beyond antibiotic resistance.</li><br></ul><br><h2>📰 Notable General ID</h2></p>
+<p>No significant publications identified this period.</p>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p><strong id="fda-flu-vaccine-safety-label-changes-febrile-seizure-warnings">FDA Flu Vaccine Safety Label Changes - Febrile Seizure Warnings</strong><br><em>Multiple Sources, February-March 2026</em><br>According to Kaitlyn Rivard, a clinical pharmacy specialist in pediatric infectious disease who spoke on behalf of the Society of Infectious Disease Pharmacists, surveillance studies from many past flu seasons have not shown a statistically significant risk of febrile seizure. The published study shows that for every million doses of vaccine given, about 21 additional seizures occurred. By comparison, Rivard notes that about 5% of children hospitalized for influenza will have febrile seizures (a rate of 50,000 for every million) (J Pediatr. 2021, DOI: 10.1016/j.jpeds.2021.06.075).</p>
+<p>Near-identical letters went to the makers of all five vaccines approved for pediatric use in the US: CSL Seqirus, which manufactures Afluria; GlaxoSmithKline (GSK), which makes FluLaval and Fluarix; MedImmune, an AstraZeneca subsidiary, which makes FluMist; and Sanofi, which makes Fluzone. The agency gave the manufacturers until Feb. 8 to respond. The change represents acknowledgment of statistically significant findings from two consecutive surveillance years, though the clinical significance remains debated.</p>
+<p><strong id="fda-expands-meningococcal-vaccine-for-infants">FDA Expands Meningococcal Vaccine for Infants</strong><br><em>Contagion Live, March 2026</em><br>In a move that links the quadrivalent meningococcal vaccine (MenQuadfi, Sanofi) throughout people's lifetimes, the FDA has approved the expanded indication for the immunization for children aged 6 weeks to 23 months. The vaccine had previously been approved for people aged 2 years and older. MenQuadfi becomes the only MenACWY vaccine that can help protect for individuals 6 weeks of age and older, with no upper age limit.</p>
+<p>We know that over the last couple of years, there has been a significant increase in the amount of meningococcal disease that's being seen here in the United States. Individuals at the highest risk are young infants in addition to individuals like college students, people in military barracks, or teenagers who have other risk factors for disease.</p>
+<p><strong id="fda-rare-pediatric-disease-priority-review-vouchers-restored">FDA Rare Pediatric Disease Priority Review Vouchers Restored</strong><br><em>February 2026</em><br>By signing a government funding bill that ended a partial shutdown, President Donald Trump has also reauthorized a beloved program meant to speed the development of new drugs for rare childhood diseases. The Consolidated Appropriations Act of 2026, signed by Trump on Feb. 3, includes a provision reinstating the Mikaela Naylon Give Kids a Chance Act and reviving the rare pediatric disease (RPD) priority review voucher program. The program will now be funded through September 2029.</p>
+<hr>
+<em>Bi-weekly digest generated March 24, 2026. Articles limited to publications from March 10, 2026 to March 24, 2026.</em>
+<p><strong>Note:</strong> This digest includes several publications that were at the boundary of the search period or represent important updates to the pediatric infectious disease community. The search identified limited new high-quality publications during this specific 14-day window, likely reflecting normal publication timing variations. The stewardship review and otitis media study represent the most substantial new research contributions for this period.</p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>

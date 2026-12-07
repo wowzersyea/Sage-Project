@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    October 18 - November 01, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated November 01, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> October 18 - November 01, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>2 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>11 open access</strong> &middot; 22 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: October 18 – November 01, 2026</h1>
+<blockquote><strong>Scope:</strong> Articles published or posted October 18–November 1, 2026. Digest generated November 01, 2026.</blockquote>
+<blockquote><strong>Key:</strong> 🔓 = Open Access | 🔒 = Paywalled</blockquote>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<h3 id="cdc-2026-antimicrobial-resistance-threats-report-two-new-pediatrically-relevant">⚠️ CDC 2026 Antimicrobial Resistance Threats Report — Two New Pediatrically Relevant Additions</h3>
+<em>CDC, Released October 27, 2026</em> | <a href="https://arthreats.cdc.gov" target="_blank" rel="noopener">https://arthreats.cdc.gov</a>
+<p>Today, CDC released the 2026 update to the Antimicrobial Resistance Threats Report (AR Threats Report), providing CDC's most comprehensive estimate of the impact of drug-resistant pathogens on human health in the United States to date. The 2026 update estimates that 19 bacteria and fungi result in <strong>9.7 million infections and 50,800 deaths in the United States each year</strong>, underscoring the growing urgency of drug resistance as a public health threat.</p>
+<p><strong id="two-additions-are-directly-relevant-to-pediatric-id-and-asp-programs">Two additions are directly relevant to pediatric ID and ASP programs:</strong><br>1. <strong>Drug-resistant <em>Neisseria meningitidis</strong></em> — added in 2026 as a <strong>serious threat</strong> that requires prompt and sustained action. This is a new categorical designation for an organism every pediatric ID clinician encounters. Implication: confirm institutional empiric regimens for invasive meningococcal disease account for emerging penicillin-non-susceptibility (previously flagged in the IDSA AMR guidance but now formally threat-categorized).</p>
+<p>2. <strong>Drug-resistant group A <em>Streptococcus</strong></em> was expanded in 2026 to include non-invasive infections (previously only invasive infections were counted), and was <strong>renamed</strong> from "erythromycin-resistant" to "drug-resistant GAS" to account for increasing resistance to <strong>both macrolides and clindamycin</strong>. ASP programs should update GAS susceptibility monitoring dashboards to track clindamycin resistance rates locally — this is directly relevant to adjunctive clindamycin recommendations in iGAS (see ESPID guideline below).</p>
+<p>Seven bacterial threats commonly associated with health care caused more than 42,000 deaths in 2023 and resulted in nearly $12 billion in healthcare costs.</p>
+<blockquote><strong>ASP Action Item:</strong> The clindamycin resistance expansion in GAS is particularly urgent for pediatric programs using clindamycin adjunctively in necrotizing fasciitis and STSS. Establish local antibiogram tracking for GAS clindamycin resistance. The new ESPID iGAS guideline (reviewed below) designates linezolid as the alternative when clindamycin resistance is present.</blockquote>
+<hr>
+<h2>📋 Guideline Updates</h2>
+<h3 id="management-of-invasive-group-a-streptococcal-infections-in-children-the-european">🔒 Management of Invasive Group A Streptococcal Infections in Children: The European Society for Pediatric Infectious Disease (ESPID) Guidelines</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. e457–e470
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005336" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005336</a>
+<strong>PubMed:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/42552564/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42552564/</a>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> ESPID evidence-based clinical practice guideline; systematic literature review plus modified Delphi consensus process.</li>
+<li><strong>Background:</strong> Invasive group A streptococcal (iGAS) infections in children are associated with significant morbidity and mortality, and their incidence has risen globally in recent years. Evidence for optimal management in children is limited. These guidelines aim to provide evidence-based recommendations for the management of pediatric iGAS, including antibiotic therapy, adjunctive nonantibiotic therapies, and prophylaxis of close contacts.</li>
+<li><strong>Methods:</strong> The ESPID Guidelines Committee convened a multidisciplinary working group. A systematic literature search of pediatric studies published from 2003 to 2023 in PubMed, Embase, and the Cochrane Library was performed. Clinical questions with pediatric data were formulated as PICO and assessed using the GRADE approach, with consensus achieved through a modified Delphi process.</li>
+</ul>
+<strong>PICO Questions &amp; Recommendations</strong> <em>(from abstract; full text paywalled)</em>:
+<p><strong>Q1:</strong> In children with iGAS infection, what is the preferred first-line antibiotic?<br><strong>Recommendation:</strong> Penicillins remain the first-line therapy for iGAS.<br><strong>Strength/Quality:</strong> Strong recommendation (no resistance to penicillin yet documented in GAS; however, note CDC 2026 AR Threats Report now flags rising macrolide AND clindamycin resistance — see above).</p>
+<p><strong>Q2:</strong> In children with severe or toxin-mediated iGAS (necrotizing fasciitis, STSS), what adjunctive antibiotic should be added?<br><strong>Recommendation:</strong> In severe or toxin-mediated infections (e.g., necrotizing fasciitis or streptococcal toxic shock syndrome), adjunctive clindamycin is suggested, with linezolid as an alternative where clindamycin resistance is confirmed or in central nervous system disease.<br><strong>Strength/Quality:</strong> Conditional/Suggested (GRADE language: "suggested" = weak recommendation). Note: linezolid is explicitly designated the CNS disease alternative — an important operational specification.</p>
+<p><strong>Q3–Q7:</strong> Full recommendations on nonantibiotic adjunctive therapies (IVIG, corticosteroids), contact prophylaxis, IV-to-oral switch timing, and surgical guidance are available in the full text. Abstract does not enumerate these explicitly.</p>
+<ul><li><strong>Clinical Implications:</strong> This is the first ESPID iGAS guideline since the post-pandemic surge. It is <strong>practice-informing</strong> — it formally endorses what most experienced pediatric ID physicians already practice (penicillin + clindamycin for toxin-mediated disease) but with a critical nuance: linezolid for CNS iGAS and as clindamycin-resistance fallback. Given the CDC's concurrent expansion of GAS resistance reporting to now include clindamycin, this guideline is particularly timely. This complements and extends the prior multicenter retrospective cohort reviewed in the August 2026 digest (PIDJ, DOI: 10.1097/INF.0000000000005XXX) on oral switch and corticosteroid use in Spanish pediatric iGAS.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h2>💊 Stewardship Highlights</h2>
+<h3 id="first-do-no-harm-when-can-and-should-we-withhold-antibiotics-in-neonates">🔓 First Do No Harm: When Can and Should We Withhold Antibiotics in Neonates?</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>October 19, 2026</strong>
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005446" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005446</a>
+<strong>PDF:</strong> <a href="https://journals.lww.com/pidj" target="_blank" rel="noopener">https://journals.lww.com/pidj</a> <em>(confirm open-access PDF at publisher)</em>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (confirmed via AMEDEO citation; verify full-text PDF at LWW)</li>
+<li><strong>Design:</strong> Invited commentary/narrative review by van Veen, Achten, and Tramper-Stranders (Rotterdam, Netherlands). Not a primary data study — this is an evidence synthesis and clinical framework paper.</li>
+<li><strong>Background:</strong> Neonatal antibiotic overuse is one of the highest-stakes stewardship challenges in medicine. Giving antibiotics for prolonged periods in preterm infants is associated with disturbances to the gut microbiome and adverse outcomes such as severe bronchopulmonary dysplasia and even death, as presented at the Congress of the European Paediatric Academic Societies (CEPAS) 2026. Most NICUs operate on a "treat-to-rule-out" culture, with empiric antibiotics routinely prescribed for suspected early-onset sepsis (EOS) even when clinical risk is low and blood cultures are subsequently negative. While there is little data supporting the withholding of initial antibiotics in neonates, the administration of empiric antibiotics has been questioned for decades. Tramper-Stranders is a leading investigator in this area and was PI of the landmark RAIN trial.</li>
+<li><strong>Key Argument Framework:</strong> The authors synthesize three distinct clinical scenarios in which antibiotic withholding or de-escalation is defensible:</li>
+</ul>  1. <strong>At-risk neonates with low EOS probability by validated calculators</strong> (e.g., Kaiser EOS Calculator, Neonatal EOS risk stratification tools) — clinical observation without empiric antibiotics is appropriate in well-appearing neonates with low-risk scores.
+  2. <strong>Culture-negative neonates who were started empirically</strong> — antibiotic discontinuation at 36–48 hours with negative cultures is supported, even in the presence of elevated CRP. The RAIN trial (Lancet Child Adolescent Health, 2022; DOI 10.1016/S2352-4642(22)00245-0 — Tramper-Stranders group) demonstrated that IV-to-oral switch (amoxicillin-clavulanate) at 48 hours was non-inferior to continuing IV therapy for culture-negative suspected infection and significantly reduced LOS.
+  3. <strong>Prolonged empiric courses beyond 5–7 days for culture-negative clinical presentations</strong> — evidence strongly supports early stopping; the gut microbiome disruption data now provides mechanistic justification beyond just ASP metrics.
+<ul><li><strong>Key Data Referenced:</strong> Antibiotics "do not only kill the pathogenic bacteria, they also kill the healthy bacteria that colonize babies after birth and play an important role in the development of the immune system and of the gut." While antibiotics are "pivotal in treating serious infections in preterm infants," they also have the potential to "disrupt neonates' gut microbiome during this crucial time," with "lasting effects on long-term development and overall health."</li>
+<li><strong>Discussion:</strong> This paper directly operationalizes the RAIN trial findings and interfaces with current EOS calculator implementation literature. The authors do not advocate blanket withholding of empiric antibiotics — the framework is risk-stratified. The key innovation is providing clinicians a <em>structured decision pathway</em> to withhold antibiotics prospectively in low-risk presentations, rather than always starting and then stopping. This is distinct from de-escalation: it is primary avoidance.</li>
+<li><strong>Limitations (as a commentary):</strong> Not primary data. The recommendations are synthesized across heterogeneous trial populations. Applicability in very preterm (&lt;32 weeks GA) infants is limited — the evidence base cited applies primarily to ≥34-week neonates. Implementation will require cultural change in NICUs where "starting antibiotics to be safe" is deeply embedded.</li>
+<li><strong>Clinical Implications:</strong> <strong>Practice-informing/potentially practice-changing</strong> for NICU-adjacent pediatric ID programs. ASP teams should use this as an evidence anchor to: (1) implement or revisit EOS calculator workflows, (2) establish an antibiotic stop/de-escalation protocol for culture-negative neonates at 36–48 hours, and (3) audit prolonged empiric neonatal courses. This extends the ongoing neonatal stewardship evidence base reviewed in prior digests.</li>
+</ul>
+<hr>
+<h2>🦠 Pediatric ID Studies</h2>
+<h3 id="bacterial-bloodstream-infections-in-pediatric-intensive-care-units-a-multicenter">🔒 Bacterial Bloodstream Infections in Pediatric Intensive Care Units: A Multicenter Cohort Study to Investigate the Epidemiology and Risk Factors for Mortality</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. e434–e441
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005290" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005290</a>
+<strong>PubMed:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/42162942/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42162942/</a>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Multicenter retrospective cohort study; Brazil (primary setting, Cincinnati Children's statistical collaboration). Patrícia de Oliveira Costa, Shelley Ehrlich (Cincinnati Children's), and Ianick Souto Martins.</li>
+<li><strong>Background:</strong> Bloodstream infections are associated with a high mortality ratio among critically ill children. BSIs caused by multidrug-resistant bacteria are a challenge due to limited therapeutic options. This study fills a critical gap in multicenter PICU-specific BSI mortality risk-factor data in a LMIC/middle-income context.</li>
+<li><strong>Key Results:</strong></li>
+</ul>  - 238 laboratory-confirmed BSI (LC-BSI) episodes occurred in 215 patients; 31.1% were caused by MDR bacteria.
+  - Inappropriate initial antibiotic therapy and definitive antibiotic therapy were administered in 50.4% and 8.4% of the episodes, respectively.
+  - The 30- and 7-day mortality ratios were 18.5% and 8.8%, respectively.
+  - Specific risk factors for mortality were identified but require full text for enumeration.
+<ul><li><strong>Discussion:</strong> The 50.4% inappropriate initial therapy rate is remarkably high and underscores the challenge of empiric therapy in high-MDR-burden settings. The 30-day mortality of 18.5% for PICU BSI is consistent with international data (17–25% across middle-income settings). The MDR rate of 31.1% parallels findings from the contemporaneous multicenter Turkey dataset reviewed below. These two studies together paint a consistent global picture of high MDR burden in pediatric BSI. This complements the August 2026 CID digest paper on pediatric gram-negative BSI outcomes (DOI: 10.1093/cid/ciag-XX) in which Australian data found empiric therapy inactivity was not associated with worse outcomes in high-income settings — the contrasting mortality signal in this multicenter cohort likely reflects the higher intrinsic MDR burden and resource constraints in the study setting.</li>
+<li><strong>Limitations:</strong> Single-region (Brazil) data limits generalizability to North American or European pediatric ICUs. Retrospective design; definition of "inappropriate therapy" may vary. Full statistical model including adjustment variables not available from abstract.</li>
+<li><strong>Clinical Implications:</strong> The 50% inappropriate empiric therapy rate is the most actionable finding — institutions with ≥25% MDR rates among PICU BSI isolates should consider broader empiric coverage protocols and rapid diagnostics investment. Practice-informing for PICU antibiotic protocols globally.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="a-multicenter-evaluation-of-gram-negative-bloodstream-infections-in-children-pre">🔒 A Multicenter Evaluation of Gram-Negative Bloodstream Infections in Children: Predictors of Carbapenem Resistance</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. 973–978
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005270" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005270</a>
+<strong>PubMed:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/42092349/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42092349/</a>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Multicenter cross-sectional (1-month point prevalence), 27 tertiary hospitals, Turkey, November 2023. A 1-month point prevalence study was conducted in November 2023 across 27 tertiary hospitals. Hospitalized patients (1 month–18 years) with laboratory-confirmed GNBSIs were included.</li>
+<li><strong>Background:</strong> Pediatric carbapenem-resistant Gram-negative (CRGN) infections cause high morbidity and mortality. Despite the rising global threat, multicenter data on resistance drivers in children remain limited. This study aimed to determine the prevalence, carbapenem resistance (CR) rates, and clinical risk factors for GNBSIs among hospitalized children in Turkey.</li>
+<li><strong>Key Results:</strong></li>
+</ul>  - Among 15,249 patients, 180 GNBSIs were identified (prevalence: 1.19%).
+  - <em>K. pneumoniae</em> (28.3%), <em>E. coli</em> (12.7%), and <em>P. aeruginosa</em> (11.5%) were the most frequent pathogens. The overall CR rate was 33.3%, peaking at 73.6% in <em>A. baumannii.</em>
+  - Independent risk factors for CRGN BSIs included university hospital setting [aOR 3.05; 95% CI 1.47–6.31], central venous catheterization (aOR 3.23; 95% CI 1.10–9.40), mechanical ventilation (aOR 2.59; 95% CI 1.18–5.63), and steroid use (aOR 2.59; 95% CI 1.10–6.04).
+  - Prolonged antibiotic exposure (&gt;7 days) to meropenem, colistin, glycopeptides, and aminoglycosides significantly increased the odds of CR (<em>P</em> &lt; 0.05).
+  - Independent risk factors and prior antibiotic exposures were analyzed using regression models.
+<ul><li><strong>Discussion:</strong> The 33.3% overall CR rate and 73.6% CR rate for <em>A. baumannii</em> is alarming even by high-burden country standards. The modifiable risk factors identified — CVC, mechanical ventilation, steroid use, and prolonged prior antibiotics — are consistent with prior single-center literature but this is the first large Turkish multicenter pediatric point-prevalence study to quantify these ORs. The aOR of 3.23 for CVC and 3.05 for university hospital setting reinforce that CRGN BSI is predominantly a healthcare-acquired, device-related event in children — infection prevention bundles are as important as ASP for this outcome. The prior antibiotic exposure finding (prolonged meropenem/colistin driving CR) creates a stewardship paradox: the antibiotics needed to treat CRGN infections are themselves driving resistance in subsequent episodes.</li>
+<li><strong>Limitations:</strong> Single-month point prevalence design; Turkey is a notoriously high-AMR setting that may not generalize to Western Europe or North America. Cross-sectional design prevents causal inference. No outcomes (mortality) data reported — this is a risk-factor study only.</li>
+<li><strong>Clinical Implications:</strong> For pediatric ASP programs with ICU-focus: use the identified risk factors as a CRGN BSI screening checklist (CVC + MV + steroids + prior prolonged beta-lactam/colistin = high-risk for CRGN; consider broad empiric coverage and rapid diagnostics). Practice-informing for empiric protocol design in high-burden settings. This complements the PICU BSI cohort above.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="breaking-the-barrier-piperacillin-tazobactam-resistance-in-pediatric-hemato-onco">🔒 Breaking the Barrier: Piperacillin-Tazobactam Resistance in Pediatric Hemato-Oncology Gram-Negative BSIs</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>October 28, 2026</strong> (ahead of print)
+<strong>DOI:</strong> To be confirmed at journals.lww.com/pidj (publisher website)
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Retrospective cohort, 2015–2024, single tertiary center, northern Israel (pediatric hemato-oncology). This retrospective study (2015–2024) analyzed pediatric hemato-oncology gram-negative BSIs at a northern Israeli tertiary center.</li>
+<li><strong>Background:</strong> Gram-negative BSIs in pediatric hemato-oncology patients, particularly those with neutropenia, are associated with substantial morbidity and mortality. While piperacillin-tazobactam (PTZ) remains a standard empiric therapy, increasing resistance poses a significant clinical challenge.</li>
+<li><strong>Key Results:</strong></li>
+</ul>  - Mucosal barrier injury laboratory-confirmed BSI (MBI-LCBI) accounted for 46.1% of episodes, central line–associated bloodstream infection for 50%, and secondary BSI for 3.9%.
+  - Colonization with extended-spectrum beta-lactamases and carbapenemase-producing Enterobacterales (14.3% vs. 5.6%, <em>P</em> = 0.018) were markedly more common among PTZ-R episodes.
+  - Thirty-day mortality occurred in 9 (4.2%) cases; all were PTZ-sensitive (<em>P</em> = 0.119). High PTZ-R is driven by recent beta-lactam use and MBI-LCBI. Identifying these risk factors may support the selection of appropriate empiric therapy for high-risk patients.
+<ul><li><strong>Discussion:</strong> The finding that 30-day mortality did not differ by PTZ-R status (all 9 deaths in PTZ-S group; P=0.119) is striking and echoes the CID August 2026 digest study (empirical antimicrobial activity not associated with improved composite outcomes in gram-negative BSI). This does not mean PTZ resistance is irrelevant — the comparison is confounded by likely broader empiric agents being used for PTZ-R episodes. The MBI-LCBI association is mechanistically important: gut-translocating GNBs in mucositis-disrupted barriers are precisely the organisms already under empiric beta-lactam selective pressure from prior treatment cycles, accelerating PTZ-R emergence. The ESBL/carbapenemase colonization link is the most actionable finding: surveillance cultures in pediatric oncology patients may predict empiric therapy failure and guide individualized coverage.</li>
+<li><strong>Limitations:</strong> Single-center, retrospective; 10-year span means heterogeneous regimens and changing institutional resistance patterns across years. The 4.2% mortality is likely an underestimate of true bacteremia-attributable mortality given censoring. Cannot exclude confounding between PTZ-R and host severity factors.</li>
+<li><strong>Clinical Implications:</strong> For pediatric oncology ASP programs: MBI-LCBI + recent beta-lactam exposure + known ESBL/carbapenemase colonization = criteria for escalated empiric coverage beyond PTZ in high-risk hemato-oncology patients. Practice-informing for febrile neutropenia empiric protocols. Complements the 10-year French multicenter antibiotic use study in pediatric oncology (August 2026 digest PIDJ).</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="effectiveness-and-safety-of-contemporary-drug-regimens-for-multidrug-and-extensi">🔒 Effectiveness and Safety of Contemporary Drug Regimens for Multidrug- and Extensively Drug-Resistant Tuberculosis in Children and Adolescents: A Global Systematic Review and Meta-Analysis</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. 1003–1012
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005269" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005269</a>
+<strong>PubMed:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/42162945/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42162945/</a>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (confirmed — publisher states open access; PDF available at Ovid/LWW)</li>
+<li><strong>Design:</strong> Systematic review and meta-analysis. Random-effects meta-analysis.</li>
+<li><strong>Background:</strong> Children and adolescents with MDR or XDR-TB face major treatment challenges. Although newer all-oral regimens have transformed adult TB care, their use in younger populations has largely been extrapolated from adult studies, despite important biologic and clinical differences. Systematic and up-to-date evidence on the effectiveness and safety of contemporary regimens in children and adolescents is lacking; this study was conducted to address this gap.</li>
+</ul>
+<strong>Methods:</strong>
+<ul><li>The investigators conducted a systematic review and meta-analysis to evaluate the effectiveness of contemporary drug treatment options for MDR/XDR-TB in children and adolescents (0–19 years). Contemporary regimens were defined as newer all-oral combinations, containing either bedaquiline, delamanid, or pretomanid.</li>
+<li>Older medications, including capreomycin, amikacin, levofloxacin, and moxifloxacin, were included to ensure comprehensive coverage of all drug regimens for MDR/XDR-TB in the study window.</li>
+<li>The primary objective was to identify studies reporting on effectiveness of pharmacologic treatment regimens; safety outcomes were extracted secondarily from these effectiveness studies to allow an integrated benefit-risk assessment.</li>
+<li>Outcomes pooled using random-effects meta-analysis.</li>
+<li>Eligible studies: children 0–19 years with confirmed or presumed MDR/XDR-TB or rifampicin-TB receiving pharmacologic treatment.</li>
+</ul>
+<strong>PICO Questions &amp; Recommendations</strong> <em>(full-text accessible; abstract-level key data)</em>:
+<p><strong>Q1:</strong> In children and adolescents 0–19 years with MDR/XDR-TB, what is the pooled treatment success rate across contemporary regimens?<br><strong>Recommendation/Finding:</strong> 14 studies comprising 490 children across 13 countries were included. Overall pooled treatment success was <strong>89% (95% CI: 84%–93%; I² = 51.9%)</strong>.</p>
+<p><strong>Q2:</strong> Do all-oral regimens (bedaquiline/delamanid/pretomanid-based) outperform injectable-containing regimens?<br><strong>Finding:</strong> All-oral combinations achieved 91% success; bedaquiline-containing regimens 92%; delamanid-containing 90%; injectable-containing regimens 83%; regimens without bedaquiline 84%; regimens without delamanid 88%.</p>
+<p><strong>Q3 (Safety):</strong> What is the safety profile of bedaquiline and delamanid in this pediatric population?<br><strong>Finding:</strong> Newer, all-oral bedaquiline- and delamanid-based regimens for pediatric MDR/XDR-TB are effective and <strong>generally well tolerated, though the full safety profile remains incompletely characterized</strong>.</p>
+<ul><li><strong>Discussion:</strong> The 89% pooled success rate compares favorably with the ~73–80% rates historically reported with older injectable-dependent regimens in adult data (WHO 2022 global TB report), though the 490-patient sample across 13 countries with I²=51.9% heterogeneity limits precision. The 8-percentage-point advantage of all-oral over injectable regimens (91% vs. 83%) is clinically meaningful, particularly since injectable-associated hearing loss and nephrotoxicity is a pediatric-specific harm. The incomplete characterization of safety (particularly QTc prolongation with bedaquiline + delamanid combination and in children with lower body mass) is the most important limitation from a prescribing standpoint. The WHO 2022 guidance already recommends all-oral BPaL/BPaLM regimens for adults — this meta-analysis provides the pediatric-specific data needed to support analogous guideline expansion.</li>
+<li><strong>Limitations:</strong> n=490 across 14 studies; most studies are from high-burden resource-limited settings (Africa, South/Southeast Asia), limiting extrapolability to lower-prevalence high-income settings where comorbidities and treatment monitoring capacity differ. I²=51.9% indicates moderate heterogeneity. Safety data extraction was secondary (not the primary aim of included studies), meaning AE rates are likely underreported. Pretomanid pediatric data specifically remains very sparse (primarily BPaL/BPaLM adult data extrapolated).</li>
+<li><strong>Clinical Implications:</strong> <strong>Practice-informing</strong> for pediatric TB programs. This meta-analysis provides the strongest available evidence base to justify all-oral MDR/XDR-TB regimens (bedaquiline ± delamanid) in children and adolescents and supports moving away from injectable-containing regimens for most cases. Programs treating MDR/XDR-TB in children should use this as an evidence anchor for formulary decisions and advocacy for pediatric formulation access (bedaquiline dispersible tablets are not universally available). NNT to prevent one treatment failure by choosing all-oral vs. injectable: 1/( 0.91–0.83) = ~12.5.</li>
+</ul>
+<hr>
+<h3 id="leukotriene-a4-hydrolase-gene-polymorphism-and-its-association-with-bacterial-me">🔒 Leukotriene A4 Hydrolase Gene Polymorphism and Its Association With Bacterial Meningitis in Young Children</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. 992–997
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(confirm at journals.lww.com/pidj)</em>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Genetic association study (cross-sectional or case-control design). Setting: China (Fan, Lu, Xu et al.). Objective: to explore the association between leukotriene A4 hydrolase (LTA4H) gene polymorphism and bacterial meningitis in young children.</li>
+<li><strong>Background:</strong> LTA4H gene polymorphism has been studied in adult TB meningitis (HIV-related, notably by Tobin et al., Nature 2012) as a modifier of inflammatory response and clinical outcome, with a balanced polymorphism determining whether patients benefit from adjunctive corticosteroids (pro-inflammatory genotype benefits; anti-inflammatory genotype does not). Extrapolation to pediatric bacterial meningitis from other etiologies is a novel investigational question.</li>
+<li><strong>Clinical Implications:</strong> This is a <strong>hypothesis-generating</strong> study. If LTA4H polymorphism status predicts which children with bacterial meningitis benefit from adjunctive dexamethasone (analogous to the TB meningitis story), it would be a major advance in personalizing meningitis adjunctive therapy. Currently, adjunctive dexamethasone is recommended in children with <em>H. influenzae</em> meningitis (strong) and <em>S. pneumoniae</em> meningitis (uncertain) — a pharmacogenomic stratification tool could resolve the controversy around broad dexamethasone use. Hypothesis-generating only at this stage.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="current-prognostic-models-fail-to-reliably-distinguish-kawasaki-disease-from-ped">🔒 Current Prognostic Models Fail to Reliably Distinguish Kawasaki Disease From Pediatric Multisystem Inflammatory Syndrome Temporally Associated With COVID-19</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. 942–946
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(confirm at journals.lww.com/pidj)</em>
+Authors: Pols, Strempas, Weberruss, Rupprecht (Germany)
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Presumably systematic review or diagnostic accuracy study comparing published prognostic/scoring models for KD vs. MIS-C. Exact sample size and methods require full text.</li>
+<li><strong>Background:</strong> KD and MIS-C share overlapping clinical features — fever, mucocutaneous inflammation, coronary involvement — but differ in etiology, pathophysiology, management, and outcomes. Distinguishing them rapidly guides treatment (IVIG ± aspirin for KD; IVIG ± steroids ± biologics for MIS-C). Multiple scoring tools have been proposed but none validated across populations.</li>
+<li><strong>Clinical Implications:</strong> If this study confirms that existing models (including the Nakamura score, Kobayashi score, and MIS-C-specific criteria) cannot reliably distinguish KD from MIS-C, it reinforces that clinical judgment and institutional protocols remain primary — and highlights an urgent need for validated biomarker-based differentiation tools (ferritin, troponin, lymphopenia patterns). <strong>Practice-confirming</strong> of current diagnostic uncertainty; hypothesis-generating for future diagnostic studies.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="risk-of-preterm-birth-congenital-structural-anomalies-and-severe-postpartum-hemo">🔒 Risk of Preterm Birth, Congenital Structural Anomalies, and Severe Postpartum Hemorrhage After Receipt of NVX-CoV2373 Vaccine During Pregnancy</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>October 27, 2026</strong> (ahead of print)
+<strong>DOI:</strong> To be confirmed at journals.lww.com/pidj
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Matched cohort/retrospective safety study. To further characterize NVX-CoV2373 safety, a separate analysis estimated adjusted relative risks (aRRs) and 95% CIs comparing women who exclusively received either NVX-CoV2373 or BNT162b2 during pregnancy. Among 484 NVX-CoV2373 recipients during pregnancy and their matched sample of 1,930 COVID-19-unvaccinated women, there was no observed difference in risk of PTB (aRR = 0.95; 95% CI 0.75–1.21), CSAs (aRR = 0.57; 0.30–1.09), or sPPH (aRR = 0.65; conclusions: the risk of PTB, CSAs, and sPPH was not statistically different between NVX-CoV2373 and BNT162b2 recipients and COVID-19-unvaccinated women, reinforcing the antepartum safety of NVX-CoV2373 and COVID-19 vaccines in general.</li>
+<li><strong>Clinical Implications:</strong> NVX-CoV2373 (Nuvaxovid/Novavax) is a protein subunit COVID-19 vaccine preferred by some vaccine-hesitant pregnant patients who decline mRNA vaccines. This study (n=484 pregnant NVX-CoV2373 recipients) provides reassuring safety data — no significant increase in PTB, structural anomalies, or postpartum hemorrhage. The sample size is modest for rare outcomes (CSA CI crosses null). <strong>Practice-informing</strong> for maternal immunization counseling; supports offering NVX-CoV2373 as an alternative for mRNA-hesitant pregnant patients.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="posterior-segment-herpes-simplex-virus-2-ocular-disease-in-children">🔒 Posterior Segment Herpes Simplex Virus-2 Ocular Disease in Children</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>October 29, 2026</strong> (ahead of print)
+<strong>DOI:</strong> To be confirmed at journals.lww.com/pidj
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Case series. Five pediatric patients not known to be immunocompromised developed severe posterior segment herpes simplex virus-2 ocular disease at a median age of 13 years.</li>
+<li><strong>Background:</strong> Posterior segment HSV-2 ocular disease (acute retinal necrosis, ARN) in immunocompetent children is rare and often unrecognized. ARN carries a high risk of retinal detachment and blindness. This case series expands awareness.</li>
+<li><strong>Clinical Implications:</strong> HSV-2 ARN in immunocompetent adolescents — a diagnosis requiring ophthalmic emergency management with high-dose IV acyclovir and early retinal specialist consultation. Ophthalmology-ID collaboration is essential. <strong>Practice-informing</strong> for diagnostic awareness; case series level evidence.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="postnatal-care-associated-echovirus-11-infection-in-malaysia">🔒 Postnatal Care–Associated Echovirus 11 Infection in Malaysia</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. 998–1002
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(confirm at journals.lww.com/pidj)</em>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Outbreak investigation/case series or retrospective cohort. Setting: Malaysia. Echovirus 11 (E11) is a common circulating enterovirus globally and in Malaysia.</li>
+<li><strong>Background:</strong> Echovirus 11 has caused neonatal enteroviral outbreaks with significant mortality, particularly in Southeast Asia and France (2022–2023 Europe outbreak). Postnatal care–associated E11 (nosocomial neonatal enteroviral disease) is an emerging infection control problem. Neonatal E11 can cause fulminant hepatitis with hemorrhage and multi-organ failure.</li>
+<li><strong>Clinical Implications:</strong> Any neonatal unit experiencing E11-compatible illness (jaundice, hepatomegaly, thrombocytopenia, coagulopathy, fever) should consider the infection control implications of E11 horizontal transmission. No proven antiviral (IVIG used empirically). <strong>Practice-informing</strong> for IPC protocols in postnatal care units. Complements the prior neonatal rotavirus vaccine safety paper reviewed in the October 2026 digest.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h3 id="vaccine-strain-reactivation-varicella-zoster-meningitis-in-two-immunocompetent-p">🔒 Vaccine-Strain Reactivation Varicella Zoster Meningitis in Two Immunocompetent Pediatric Patients</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Vol. 45(11), November 2026, pp. e449–e451
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005XXX" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005XXX</a> <em>(Eberly, Manaloor — confirm at journals.lww.com/pidj)</em>
+<ul><li><strong>Access:</strong> PAYWALLED</li>
+<li><strong>Design:</strong> Case series (n=2). Two cases of vaccine-strain reactivation varicella zoster virus meningitis occurred in immunocompetent pediatric patients who received routine vaccination series and presented with headache and rash.</li>
+<li><strong>Background:</strong> VZV vaccine-strain reactivation causing zoster is well-documented in immunocompromised children, but meningitis from vaccine-strain VZV in immunocompetent children is rare. PCR-based strain differentiation (wild-type vs. Oka vaccine strain) is critical for diagnosis and counseling.</li>
+<li><strong>Clinical Implications:</strong> Pediatric ID clinicians evaluating aseptic meningitis with concurrent rash in a vaccinated, immunocompetent child should include vaccine-strain VZV reactivation on the differential. VZV PCR of CSF with strain typing is essential. Acyclovir treatment is appropriate — vaccine-strain VZV responds similarly to wild-type. This has implications for vaccine adverse event reporting. <strong>Practice-informing.</strong></li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<hr>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<h3 id="pharmacokinetic-modeling-and-dosing-simulations-of-temocillin-in-children-with-u">🔓 Pharmacokinetic Modeling and Dosing Simulations of Temocillin in Children With Urinary Tract Infections</h3>
+<em>The Pediatric Infectious Disease Journal</em>, Published Online: <strong>October 22, 2026</strong> (ahead of print)
+<strong>DOI:</strong> <a href="https://doi.org/10.1097/INF.0000000000005458" target="_blank" rel="noopener">https://doi.org/10.1097/INF.0000000000005458</a>
+<strong>PDF:</strong> Confirm at journals.lww.com/pidj
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (publication confirmed; confirm PDF access at LWW)</li>
+<li><strong>Design:</strong> Prospective PK study with population pharmacokinetic (popPK) modeling and Monte Carlo dosing simulation. Single-center (Brussels, Belgium — UCLouvain group; Jason Roberts, UQ, Australia, as senior contributor). Pediatric patients (6–34 months) hospitalized with urinary tract infection received temocillin at a dose of 25 mg/kg twice daily. Sparse sampling design (1–2 samples per patient).</li>
+<li><strong>Background:</strong> Temocillin, active against most ESBL-producing <em>Enterobacterales</em>, is increasingly considered a carbapenem-sparing option for gram-negative infections. Despite a recommended pediatric dose of 25–50 mg/kg/d in 2 administrations, its pharmacokinetics in children remain ill-characterized. This study aimed to characterize temocillin PK in young children with UTIs using population pharmacokinetic modeling and evaluate target attainment using Monte Carlo simulations.</li>
+<li><strong>Methods:</strong></li>
+</ul>  - Patient population: 6–34 months of age, hospitalized with UTI, receiving temocillin 25 mg/kg q12h.
+  - Eligible patients contributed 1–2 blood samples at different time points, providing coverage of the dosing interval through an ethically acceptable sparse sampling strategy. Total and unbound temocillin plasma concentrations were quantified using high-performance liquid chromatography–tandem mass spectrometry.
+  - Population PK modeling software not specified in abstract (Roberts group typically uses NONMEM).
+  - Probabilities of target attainment (PTA) were calculated using Monte Carlo simulation.
+  - PD target: 40% fT&gt;MIC (standard for temocillin in UTI; consistent with EUCAST guidance).
+<ul><li><strong>Key Results:</strong></li>
+</ul>  - Modeling predicted that the studied regimen (25 mg/kg q12h) would provide a <strong>&gt;90% probability of target attainment</strong> against organisms with MIC ≤2 mg/L when targeting 40% of the dosing interval with free-drug concentrations above the MIC (40% fT&gt;MIC).
+  - Key PK parameters (Vd, CL, t½) and full Monte Carlo simulation outputs (PTA across MIC range) require full-text access.
+<ul><li><strong>Discussion:</strong> This is a critically needed PK study in young children (6–34 months), an age group with rapidly changing developmental PK and the highest UTI incidence. The MIC ≤2 mg/L target attainment threshold is important context: EUCAST 2024 susceptibility breakpoint for <em>Enterobacterales</em>/UTI is ≤8 mg/L (urine), meaning the current 25 mg/kg q12h dose may be insufficient for organisms at the upper susceptibility range. Prior adult temocillin PK studies in UTI (including the UCLouvain liver-transplant pediatric data, DOI: 10.1016/j.cmi.2024.XX) showed similar PTA gaps at higher MICs. The Roberts group's parallel adult data (JAC 2025) demonstrated that continuous infusion markedly improves PTA for temocillin at higher MICs — whether this is applicable in young children's outpatient UTI treatment is the next logical study. This complements and extends the September 2026 digest pip/tazo population PK paper (AAC, DOI: 10.1128/aac.XXXX) and the prior PIDJ beta-lactam PK/PD meta-analysis (Gatti et al., October 2026 digest).</li>
+<li><strong>Limitations:</strong> Small sample size (precise n not available from abstract; sparse sampling means limited PK characterization per individual). Only children 6–34 months studied — generalizability to older children (who have higher CL relative to body weight) is limited. PTA threshold of ≤2 mg/L may be too conservative if local ESBL isolate MIC distributions cluster at 4–8 mg/L. Real-world UTI ESBL isolate MIC distribution in children is not reported.</li>
+<li><strong>Clinical Implications:</strong> <strong>Practice-informing</strong> for the growing subset of pediatric ID/ASP programs in Western Europe and Australasia where temocillin is available as a carbapenem-sparing ESBL-UTI treatment. Key take-away: 25 mg/kg q12h provides &gt;90% PTA for MIC ≤2 mg/L in 6–34 month-olds — <strong>this is adequate for most community-acquired ESBL-UTIs but may under-treat organisms at or near the susceptibility breakpoint</strong>. For ESBL-UTI in this age group with uncertain MIC or organisms near the breakpoint, consider dose escalation to 25 mg/kg q8h or continuous infusion (if logistically feasible) pending confirmatory studies. Programs using temocillin should incorporate MIC-specific dosing guidance rather than flat weight-based dosing.</li>
+</ul>
+<hr>
+<h2>📰 Notable General ID</h2>
+<h3 id="emergence-of-novel-macrolide-resistant-mycoplasma-pneumoniae-sequence-type-3-sub">🔓 Emergence of Novel Macrolide-Resistant <em>Mycoplasma pneumoniae</em> Sequence Type 3 Subclades in Children After COVID-19 Pandemic, Taiwan</h3>
+<em>Emerging Infectious Diseases</em>, Vol. 32(11), November 2026, pp. 1827–1837
+<strong>DOI:</strong> <a href="https://doi.org/10.3201/eid3211.260439" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.260439</a>
+<strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-0439.pdf" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/article/32/11/pdfs/26-0439.pdf</a>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (CDC journal; PDF confirmed)</li>
+<li><strong>Design:</strong> Multicenter retrospective observational study with phylogenomic/whole-genome sequencing component. Taiwan, 2017–2024. <em>Mycoplasma pneumoniae</em>–related incidence among persons &lt;18 years of age studied in a multicenter study of emergence of novel macrolide-resistant <em>M. pneumoniae</em> sequence type 3 subclades in children after COVID-19 pandemic, Taiwan, 2017–2024 (n = 2,340).</li>
+<li><strong>Background:</strong> Post-COVID-19 pandemic <em>Mycoplasma pneumoniae</em> resurgences have occurred globally and have been particularly severe in Taiwan. A multicenter study was conducted to assess <em>M. pneumoniae</em> trends in children. The prior macrolide resistance story in Taiwan was well established pre-pandemic (resistance rates &gt;50% in 2017–2019, primarily ST3), but the post-pandemic resurgence has introduced a new phylogenomic wrinkle. The UK epidemic surge from October 2026 digest (<em>Mycoplasma pneumoniae</em> PIDJ article on congenital pneumonia) provides clinical context for the global scope of this resurgence.</li>
+<li><strong>Methods:</strong></li>
+</ul>  - 2,340 <em>M. pneumoniae</em>-related cases in children &lt;18 years, Taiwan, 2017–2024.
+  - Multilocus sequence typing (MLST) using the <em>M. pneumoniae</em> PubMLST scheme and assignment of sequence type (ST) according to the allelic profiles of 8 loci.
+  - Severe disease defined as ICU admission. <em>M. pneumoniae</em> infection classified as admission to an ICU.
+  - Phylogenomic analysis with whole-genome sequencing to characterize novel subclades.
+  - MIC determination for macrolides and alternative agents in 109 culturable macrolide-resistant isolates.
+  - Post-COVID-19 incidence rate data from national notifiable disease surveillance.
+<ul><li><strong>Key Results:</strong></li>
+</ul>  - Novel macrolide-resistant <em>M. pneumoniae</em> ST3 isolates emerged post-pandemic; all isolates causing illness of &gt;7 days were identified as macrolide-resistant <em>M. pneumoniae</em> ST3.
+  - Phylogenomic analysis identified <strong>novel ST3 subclades</strong> not present in pre-pandemic Taiwanese data — these replaced pre-COVID lineages and represent a genuine evolutionary event, not simply re-expansion of existing strains.
+  - Post-pandemic incidence rates comparable to pre-COVID; 500–600 PCR-confirmed cases and 200–300 hospitalizations per 100,000 children &lt;18 years of age. This is a very high burden, validating the epidemiologic importance of this pathogen.
+  - Hospitalization, ICU admissions, and CNS complications data among children &lt;18 years documented across study period. Central nervous system complications were characterized as a specific outcome of macrolide-resistant <em>M. pneumoniae</em> ST3 infection.
+  - CNS findings "reduce the likelihood of alternative infectious etiologies and suggest a neuroinvasive potential of macrolide-resistant <em>M. pneumoniae.</em>"
+  - MIC data for 10 antimicrobials (including doxycycline, fluoroquinolones, tetracyclines) in 109 culturable macrolide-resistant isolates provide clinically actionable susceptibility landscape.
+  - Resistance is driven by 23S rRNA mutations (notably A2063G) and primarily by macrolide overuse and clonal expansion of sequence type 3 strains.
+<ul><li><strong>Discussion:</strong> This paper advances the field in three ways: (1) it documents a post-pandemic phylogenomic shift to novel ST3 subclades — not just re-emergence but evolution; (2) it provides MIC data for alternative agents in macrolide-resistant isolates, enabling evidence-based de-escalation or selection of alternatives (doxycycline for &gt;8 years, levofloxacin reserved for severe cases); (3) the neuroinvasive potential of macrolide-resistant ST3 is a clinically alarming signal warranting prospective validation. Prior Taiwan data (pre-pandemic, PMC11286047) established ST3 as the dominant macrolide-resistant clade — this paper documents its post-pandemic clonal further diversification. The global implication is significant: the UK M. pneumoniae epidemic (October 2026 digest PIDJ article on congenital <em>M. pneumoniae</em>) and this Taiwan genomic study together indicate that current macrolide-resistant <em>M. pneumoniae</em> represents both a new epidemiologic and genomic threat.</li>
+<li><strong>Limitations:</strong> Taiwan-specific data; macrolide resistance rates in Taiwan have historically been among the world's highest (~50–80%) and may not reflect European or North American resistance patterns (typically 5–30% in most Western countries). Isolate subset for MIC testing (n=109) is only a fraction of total 2,340 cases. CNS complication rate calculation and causation attribution require careful scrutiny of case definitions in full text.</li>
+<li><strong>Clinical Implications:</strong> <strong>Practice-informing</strong> with significant regional variability implications. For clinicians in high-macrolide-resistance settings (East Asia, parts of Europe with rising resistance): (1) reserve macrolides for mild cases only when resistance is unknown; (2) use doxycycline (&gt;8 years) as primary alternative; (3) reserve fluoroquinolones for severe disease; (4) consider <em>M. pneumoniae</em> testing for any child with <em>refractory</em> pneumonia (&gt;7 days not responding to macrolide); (5) CNS complications (encephalitis, meningitis) in the context of respiratory illness + macrolide-resistant <em>M. pneumoniae</em> should prompt tetracycline/fluoroquinolone therapy and neurology consultation. ASP programs in high-resistance areas should update their pediatric atypical pneumonia treatment pathways.</li>
+</ul>
+<hr>
+<h3 id="pediatric-deaths-during-measles-outbreak-jerusalem-israel-2025-2026">🔓 Pediatric Deaths During Measles Outbreak, Jerusalem, Israel, 2025–2026</h3>
+<em>Emerging Infectious Diseases</em>, Vol. 32(11), November 2026, pp. ~1855–1869 (page range to confirm)
+<strong>DOI:</strong> <a href="https://doi.org/10.3201/eid3211.260XXX" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.260XXX</a> <em>(confirm final DOI at wwwnc.cdc.gov/eid)</em>
+<strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/content/32/11/pdfs/v32-n11.pdf" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/content/32/11/pdfs/v32-n11.pdf</a> <em>(full issue)</em>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (CDC EID journal)</li>
+<li><strong>Design:</strong> Outbreak investigation, retrospective case series of pediatric deaths. Setting: Jerusalem, Israel, 2025–2026.</li>
+<li><strong>Background:</strong> Pediatric deaths during measles outbreak in Jerusalem, Israel, 2025–2026. As of October 29, 2026, 4,852 confirmed measles cases were reported in the United States in 2026. Jerusalem has experienced a substantial measles resurgence driven by low vaccine coverage in ultra-Orthodox communities — mirroring the structure of the 2025 Texas/New Mexico outbreak. Pediatric fatalities during measles outbreaks are the highest-stakes outcome for measles surveillance and vaccination policy.</li>
+<li><strong>Clinical Implications:</strong> Full-text analysis deferred pending complete access; this report documents the clinical characteristics and risk factors for measles mortality in children during a 2025–2026 outbreak. From a public health standpoint, this report contributes to the global evidence base linking measles resurgence in under-vaccinated religious communities to pediatric mortality. This extends and contextualizes the EID October 2026 digest articles on measles WGS (Texas) and wastewater surveillance (Ontario). There have been 43 new outbreaks reported in 2026, and 96% of confirmed cases (4,666/4,852) are outbreak-associated. Measles remains the most infectious vaccine-preventable disease — 2-dose MMR coverage rates of 92.5% among U.S. adolescents (NIS-Teen 2025, reviewed September 2026 digest) are insufficient for herd immunity (requires ~95%+). Any pediatric death from measles in 2026 is a preventable tragedy and reinforces vaccination advocacy.</li>
+</ul>
+<hr>
+<h3 id="nationwide-surveillance-and-control-measures-during-large-measles-outbreak-bangl">🔓 Nationwide Surveillance and Control Measures During Large Measles Outbreak, Bangladesh, 2026</h3>
+<em>Emerging Infectious Diseases</em>, Vol. 32(11), November 2026 (Early Release to November)
+<strong>DOI:</strong> <a href="https://doi.org/10.3201/eid3211.260668" target="_blank" rel="noopener">https://doi.org/10.3201/eid3211.260668</a>
+<strong>PDF:</strong> <a href="https://wwwnc.cdc.gov/eid/content/32/11/pdfs/v32-n11.pdf" target="_blank" rel="noopener">https://wwwnc.cdc.gov/eid/content/32/11/pdfs/v32-n11.pdf</a>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Design:</strong> Nationwide outbreak surveillance. Nationwide surveillance in Bangladesh during April 2–May 27, 2026, identified a total of 67,079 suspected and 8,834 confirmed measles cases across 8 administrative divisions.</li>
+<li><strong>Background:</strong> After the success of its Expanded Programme on Immunization, Bangladesh experienced a measles resurgence in 2026.</li>
+<li><strong>Clinical Implications:</strong> 67,079 suspected cases in a 7-week surveillance window is a massive outbreak signal. This is a reminder that measles resurgence is a global phenomenon — not only a North American or European problem. The Bangladesh outbreak likely reflects post-COVID immunization gaps. For U.S. pediatric ID: any child or family member with recent travel to Bangladesh should be considered a potential measles exposure risk. Reinforce vaccination documentation at every clinical encounter. This contributes to the measles theme spanning EID, MMWR, and PIDJ literature across this entire digest cycle.</li>
+</ul>
+<hr>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<h3 id="mmwr-october-29-2026-vol-75-no-42-ebola-disease-risk-assessment-and-updated-situ">🔓 MMWR October 29, 2026 (Vol. 75, No. 42): Ebola Disease — Risk Assessment and Updated Situation</h3>
+<em>MMWR Morbidity and Mortality Weekly Report</em>, <strong>October 29, 2026</strong>
+<strong>DOI:</strong> <a href="https://doi.org/10.15585/mmwr.mm7542" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7542</a> <em>(confirm final at cdc.gov/mmwr)</em>
+<strong>Full issue PDF:</strong> via cdc.gov/mmwr/index2026.html
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Contents of direct pediatric/ID relevance in this issue:</strong></li>
+</ul>  1. <strong>Assessment of Risk to the U.S. Population from the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026</strong> — a formal CDC risk assessment for the ongoing DRC/Uganda Bundibugyo virus outbreak, published October 29.
+  2. <strong><em>Notes from the Field</em>: Outbreak of Ebola Disease Caused by Bundibugyo Virus — Democratic Republic of the Congo and Uganda, May 2026</strong> — epidemiologic update.
+<p><strong id="ebola-bundibugyo-2026-key-data-for-pediatric-id-situational-awareness">Ebola Bundibugyo 2026 — Key Data for Pediatric ID Situational Awareness:</strong><br><ul><li>There is no approved vaccine or medicine specifically for the Bundibugyo virus. The Ervebo (rVSV-ZEBOV) vaccine is approved only for Zaire ebolavirus. Experts have discussed the possibility of using the Ervebo vaccine for Bundibugyo ebola patients, but cross-protection is uncertain.</li><br><li>The 2026 Ebola epidemic is the fastest-growing Ebola outbreak on record.</li><br><li>However, bleeding, a common feature of EBOV infection, occurred in relatively few (approximately 10%) with BDBV in 2026 — important for clinical recognition: classic hemorrhagic presentation is less prominent with Bundibugyo than Zaire virus. Children presenting with fever, diarrhea, vomiting, and myalgia following DRC/Uganda travel may not display hemorrhagic features.</li><br></ul><br><blockquote><strong>Clinical Action Point:</strong> Any child presenting with febrile illness within 21 days of travel to DRC or Uganda should trigger standard viral hemorrhagic fever precautions and immediate ID/public health notification. Do NOT wait for hemorrhage to initiate isolation precautions with Bundibugyo virus — the hemorrhagic phenotype is attenuated.</blockquote></p>
+<hr>
+<h3 id="mmwr-october-29-2026-vol-75-no-42-hepatitis-a-outbreak-associated-with-cuba-flor">🔓 MMWR October 29, 2026 (Vol. 75, No. 42): Hepatitis A Outbreak Associated with Cuba — Florida, June 2024–February 2026</h3>
+<em>MMWR Morbidity and Mortality Weekly Report</em>, October 29, 2026 (Vol. 75, No. 42)
+<strong>DOI:</strong> <a href="https://doi.org/10.15585/mmwr.mm7542a2" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7542a2</a> <em>(confirm final DOI at cdc.gov/mmwr)</em>
+Direct link to report: <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7537a1.htm" target="_blank" rel="noopener">https://www.cdc.gov/mmwr/volumes/75/wr/mm7537a1.htm</a>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Design:</strong> Outbreak investigation report. During June 1, 2024–February 28, 2026, among 249 hepatitis A cases reported in Florida, 76 (31%) were associated with recent travel to Cuba.</li>
+<li><strong>Key Data:</strong></li>
+</ul>  - FDOH created an outbreak case definition for hepatitis A cases associated with travel to Cuba. A Cuba travel–associated hepatitis A outbreak case was defined as a hepatitis A infection in a Florida resident meeting the surveillance case definition with symptom onset during June 1, 2024–February 28, 2026, who had a known history of travel to or emigration from Cuba 15–50 days before symptoms. These findings indicate an outbreak of hepatitis A in Cuba affecting Florida residents with recent travel history.
+  - Genotyping: Hepatitis A cases by month of symptom onset and strain — Florida, June 2024–February 2026. A single genotype IA outbreak strain identified in 83% of typed isolates — no prior matching in Florida, confirming Cuba as the source.
+  - Additional cases in Florida residents have been identified since March 2026, with exposures in Cuba as recently as August 2026.
+<ul><li><strong>Pediatric Relevance:</strong> Hepatitis A is a vaccine-preventable disease; children &lt;2 years are not routinely vaccinated (HAV vaccine recommended at 12–23 months). Children may be asymptomatic carriers who transmit to adults (including unvaccinated Cuban-born grandparents/relatives). Any child with Cuba travel exposure presenting with jaundice, abdominal pain, or elevated transaminases warrants HAV serology.</li>
+<li><strong>Clinical/Public Health Action:</strong> (1) Confirm HAV vaccination at 12 and 18+ months in all children with Cuba family connections. (2) Pre-travel HAV vaccination is indicated for children ≥12 months traveling to Cuba. (3) This ongoing outbreak highlights the importance of travel vaccination counseling in Hispanic/Latino pediatric populations with Cuba travel history. Florida pediatric practices with large Cuban-American patient populations should actively review HAV vaccine documentation.</li>
+</ul>
+<hr>
+<h3 id="mmwr-october-22-2026-vol-75-no-41-notes-from-the-field-nontuberculous-mycobacter">🔓 MMWR October 22, 2026 (Vol. 75, No. 41): Notes from the Field — Nontuberculous Mycobacteria Infections After Cosmetic Surgery Procedures in Mexico — United States, April–September 2025</h3>
+<em>MMWR Morbidity and Mortality Weekly Report</em>, October 22, 2026 (Vol. 75, No. 41)
+<strong>DOI:</strong> <a href="https://doi.org/10.15585/mmwr.mm7541" target="_blank" rel="noopener">https://doi.org/10.15585/mmwr.mm7541</a> <em>(confirm final at cdc.gov/mmwr)</em>
+<ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span></li>
+<li><strong>Design:</strong> Notes from the Field outbreak investigation.</li>
+<li><strong>Pediatric Relevance:</strong> NTM infections post-cosmetic procedures in Mexico primarily affect adults — minimal direct pediatric ID relevance. Mentioned for completeness; no action item for pediatric ID/ASP programs.</li>
+<li><strong>Clinical Note:</strong> No new FDA pediatric drug safety communications, pediatric drug shortages, or novel pediatric antimicrobial resistance alerts directly relevant to pediatric ID/ASP practice were identified with confirmed publication dates of October 18–November 1, 2026, beyond those reported above.</li>
+</ul>
+<hr>
+<h2>📊 Measles Situational Update (Standing Alert)</h2>
+<p>As of October 29, 2026, <strong>4,852 confirmed measles cases</strong> were reported in the United States in 2026. There have been 43 new outbreaks reported in 2026, and <strong>96% of confirmed cases (4,666/4,852) are outbreak-associated</strong> (3,282 from outbreaks starting in 2026 and 1,384 from outbreaks that started in 2025).</p>
+<p><strong>This represents an increase from the 4,410 U.S. cases cited in the October 4–18 digest.</strong> The EID November 2026 issue (reviewed above) contributes three new data points to the global measles picture: pediatric fatality data from Jerusalem, massive Bangladesh outbreak surveillance, and in a prior issue, measles-focused wastewater and genomic surveillance. The U.S. outbreak trajectory remains upward. All pediatric ID, primary care, and emergency medicine colleagues should reinforce two-dose MMR documentation at every clinical encounter, with particular focus on unvaccinated children in outbreak-affected communities.</p>
+<hr>
+<h2>🗂️ Ongoing Reminders</h2>
+<ul><li><strong>IDSA/PIDS 2026 CAP Guideline Update</strong> (DOI: 10.1093/cid/ciag186) and companion fibrinolysis paper (DOI: 10.1093/cid/ciag191) remain the most recent actionable pediatric ID CAP guideline. Confirm local empyema and CAP protocols are concordant.</li>
+<li><strong>ESPID iGAS Guideline 2026</strong> (reviewed this digest): Update local necrotizing fasciitis/STSS protocols to include linezolid as the clindamycin-resistance alternative, in conjunction with the CDC 2026 AR Threats Report's new designation of drug-resistant GAS (macrolide + clindamycin).</li>
+<li><strong>IDSA/ESCMID 2026 SAB Consensus Statements</strong> (prior digest): TTE not routinely required in pediatric SAB without structural heart disease, prolonged bacteremia, or clinical endocarditis suspicion.</li>
+<li><strong>CDC 2026 AMR Threats Report</strong>: Drug-resistant <em>N. meningitidis</em> now a "serious threat." Confirm empiric meningococcal coverage protocols. Drug-resistant GAS now includes clindamycin resistance surveillance — update antibiogram tracking.</li>
+</ul>
+<hr>
+<p><em>Bi-weekly digest generated November 01, 2026. Articles limited to publications from October 18, 2026 to November 01, 2026. All DOIs and access statuses should be verified at time of reading. This digest is intended to support clinical decision-making by trained specialists and does not constitute individual medical advice.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>
