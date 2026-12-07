@@ -110,7 +110,9 @@ def find_articles(lines: list[str]) -> list[Article]:
         if not m:
             continue
         title = clean_title(m.group('h') or m.group('b'))
-        if len(title) < 20 or NOT_TITLE.match(title):
+        # field labels ("**Clinical Implications:**") are short or end with a colon; a real title such as
+        # "Clinical Outcomes and Associated Factors of ..." starts with the same word but is neither
+        if len(title) < 20 or (NOT_TITLE.match(title) and (title.endswith(':') or len(title.split()) <= 4)):
             continue
         if not any('http' in x or DOI_RE.search(x) for x in lines[i:i + 5]):
             continue

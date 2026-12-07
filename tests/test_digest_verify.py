@@ -65,6 +65,20 @@ def fake_fetch(url):
     return None
 
 
+def test_title_starting_with_a_label_word_is_still_an_article():
+    # 2026-12-07: "Clinical Outcomes ..." was skipped as a field label, so its block merged into the
+    # previous article and got that article's PDF link
+    text = ("**🔓 Infection and Mortality Among Children With Cancer in Latin America**\n"
+            "*OFID*, November 13, 2026 | [DOI](https://doi.org/10.1093/ofid/ofag742)\n"
+            "**PDF:** https://example.org/a.pdf\n- **Design:** x\n\n"
+            "**🔓 Clinical Outcomes and Associated Factors of Parainfluenza Virus Infection**\n"
+            "*OFID*, November 21, 2026 | [DOI](https://doi.org/10.1093/ofid/ofag777)\n"
+            "**PDF:** https://example.org/b.pdf\n- **Clinical Implications:** y\n"
+            "**Clinical Implications for practice:**\nhttps://example.org/not-an-article\n")
+    arts = dv.find_articles(text.splitlines())
+    assert [a.doi_given for a in arts] == ["10.1093/ofid/ofag742", "10.1093/ofid/ofag777"]
+
+
 def test_finds_three_articles_and_stops_at_sections():
     arts = dv.find_articles(DIGEST.splitlines())
     assert [a.title[:20] for a in arts] == [NEO[:20], KAWASAKI[:20], GNBSI[:20]]

@@ -18,7 +18,6 @@ Improvements in v3.0:
 - Cost controls and error handling
 """
 
-import anthropic
 import json
 import os
 import re
@@ -30,8 +29,23 @@ from urllib.parse import urlparse
 
 from digest_verify import verify_digest
 
-# Initialize the Anthropic client
-client = anthropic.Anthropic()
+try:
+    import anthropic
+except ImportError:  # generate_digest_local.py (the local-model pipeline) imports this module without the SDK
+    anthropic = None
+
+
+class _LazyClient:
+    """Create the Anthropic client on first use, so importing this module needs neither the SDK nor an API key."""
+    _client = None
+
+    def __getattr__(self, name):
+        if _LazyClient._client is None:
+            _LazyClient._client = anthropic.Anthropic()
+        return getattr(_LazyClient._client, name)
+
+
+client = _LazyClient()
 
 # Calculate date range for this bi-weekly digest (14 days)
 today = datetime.now()

@@ -1,9 +1,11 @@
 name: Bi-Weekly Literature Digest
 
 on:
-  schedule:
-    # Runs every Sunday at 6 AM UTC, but workflow skips alternate weeks
-    - cron: '0 6 * * 0'
+  # The scheduled digest now runs on a local model (scripts/generate_digest_local.py: PubMed search,
+  # PubMed Central full text, local-model reviews, same output files). This Claude + web-search
+  # workflow is kept as a manual fallback only; re-add the schedule below to switch back.
+  # schedule:
+  #   - cron: '0 6 * * 0'   # every Sunday 06:00 UTC; the job skips alternate weeks
   workflow_dispatch:
     inputs:
       force_run:
