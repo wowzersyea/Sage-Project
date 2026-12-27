@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Monitor | Sage Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #1a1f1a;
+            --sage-100: #252b25;
+            --sage-200: #333b33;
+            --sage-300: #4a5a4b;
+            --sage-400: #6a806c;
+            --sage-500: #7fa882;
+            --sage-600: #8fbf92;
+            --sage-700: #a8d4ab;
+            --sage-800: #c5e5c7;
+            --sage-900: #e8f5e9;
+
+            --warm-50: #111411;
+            --warm-100: #1a1f1a;
+
+            --accent-lavender: #b8a5d4;
+            --accent-lavender-light: rgba(184, 165, 212, 0.15);
+
+            --text-primary: #e0e8e0;
+            --text-secondary: #9bb09d;
+            --text-muted: #6a806c;
+
+            --surface: #181c18;
+            --surface-raised: #1e231e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--warm-50);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(184, 165, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(127, 168, 130, 0.04) 0%, transparent 50%),
+                var(--warm-50);
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(17, 20, 17, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--sage-100);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--sage-600);
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-700);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-lavender-light);
+            color: var(--accent-lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tool-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .digest-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digest-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .digest-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .digest-content {
+            background: var(--surface-raised);
+            border: 1px solid var(--sage-100);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .digest-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--sage-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .digest-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .digest-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .digest-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sage-600);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .digest-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .digest-content ul, .digest-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .digest-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .digest-content a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .digest-content a:hover {
+            text-decoration: underline;
+        }
+
+        .digest-content strong {
+            color: var(--sage-700);
+        }
+        
+        .digest-content em {
+            color: var(--text-secondary);
+        }
+
+        .digest-content blockquote {
+            border-left: 3px solid var(--accent-lavender);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .digest-content hr {
+            border: none;
+            border-top: 1px solid var(--sage-100);
+            margin: 2rem 0;
+        }
+
+        .paywall-notice {
+            color: #ef5350;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(239, 83, 80, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .open-access-badge {
+            color: #66bb6a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(102, 187, 106, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .scan-summary { background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .scan-summary .stat { display: flex; align-items: center; gap: 6px; }
+        .scan-summary .stat strong { color: var(--sage-700); }
+        .scan-summary svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .scan-summary .journals-toggle { color: var(--accent-lavender); cursor: pointer; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; background: none; border: none; font: inherit; padding: 0; }
+        .scan-summary .journals-toggle:hover { color: var(--sage-700); }
+        .journals-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease, margin 0.35s ease; background: var(--surface-raised); border: 1px solid var(--sage-100); border-radius: var(--radius-md); margin-bottom: 0; padding: 0 1.5rem; }
+        .journals-panel.open { max-height: 800px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+        .journals-panel h3 { font-size: 0.95rem; font-weight: 600; color: var(--sage-700); margin-bottom: 0.75rem; }
+        .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+        .journal-chip { display: flex; align-items: center; gap: 8px; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; font-size: 0.85rem; }
+        .journal-chip .abbr { font-weight: 600; color: var(--accent-lavender); font-size: 0.75rem; min-width: 48px; }
+        .suggest-box { border-top: 1px solid var(--sage-100); padding-top: 1rem; margin-top: 0.5rem; }
+        .suggest-box label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .suggest-row { display: flex; gap: 0.5rem; }
+        .suggest-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--sage-200); border-radius: 6px; font: inherit; font-size: 0.85rem; outline: none; background: var(--surface); color: var(--text-primary); }
+        .suggest-row input:focus { border-color: var(--accent-lavender); }
+        .suggest-row button { padding: 0.5rem 1rem; background: var(--sage-600); color: white; border: none; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .suggest-row button:hover { background: var(--sage-700); }
+        .suggest-results { margin-top: 0.5rem; font-size: 0.85rem; }
+        .suggest-results .result-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: var(--sage-50); border: 1px solid var(--sage-100); border-radius: 6px; margin-bottom: 0.35rem; }
+        .suggest-results .result-item .add-btn { background: var(--accent-lavender); color: white; border: none; border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+        .suggest-status { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: none; }
+        .suggest-status.success { display: block; background: rgba(102, 187, 106, 0.12); color: #66bb6a; }
+        .suggest-status.error { display: block; background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+        .archive-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        .archive-link a {
+            color: var(--accent-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .archive-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-100);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            .digest-content {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .digest-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sage</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="tool-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Literature Monitor
+            </div>
+            <h1>Bi-Weekly Literature Digest</h1>
+            <p>Pediatric ID &amp; Antimicrobial Stewardship</p>
+            <div class="digest-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    December 13 - December 27, 2026
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Generated December 27, 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="scan-summary">
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <strong>14-day window</strong> December 13 - December 27, 2026
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <button class="journals-toggle" onclick="toggleJournals()"><strong>20 journals</strong> scanned</button>
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <strong>18 articles</strong> reviewed
+            </span>
+            <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <strong>11 open access</strong> &middot; 42 paywalled
+            </span>
+        </div>
+
+        <div class="journals-panel" id="journalsPanel">
+            <h3>Journals Searched</h3>
+            <div class="journal-grid">
+                <div class="journal-chip"><span class="abbr">PIDJ</span> Pediatric Infectious Disease Journal</div>
+                <div class="journal-chip"><span class="abbr">JPIDS</span> J. Pediatric Infectious Diseases Society</div>
+                <div class="journal-chip"><span class="abbr">CID</span> Clinical Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">Pediatrics</span> Pediatrics (ID-relevant)</div>
+                <div class="journal-chip"><span class="abbr">JAMA Peds</span> JAMA Pediatrics</div>
+                <div class="journal-chip"><span class="abbr">AAC</span> Antimicrobial Agents &amp; Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC</span> Journal of Antimicrobial Chemotherapy</div>
+                <div class="journal-chip"><span class="abbr">JAC-AMR</span> JAC-Antimicrobial Resistance</div>
+                <div class="journal-chip"><span class="abbr">IJAA</span> International Journal of Antimicrobial Agents</div>
+                <div class="journal-chip"><span class="abbr">CMI</span> Clinical Microbiology and Infection</div>
+                <div class="journal-chip"><span class="abbr">Clin PK</span> Clinical Pharmacokinetics</div>
+                <div class="journal-chip"><span class="abbr">TDM</span> Therapeutic Drug Monitoring</div>
+                <div class="journal-chip"><span class="abbr">Pharmacotherapy</span> Pharmacotherapy</div>
+                <div class="journal-chip"><span class="abbr">Pediatric Drugs</span> Pediatric Drugs</div>
+                <div class="journal-chip"><span class="abbr">ASHE</span> Antimicrobial Stewardship &amp; Healthcare Epidemiology</div>
+                <div class="journal-chip"><span class="abbr">OFID</span> Open Forum Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">NEJM</span> New England Journal of Medicine</div>
+                <div class="journal-chip"><span class="abbr">JAMA</span> JAMA</div>
+                <div class="journal-chip"><span class="abbr">Lancet ID</span> Lancet Infectious Diseases</div>
+                <div class="journal-chip"><span class="abbr">MMWR</span> CDC Morbidity &amp; Mortality Weekly</div>
+            </div>
+            <div class="suggest-box">
+                <label>Suggest a journal to add to the scan list</label>
+                <div class="suggest-row">
+                    <input type="text" id="journalSearch" placeholder="Search PubMed journals..." oninput="searchJournals(this.value)">
+                    <button id="searchBtn" onclick="searchJournals(document.getElementById('journalSearch').value)">Search</button>
+                </div>
+                <div class="suggest-results" id="suggestResults"></div>
+                <div class="suggest-status" id="suggestStatus"></div>
+            </div>
+        </div>
+
+        <div class="digest-content" id="digestContent">
+            <h1>📚 Literature Digest: December 13 - December 27, 2026</h1>
+<p><em>Bi-weekly digest generated December 27, 2026. Articles limited to publications added to PubMed from December 13, 2026 to December 27, 2026.</em></p>
+<h2>🔎 This Fortnight in Brief</h2>
+<ul><li><strong>ESCMID MDR Gram-negative living systematic review protocol</strong>: no recommendations yet — 2022 guidance stands; duration questions restricted to RCTs; living updates begin January 2027.</li>
+<li><strong>SMAART (JAC)</strong>: EMR-embedded pediatric delabeling across 286 admissions; 82% classified low-risk; NPV 100% in 147 challenges; restricted-agent use 5% delabelled vs 23% labelled (P&lt;0.001); LOS unchanged.</li>
+<li><strong>GAS pharyngitis duration meta-analysis</strong>: 45 RCTs, 22,636 children; 5 days likely similar to 10 (cure 14 fewer per 1,000, 95% CI 27 fewer to 2 fewer; moderate certainty); 3-day azithromycin data low certainty.</li>
+<li><strong>RESPOND (JAMA Pediatrics)</strong>: 386 randomized children; vitamin C plus hydrocortisone and hydrocortisone alone did not shorten vasoinotrope-free time; hypernatremia 18.8% vs 9.0% and 6.6%.</li>
+<li><strong>Serratia susceptibility reporting change</strong>: 166 patients; median AmpC-stable beta-lactam DOT 8.0→5.0 (P&lt;.001) with total DOT unchanged; no resistance emergence in 26 reassessed patients.</li>
+<li><strong>Vancomycin AUC vs trough (PIDJ)</strong>: 146 children, 12 AKI; AUCmax ≥650.2 mg·h/L independently predicted AKI (26.1% vs 4.9%, P&lt;0.01); Troughmax did not.</li>
+<li><strong>Tedizolid phosphate (PIDJ)</strong>: phase 1 in 47 infants &lt;2 years; oral bioavailability 95.2%, IV/oral exposures comparable; adverse events 8/47 (17.0%).</li>
+</ul>
+<hr>
+<h2>🚨 Practice-Changing / Action Required</h2>
+<p>No practice-changing publications identified this period.</p>
+<h2>📋 Guideline Updates</h2>
+<p><strong id="european-society-of-clinical-microbiology-and-infectious-diseases-escmid-guideli">🔓 European Society of Clinical Microbiology and Infectious Diseases (ESCMID) guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacteria-a protocol for a living systematic review</strong><br><em>Antimicrobial Stewardship &amp; Healthcare Epidemiology</em>, November 25, 2026 | <a href="https://doi.org/10.1017/ash.2026.10916" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43195205/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8858A6023B1A4F5198EA520BFE175783/S2732494X26109164a.pdf/div-class-title-european-society-of-clinical-microbiology-and-infectious-diseases-escmid-guidelines-for-the-treatment-of-infections-caused-by-multidrug-resistant-gram-negative-bacteria-a-protocol-for-a-living-systematic-review-div.pdf" target="_blank" rel="noopener">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8858A6023B1A4F5198EA520BFE175783/S2732494X26109164a.pdf/div-class-title-european-society-of-clinical-microbiology-and-infectious-diseases-escmid-guidelines-for-the-treatment-of-infections-caused-by-multidrug-resistant-gram-negative-bacteria-a-protocol-for-a-living-systematic-review-div.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Protocol for a living systematic review conducted under the ESCMID guideline development framework (registered in PROSPERO, CRD420251232131; reported per PRISMA). No patient sample; the review will include adults and children. Evidence base spans studies from community, hospital, long-term care, and critical care settings; search is global with no language restriction. Searches are ongoing, with yearly updates beginning January 2027.</li><br></ul><br><ul><li><strong>Background:</strong> ESCMID published guidelines on treatment of MDR-GNB infections in 2022, but the therapeutic landscape has moved fast: six antibiotics have since been approved by FDA and/or EMA (cefepime-enmetazobactam, gepotidacin, sulopenem-etzadroxil/probenecid for 3GCephRE; sulbactam-durlobactam, aztreonam-avibactam, cefepime-zidebactam for carbapenem-resistant GNB), with cefepime-taniborbactam, cefepime-nacubactam and aztreonam-nacubactam in phase 3 or regulatory review. Pivotal registration trials rarely address bedside questions, duration data derive from heterogeneous populations (e.g. the BALANCE trial, &gt;3,500 patients, 7 vs 14 days for BSI), and clinicians are reluctant to extrapolate them to resistant organisms in ICU patients with altered pharmacokinetics.</li><br></ul><br><ul><li><strong>Methods:</strong> <strong>PICO-S framework.</strong> <em>Inclusion:</em> RCTs and observational studies of systemic targeted therapy (monotherapy or combination) given after identification/susceptibility, in 3GCephRE, CRE, carbapenem-resistant/nonsusceptible/DTR <em>P. aeruginosa</em>, <em>S. maltophilia</em>, and CRAB; syndromes = BSI (any source), HAP, VAP, intra-abdominal, SSTI, complicated and uncomplicated UTI; AmpC studies only if &gt;80% of included pathogens are 3GCephRE; new agents only after phase 2/3 RCT publication. Duration comparisons restricted to RCTs because of confounding and immortal time bias. <em>Exclusion:</em> undefined "any monotherapy vs any combination," &gt;25% antibiotic contamination in any arm, therapy &lt;48 h (except uncomplicated UTI), cohorts without comparator, nontraditional antimicrobials (phages, monoclonal antibodies), and inhaled/intrathecal/intraventricular routes. <em>Endpoints:</em> primary all-cause mortality (preferably 28–30 days for BSI/HAP/VAP; closest fixed time point ≤90 days or in-hospital mortality otherwise; attributable mortality excluded) or clinical failure with ≥1 objective component; secondary microbiological failure, resistance emergence/new MDR-GNB colonization, relapse/reinfection within 90 days, length of stay among survivors, and adverse events including nephrotoxicity, hepatotoxicity, <em>C. difficile</em>. <em>Analysis:</em> random-effects meta-analysis stratified by study design when ≥2 studies share a comparison; only adjusted estimates pooled from observational studies using multivariable regression, propensity scores, instrumental variables, or target trial emulation; mandatory confounders include age, comorbidity burden, syndrome-specific severity, appropriate empirical therapy and source control (Table 2); subgroups by source, ICU/non-ICU, resistance mechanism; GRADE for certainty. <em>Risk of bias:</em> ROB-2 (RCTs), tailored ROBINS-I V2 reinstating the "deviation from intended interventions" domain and addressing immortal time bias; overall rating = lowest domain score. Duplicated extraction/screening in Rayyan with consensus resolution.</li><br></ul><br><ul><li><strong>PICO Questions &amp; Recommendations:</strong></li><br></ul>  <strong>Q1:</strong> What is the optimal targeted antibiotic monotherapy for defined MDR-GNB infections? <strong>Recommendation:</strong> not yet issued (protocol only). <strong>Strength/Quality:</strong> not reported. <strong>Supporting data:</strong> not reported.<br>  <strong>Q2:</strong> Is monotherapy superior/equal to combination therapy? <strong>Recommendation:</strong> not yet issued. <strong>Strength/Quality:</strong> not reported. <strong>Supporting data:</strong> not reported.<br>  <strong>Q3:</strong> What is the optimal duration of therapy (shorter vs longer, same agent/strategy)? <strong>Recommendation:</strong> not yet issued. <strong>Strength/Quality:</strong> not reported. <strong>Supporting data:</strong> not reported.</p>
+<ul><li><strong>Discussion:</strong> The authors position this update against the 2022 ESCMID guidelines and argue that, outside registration trials, prospective RCT data on MDR-GNB remain limited and largely noninferiority designs in narrow populations, leaving much of practice based on low or very low certainty evidence. They explicitly challenge the dismissal of cohort studies, proposing explicit adjustment and immortal-time criteria to make observational data eligible. Their own screening found a substantial proportion of observational studies excluded for undefined combination regimens and absent mandatory adjustment variables (Supplementary Figure 1; counts not reported).</li>
+</ul>
+<ul><li><strong>Limitations:</strong> As a protocol, no efficacy estimates exist yet. Threats to the eventual conclusions are acknowledged by design: restriction of duration questions to RCTs limits generalizability to ICU populations; exclusion of inhaled/intrathecal agents and phages/monoclonals omits therapies used in some resistant infections; AI-assisted screening/extraction is not fully validated and requires monitoring and revalidation; pooling only adjusted estimates leaves unadjusted real-world data out; and living updates starting 2027 create a latency gap as new agents (e.g. phase 3 agents) reach approval. Conflicts of interest are disclosed for several panel-related authors.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> No treatment recommendations change yet — this is a blueprint. Stewardship programs should note that the 2022 ESCMID recommendations stand until updates issue, and should plan for annual refresh cycles covering drug selection, dosing, and duration. The observational-study criteria (defined regimens, mandatory adjustment for age, comorbidity, severity, empirical therapy appropriateness, source control) are actionable now for investigators and institutions building MDR-GNB outcome datasets intended for synthesis.</li>
+</ul>
+<h2>💊 Stewardship Highlights</h2>
+<p><strong id="smaart-an-emr-embedded-tool-to-identify-and-delabel-low-risk-beta-lactam-allergi">🔓 SMAART: an EMR-embedded tool to identify and delabel low-risk beta-lactam allergies in children</strong><br><em>Journal of Antimicrobial Chemotherapy</em>, December 3, 2026 | <a href="https://doi.org/10.1093/jac/dkag421" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43226099/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://academic.oup.com/jac/article-pdf/82/1/dkag421/75361485/dkag421.pdf" target="_blank" rel="noopener">https://academic.oup.com/jac/article-pdf/82/1/dkag421/75361485/dkag421.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Prospective observational implementation study (single centre), The Royal Children's Hospital, Melbourne, Australia — a quaternary paediatric drug-allergy referral centre; data collected November 2020 to November 2024 (tool deployed in stages: five general medical units, ~8000 admissions/year, from November 2020; surgery/orthopaedics/gastroenterology, ~8000 admissions/year, from February 2021). SMAART triggered in 331 admissions and was completed in 286 (86%): 55% male, median age 11.5 years (IQR 6 weeks–18 years), median LOS 3 days (IQR 1–5); units: general medical 127/286 (44%), orthopaedic 74/286 (26%), general surgical 63/286 (22%); 154/286 (54%) had no comorbidities.</li><br></ul><br><ul><li><strong>Background:</strong> β-lactam allergy labels are the commonest reported antibiotic allergy in children (parent-reported frequency up to 10%), are linked to higher inpatient costs ($1145–$4254 per patient in a cited systematic review), broader-spectrum prescribing and resistance, and up to 90% of labelled patients are not truly allergic. Before this work, identification and referral were the bottleneck: only 5% of children with β-lactam labels at the same institution were referred for formal allergy assessment, and only 17% of urgent referrals were seen on time. No EMR-embedded paediatric risk-stratification tool had previously been reported.</li><br></ul><br><ul><li><strong>Methods:</strong> Inclusion: children 0–18 years admitted to general medical, general surgical, orthopaedic and gastroenterology units with an allergy label to unspecified penicillin, penicillin V, amoxicillin, flucloxacillin, cefalexin or amoxicillin-clavulanic acid (units chosen for highest AAL prevalence). A best-practice advisory, completed by junior medical officers after a 15-minute EMR orientation, triggered only on weekday business hours and stratified patients as low-risk eligible for inpatient OCT, low-risk ineligible (recent antihistamine/steroid within 5 days, current rash, acute respiratory illness, or team/parent preference), or high risk. Low-risk patients underwent graded OCT (1/10th then full dose, 45 min apart) without preceding skin-prick testing, plus a 5-day antibiotic course; direct delabelling was permitted for type A reactions or documented tolerance. Antibiotic use captured as prescriptions before and up to 6 months after OCT (days of therapy not collected); restricted agents defined by the institutional AMS formulary. Statistics: SPSS v30, Fisher's exact for between-group prescribing, McNemar's (exact where discordant pairs were few) for within-patient pre/post prescribing, independent-samples t-test for LOS; reported per STROBE; consent waived (HREC/78875/RCHM-2022-331076). No multivariable adjustment for confounding was performed. Phone follow-up within 2 weeks of challenge.</li><br></ul><br><ul><li><strong>Key Findings:</strong> Low-risk classification was 236/286 (82%): 181/286 (63%) eligible for inpatient OCT, 55/286 (19%) low-risk but ineligible, 50/286 (18%) high risk. Among 147 patients with a definitive (gold-standard) OCT, sensitivity for low-risk was 100% (95% CI 79.6%–100%) and specificity 88.5% (82.7%–92.6%); NPV was 100% — no child classified low risk who challenged had an outcome suggestive of high-risk allergy (no p-values reported). Of 236 low-risk children, 215 (91%) were offered evaluation and 160/236 (68%) were delabelled (72 [45%] inpatient OCT, 73 [46%] outpatient OCT, 15 [9%] direct delabelling). Of 181 inpatient-eligible, 74/181 (41%) had an inpatient OCT and 72/74 were delabelled (93% negative on first pass); 65/74 (88%) completed the home course; 92/181 (51%) went to clinic, 71/92 (77%) attended, 38 delabelled, 33/71 no-show; 15/181 (8%) directly delabelled. One inpatient OCT was complicated by bronchospasm requiring oxygen and IM adrenaline, later delabelled after negative intradermal testing. Among 50 high-risk patients, 38/50 (76%) attended, 19/38 (50%) were delabelled after OCT, 6/16 positive intradermal tests, 10 (26%) unsuitable for rechallenge (AGEP n=3, serum sickness-like reaction n=6, hepatitis n=1). Prescribing: 211/286 (74%) received antibiotics at the index encounter, 45/211 (21%) restricted; of 74 inpatient-OCT patients, 25/74 (34%) were changed to a β-lactam, and 14/19 (74%) of those initially restricted moved to an unrestricted agent. Over 6 months, restricted use was 7/135 (5%) in delabelled vs 18/80 (23%) in labelled patients (P&lt;0.001; ~18 absolute percentage points), and β-lactam use 72/135 (53%) vs 16/80 (20%) (P&lt;0.001). LOS did not differ (median 4.5 vs 3.8 days; P=0.10).</li><br></ul><br><ul><li><strong>Discussion:</strong> The authors contrast their 91% evaluation rate with the 5% pre-implementation referral rate at the same hospital, and their 38% inpatient delabelling rate with a prior quality-improvement series (28/80 delabelled) and a 137-child pathway study (16, 12%). They position SMAART's specificity of 88.5% as better than a cited web-based tool with 100% sensitivity but 64% specificity, and argue that a programme classifying 85% as no/low risk but delabelling only 4% (PADME) shows that automation without workflow support fails — attributing their own success to EMR integration plus a dedicated pharmacology fellow. Prescribing findings are consistent with the adult multicentre and 17,000-encounter paediatric studies they cite, and support (rather than challenge) the practice of low-risk OCT without preceding skin testing.</li><br></ul><br><ul><li><strong>Limitations:</strong> Selection/spectrum bias is the most serious threat: sensitivity and specificity were derived only from low-risk patients who proceeded to OCT, so specificity is likely inflated by design, and the 45/331 triggered patients who never completed the tool plus 31% of low-risk children not evaluated are unaccounted for. The delabelled-vs-labelled antibiotic comparison is unadjusted observational, so residual confounding by medical complexity, severity of the index reaction and team preference (all documented reasons for declining or deferring OCT) plausibly explains part of the 5% vs 23% difference; CIs are not reported for these comparisons. Single-centre design at a quaternary referral centre, heavy dependence on one clinical pharmacology fellow and on prior nursing education, and generalisability beyond an EMR-integrated workflow are unquantified. Measurement: prescriptions only (no DOT, no community prescriptions, no IV-to-oral switch, no resistance outcomes), so stewardship benefit is proxied; LOS was not significant. Clinician acceptability was not formally evaluated, with 86% BPA completion used as an indirect proxy. These threats temper the diagnostic-accuracy and stewardship-effect claims but do not undermine the core safety signal (NPV 100% in 147 challenges).</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Practice-informing. Sites with an EMR can plausibly reproduce the workflow that produced a 91% evaluation rate versus a 5% historical baseline: an automated best-practice advisory completed at ward round, pre-programmed graded-OCT plus 5-day course order sets, and — critically — a named pharmacology fellow to chase referrals, call families and issue delabelling letters. The 100% NPV supports selecting low-risk (non-immediate, non-severe) children for direct OCT without skin-prick testing. Programs should expect and plan for a one-third outpatient no-show rate: inpatient challenge capacity, family education and addressing fear/mistrust are the rate-limiting steps. Stewardship should track restricted-agent use as a delabelling outcome (5% vs 23% here), and note that restricted use fell only where delabelling actually occurred.</li><br><li><strong>Related past reviews:</strong> <a href="digests/2026-11-15.html#penicillin-allergy-delabeling-in-children" target="_blank" rel="noopener">Penicillin Allergy Delabeling in Children</a> (digest of November 15, 2026): Confirms direct oral challenge without skin testing is safe for low-risk pediatric penicillin allergy labels, now embedded in an EMR tool. <a href="digests/2026-12-13.html#implementation-of-a-pragmatic-risk-stratified-lactam-allergy-management-strategy" target="_blank" rel="noopener">Implementation of a pragmatic risk-stratified β-lactam allergy management strategy incorporating digital clinical decision support: a pre-post study</a> (digest of December 13, 2026): Extends the concept of digital decision support for beta-lactam allergy management from hospitalized adults to children via an EMR-embedded risk-stratification tool.</li><br></ul><br><strong id="impact-of-an-antimicrobial-susceptibility-reporting-change-for-serratia-marcesce">🔓 Impact of an antimicrobial susceptibility reporting change for Serratia marcescens on antimicrobial prescribing</strong><br><em>Antimicrobial Stewardship &amp; Healthcare Epidemiology</em>, November 20, 2026 | <a href="https://doi.org/10.1017/ash.2026.10875" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43195290/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F86781D0F424D8A17DBDD1AAE7D2E2FC/S2732494X26108754a.pdf/div-class-title-impact-of-an-antimicrobial-susceptibility-reporting-change-for-em-class-italic-serratia-marcescens-em-on-antimicrobial-prescribing-div.pdf" target="_blank" rel="noopener">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F86781D0F424D8A17DBDD1AAE7D2E2FC/S2732494X26108754a.pdf/div-class-title-impact-of-an-antimicrobial-susceptibility-reporting-change-for-em-class-italic-serratia-marcescens-em-on-antimicrobial-prescribing-div.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective, observational, quasi-experimental before–after study at Barnes-Jewish Hospital and St. Louis Children's Hospital (single academic health system, Washington University in St. Louis). 268 patients screened, 166 included (preintervention n=78, postintervention n=88); 77.1% adults, 22.9% pediatric (&lt;18 years); 42% in ICU at first positive culture in both groups; most common source pneumonia (30.1%). Preintervention period October–September 2023; postintervention October–September 2024 (reporting change implemented October 2023).</li><br></ul><br><ul><li><strong>Background:</strong> AmpC beta-lactamase producers were historically managed empirically with cefepime or carbapenems, and many laboratories reported S. marcescens as automatically resistant to ceftriaxone, ceftazidime and piperacillin/tazobactam. The 2023 IDSA guidance and 33rd CLSI M100 edition reclassified S. marcescens as low risk for clinically significant AmpC production, leaving institutions to decide locally how to report susceptibilities; prior local data had justified default resistance reporting at this center.</li><br></ul><br><ul><li><strong>Methods:</strong> Inclusion: inpatients with first positive S. marcescens culture receiving ≥48 hours of definitive inpatient antimicrobial therapy. Exclusion: concomitant gram-negative infection within 7 days resistant to AmpC-labile beta-lactams, ocular/corneal cultures, death before susceptibility results. Primary endpoint: AmpC-stable beta-lactam (cefepime or carbapenem) inpatient days of therapy (DOT). Secondary: ceftriaxone/ceftazidime/piperacillin-tazobactam resistance emergence (patients treated ≥72 hours), retreatment (30 and 60 days), mortality, C. difficile infection, new ICU admission, inadequate response at 3–7 days, oral switch. Manual chart review supplemented informatics data. Confounding addressed by describing and balancing baseline characteristics; analyses by χ²/Fisher exact and Mann-Whitney U; subgroup analysis of patients receiving AmpC-labile beta-lactams and posthoc analysis of retreatments; two-sided alpha 0.05.</li><br></ul><br><ul><li><strong>Key Findings:</strong> Median AmpC-stable beta-lactam DOT fell from 8.0 (IQR 4.8–15.0) to 5.0 (3.0–8.3), P&lt;.001 (effect size/CIs not reported), driven by decreased cefepime and carbapenem DOT. Total DOT did not change as AmpC-labile beta-lactam DOT rose from 1.0 (1.0–3.0) to 5.0 (3.0–7.0), P&lt;.001. Definitive IV AmpC-stable therapy 76.9%→62.5% (P=.044); definitive AmpC-labile 2.6%→23.9% (P&lt;.001), with ceftriaxone definitive therapy rising 2.6% to 20.5%. Empiric inactive therapy 12.8% vs 4.5% (P=.056). Mortality 11.5% vs 15.9% (P=.416); inadequate response 5/78 vs 5/88; oral switch 29.5% vs 19.3% (P=.126). Of 26 postintervention patients given ≥3 days of an AmpC-labile beta-lactam with repeat S. marcescens cultures, no resistance emerged. Baseline imbalances: unclear-source bacteremia 12% vs 1% (P=.007) and skin/soft tissue infection 8% vs 18% (P=.047), favoring neither period. 60-day retreatment was non-significantly higher postintervention; posthoc and subgroup analyses showed no signal linking this to labile beta-lactams (only 4 postintervention retreatments received labile definitive therapy).</li><br></ul><br><ul><li><strong>Discussion:</strong> Findings corroborate IDSA/CLSI recategorization and parallel two prior reporting-intervention studies — Henry Ford Hospital (definitive ceftriaxone 5% vs 66%, P&lt;.001, no DOT quantified) and a Toronto cohort (less carbapenem 21% vs 50%, P&lt;.0001) — with a smaller magnitude of change here, possibly due to absence of a supporting microbiology comment. Contrasts with a French cohort reporting higher 30-day failure with third-generation cephalosporins (HR 15.3, 95% CI 1.9–125.9) and piperacillin/tazobactam (HR 6.4, 95% CI 0.6–63.6); the authors attribute their neutral result to the shorter 3–7 day window, less severe sources, and small sample size. Retreatment at 30 days (10% vs 15%) resembled the Henry Ford cohort. No prior pediatric stewardship intervention of this kind exists.</li><br></ul><br><ul><li><strong>Limitations:</strong> Genuinely threatening: low power for clinical/microbiologic outcomes (explicitly acknowledged), two imbalanced infection sources across periods, unmeasured confounders in a non-randomized before–after design with secular trends, possible inclusion of colonization treated as infection, and restriction to inpatient DOT (no total or outpatient duration). Dosing adequacy was not assessed.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Stewardship programs can consider, with their microbiology laboratory, replacing default resistance reporting for S. marcescens with results as tested — a low-cost "nudge" that reduced cefepime/carbapenem DOT without total DOT increase or detectable harm. Practice-informing for adults; hypothesis-generating for pediatrics, where no comparable data exist and where Serratia is less common — larger multicenter cohorts are needed before broad adoption.</li><br></ul><br><strong id="optimal-duration-of-antibiotic-treatment-for-group-a-streptococcal-pharyngitis-i">🔓 Optimal Duration of Antibiotic Treatment for Group A Streptococcal Pharyngitis in Children: A Systematic Review and Duration-Response Meta-Analysis</strong><br><em>Clinical Microbiology and Infection</em>, December 14, 2026 | <a href="https://doi.org/10.1016/j.cmi.2026.12.007" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43186926/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://doi.org/10.1016/j.cmi.2026.12.007" target="_blank" rel="noopener">https://doi.org/10.1016/j.cmi.2026.12.007</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Systematic review with random-effects duration-response meta-analysis of 45 randomized trials enrolling 22,636 participants ≤18 years with GAS pharyngitis; multinational, with participants "nearly all in countries with low acute rheumatic fever (ARF) incidence"; literature from inception to July 2025. Demographics beyond age not reported.</li><br><li><strong>Background:</strong> Ten days of oral antibiotics remains standard for pediatric GAS pharyngitis. Prior to this synthesis, duration had not been modeled as the exposure across trials in a way that separated duration from antibiotic choice.</li><br><li><strong>Methods:</strong> MEDLINE, Embase, CENTRAL, Web of Science, and CINAHL searched from inception to July 2025. Eligible: RCTs in participants ≤18 years with GAS pharyngitis comparing different durations of oral antibiotics, or oral antibiotics vs placebo/no treatment. Random-effects duration-response meta-analysis; sensitivity analyses restricted to same-antibiotic duration comparisons and excluding azithromycin/all macrolides. Risk-of-bias tool, certainty-grading method, and follow-up duration not reported (only "moderate" and "low" certainty stated).</li><br><li><strong>PICO Questions &amp; Recommendations:</strong></li><br></ul><strong>Q1:</strong> Do 5 and 10 days of oral antibiotics differ? <strong>Recommendation:</strong> In ARF-rare settings, 5 days likely yields similar effects to 10 days while reducing treatment burden and antibiotic exposure. <strong>Strength / Quality:</strong> Moderate certainty. <strong>Supporting data:</strong> 5 vs 10 days clinical cure 14 fewer per 1,000 (95% CI 27 fewer to 2 fewer); relapse 5 fewer (11 fewer to 3 more); adverse events 10 more (6 fewer to 30 more); 8 same-antibiotic trials RR 0.98 (0.96–1.01) vs primary 0.98 (0.97–1.00); macrolide-excluded analyses similar.<br><strong>Q2:</strong> Are 3-day regimens equivalent to 10 days? <strong>Recommendation:</strong> No clinically important difference, but effects uncertain; nearly all evidence concerned azithromycin. <strong>Strength / Quality:</strong> Low certainty. <strong>Supporting data:</strong> not reported beyond certainty rating.<br><strong>Q3:</strong> Do durations differ in hard safety outcomes? <strong>Recommendation:</strong> Important differences unlikely, as events were rare. <strong>Strength / Quality:</strong> not graded. <strong>Supporting data:</strong> 0 deaths (2 trials, 776 participants); 4 ARF cases (7 trials, 9,189 participants).<br><ul><li><strong>Limitations:</strong> Findings apply only to low-ARF-incidence settings, limiting generalizability; the 3-day data rest almost entirely on azithromycin; 4 ARF cases in 9,189 participants leaves rare outcomes effectively unpowered; unreported risk-of-bias and grading methods, and no p-values, weaken appraisal of certainty.</li><br><li><strong>Clinical Implications:</strong> Stewardship programs in low-ARF settings can adopt 5-day courses as the default with confidence; 3-day azithromycin use remains hypothesis-generating pending non-macrolide data.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<blockquote>🔓 Free full text is available: <a href="https://doi.org/10.1016/j.cmi.2026.12.007." target="_blank" rel="noopener">https://doi.org/10.1016/j.cmi.2026.12.007.</a> This review was written from the abstract.</blockquote>
+<p><strong id="antibiotic-utilization-following-pen-fast-and-cross-reactivity-alert-optimizatio">🔓 Antibiotic utilization following PEN-FAST and cross-reactivity alert optimization in hospitalized patients with documented penicillin allergy</strong><br><em>Antimicrobial Stewardship &amp; Healthcare Epidemiology</em>, December 9, 2026 | <a href="https://doi.org/10.1017/ash.2026.10964" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43196076/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0C0B6C9221795CC47B4994B3790E5FA7/S2732494X26109644a.pdf/div-class-title-antibiotic-utilization-following-pen-fast-and-cross-reactivity-alert-optimization-in-hospitalized-patients-with-documented-penicillin-allergy-div.pdf" target="_blank" rel="noopener">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0C0B6C9221795CC47B4994B3790E5FA7/S2732494X26109644a.pdf/div-class-title-antibiotic-utilization-following-pen-fast-and-cross-reactivity-alert-optimization-in-hospitalized-patients-with-documented-penicillin-allergy-div.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective, multicenter (8 acute-care hospitals within the single Houston Methodist system, Houston, TX) quasi-experimental quality-improvement evaluation; 116,700 adult inpatient/observation encounters from January 1, 2024–March 31, 2025, of which ~12.6% carried a documented penicillin allergy. Period-specific cohort sizes were 43,079 (Period 1), 27,307 (Period 2), 46,314 (Period 3); penicillin-allergic denominators 5,397 / 3,413 / 5,870. No pediatric patients were included.</li><br></ul><br><ul><li><strong>Background:</strong> 8%–15% of hospitalized patients carry a penicillin allergy label, yet &lt;1% of the ~10% of US patients so labeled have true allergy, driving reflexive use of broader-spectrum alternatives. Existing data show penicillin skin testing improves β-lactam use, and prior EHR work showed removing a cephalosporin warning increased cephalosporin use — but no prior evaluation had staged nurse-driven PEN-FAST documentation followed by selective cross-reactivity alert suppression and measured downstream antibiotic utilization and safety.</li><br></ul><br><ul><li><strong>Methods:</strong> Adults with ≥1 systemic antibiotic, excluding surgical prophylaxis/intraoperative doses. Primary endpoint: days of therapy (DOT) per 1,000 patient-days, with penicillin-allergy status as the stratifier. Secondary: aggregate β-lactams, cephalosporins, non-β-lactam alternatives and individual agents; a composite safety endpoint of rescue drugs (IV diphenhydramine, IV methylprednisolone, or IM epinephrine within 2 hours of a β-lactam, validated by same-day allergy documentation) and/or ICD-10 T78.2XXA and T88.6XXA; and PEN-FAST documentation completeness. Unadjusted Poisson rate ratios and adjusted rate ratios (robust sandwich SEs) adjusted for hospital site, indication, and ICU status, with patient-days as offset; χ² and Kruskal-Wallis for baseline comparisons; monthly trends described visually to address seasonality. Period 2 = nurse-driven modified PEN-FAST (go-live June 18, 2024); Period 3 = added suppression of low-severity cephalosporin cross-reactivity alerts (October 8, 2024). Confounding handled statistically only (no randomization); confirmatory allergy testing was not integrated.</li><br></ul><br><ul><li><strong>Key Findings:</strong> PEN-FAST alone did not increase β-lactam use: aggregate β-lactams fell ~9% in Period 2 vs Period 1 (adjRR 0.91, 95% CI 0.87–0.96), and were unchanged in Period 3 vs 1 (adjRR 0.99, 0.95–1.03). Cephalosporins fell 14% in Period 2 (adjRR 0.86, 0.81–0.91) and were unchanged Period 3 vs 1 (adjRR 1.02, 0.97–1.07), with ceftriaxone increasing descriptively without significance. The clearest signal was a 21% adjusted reduction in non-β-lactam alternatives in Period 3 vs Period 1 (adjRR 0.79, 0.72–0.87): levofloxacin −37% (0.63, 0.54–0.74), ciprofloxacin −16% (0.84, 0.73–0.96), aztreonam −22% (0.78, 0.65–0.94), clindamycin −35% (0.65, 0.47–0.89), vancomycin −11%. Safety events were 1, 0, and 2 encounters in Periods 1, 2, and 3. PEN-FAST was fully completed in 1,543/2,059 (74.9%) in Period 2 and 2,429/2,786 (87.2%) in Period 3; low-risk results 1,413 (68.6%) and 2,107 (75.6%).</li><br></ul><br><ul><li><strong>Discussion:</strong> Consistent with the paper's cited work showing labeled patients receive alternatives with higher risk of resistance and <em>C. difficile</em>, and with Macy et al.'s report that removing a cephalosporin warning increased cephalosporin administration without more severe reactions. Aligned with the 2022 Practice Parameter on Drug Allergy favoring side-chain–based β-lactam selection. The authors conclude PEN-FAST documentation alone does not shift prescribing at scale and works best embedded in structured history-taking, clinician review, pharmacist stewardship, and delabeling pathways.</li><br></ul><br><ul><li><strong>Limitations:</strong> Secular trends, drug shortages, formulary or concurrent stewardship changes; unequal, implementation-defined periods with non-mutually-exclusive denominators; residual confounding despite indication adjustment; safety endpoint (rescue drugs/ICD-10) explicitly underpowered, with 0–2 events precluding any inference; PEN-FAST completeness measured only among encounters already scored, not adoption among all eligible encounters; prescribing change was not directly measured. Note also that narrative percentages and Table 3 row labels appear discordant (e.g., text's cephalosporin adjRR 0.86 [0.81–0.91] vs Table 3's cephalosporin row 0.79 [0.72–0.87]), which materially affects which agent drove which effect.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Practice-informing — suppressing low-severity penicillin–cephalosporin cross-reactivity alerts is a feasible, low-cost stewardship intervention associated with less fluoroquinolone, aztreonam, clindamycin, and vancomycin use, supporting EHR alert rationalization by reaction phenotype. Practice-informing: do not expect a PEN-FAST flowsheet score alone to change prescribing; pair it with structured allergy histories, clinician review, and delabeling. Hypothesis-generating: extension to high-risk alert removal and to pediatric populations.</li><br><li><strong>Related past reviews:</strong> <a href="digests/2026-12-13.html#implementation-of-a-pragmatic-risk-stratified-lactam-allergy-management-strategy" target="_blank" rel="noopener">Implementation of a pragmatic risk-stratified β-lactam allergy management strategy incorporating digital clinical decision support: a pre-post study</a> (digest of December 13, 2026): Both evaluate hospital-wide digital or nurse-driven risk-stratified penicillin allergy interventions increasing β-lactam use; the new article adds selective cross-reactivity alert suppression as a distinct staged component. <a href="digests/2026-12-13.html#antimicrobial-stewardship-led-lactam-allergy-delabelling-in-hospitalized-patient" target="_blank" rel="noopener">Antimicrobial stewardship-led β-lactam allergy delabelling in hospitalized patients: a prospective implementation study</a> (digest of December 13, 2026): Both implement structured risk-stratified penicillin allergy assessment in hospitalized adults to increase preferred β-lactam prescribing; the new article emphasizes antibiotic utilization patterns rather than delabelling rates.</li><br></ul><br><h2>🦠 Pediatric ID Studies</h2></p>
+<p><strong id="reversal-of-pediatric-septic-shock-using-vitamin-c-and-hydrocortisone-a-randomiz">🔓 Reversal of Pediatric Septic Shock Using Vitamin C and Hydrocortisone: A Randomized Clinical Trial</strong><br><em>JAMA Pediatrics</em>, December 21, 2026 | <a href="https://doi.org/10.1001/jamapediatrics.2026.5724" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43222190/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://jamanetwork.com/journals/jamapediatrics/articlepdf/2858014/jamapediatrics_raman_2026_oi_260082_1796757506.40703.pdf" target="_blank" rel="noopener">https://jamanetwork.com/journals/jamapediatrics/articlepdf/2858014/jamapediatrics_raman_2026_oi_260082_1796757506.40703.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Investigator-initiated, multicenter, multinational, open-label randomized clinical trial (RESPOND) in 15 pediatric ICUs across Australia, New Zealand, India, and Brazil; enrollment December 8, 2021–April 11, 2026. Of 845 children screened, 663 were eligible and 426 randomized; the final analytical sample was 386 (210 male [54.4%]; median age 5.5 [IQR 1.4–10.9] years; median Pediatric SOFA score 10 [7–12]), randomized 1:1:1 to 128 vitamin C + hydrocortisone, 122 hydrocortisone alone, 136 standard care. Randomization:eligibility ratio 64%.</li><br></ul><br><ul><li><strong>Background:</strong> Apart from antibiotics, fluids, and vasopressors, there are no proven pharmacological therapies for pediatric septic shock. In adults, corticosteroids shorten shock duration, and observational data suggested vitamin C added benefit — and children may be more prone to vitamin C depletion during sepsis, with low concentrations linked to persistent organ dysfunction at 24 hours — but randomized adult trials found no benefit and possible harm, and neither agent had been tested in a large-scale pediatric randomized trial.</li><br></ul><br><ul><li><strong>Methods:</strong> Children 7 days to &lt;18 years in the PICU with suspected infection on antimicrobials plus inotropes/vasopressors &gt;1 hour; excluded if on vasoinotropes &gt;24 hours with cardiopulmonary arrest or imminent death. Electronic block randomization stratified by site and prerandomization IV corticosteroids, with allocation concealment; open-label. Interventions (vitamin C 100 mg/kg q6h, max 20 g/d; hydrocortisone 1 mg/kg q6h, max 50 mg/dose) given up to 72 hours or 4 hours after vasoinotrope cessation; standard care allowed clinician-discretion hydrocortisone. Primary endpoint: time alive and free of inotropes/vasopressors censored at 7 days (deaths within 7 days censored as zero). Secondary: alive and free of multiorgan dysfunction at 72 hours; 28-day PICU-free survival, survival free of organ/cardiovascular support and ventilation; 28-day mortality; PICU and hospital length of stay. Intention-to-treat, no missing primary outcome data; quantile regression at the 0.5 quantile with treatment, stratification variable, and site as fixed effects, with Dunnett many-to-1 adjustment for 95% simultaneous CIs; mixed-effects logistic regression for binary outcomes; Cox proportional-hazard mixed models for duration outcomes. Prespecified sensitivity analyses (per-protocol, combined arms, Phoenix sepsis criteria restriction) and two post hoc exclusions; prespecified subgroups (prerandomization corticosteroids, age, comorbidity, infection origin). Follow-up beyond 7 days/28 days (6 months, health economics) to be reported separately.</li><br></ul><br><ul><li><strong>Key Findings:</strong> Median time alive and free of inotropes/vasopressors at day 7 was 5.2 (IQR 3.0–6.1) days with vitamin C + hydrocortisone, 5.3 (3.1–6.1) with hydrocortisone alone, and 4.9 (1.6–6.1) with standard care. Adjusted median differences vs standard care: 0.39 days (95% SCI −0.49 to 1.27; P = .52) and 0.71 days (95% SCI −0.19 to 1.61; P = .14); unadjusted differences 0.27 (−0.56 to 1.10) and 0.40 (−0.44 to 1.24) (p-values not reported). No differences in per-protocol, combined-arm, or sensitivity analyses. No significant between-group differences in any secondary outcome (effect estimates not reported in the text). Subgroups: in children aged 1 to &lt;5 years, hydrocortisone alone vs standard care 1.80 days (95% CI 0.36–3.24) and vitamin C + hydrocortisone vs standard care 1.14 (−0.37 to 2.66); in hospital-acquired sepsis (n = 10, 4, 8), vitamin C + hydrocortisone vs standard care 3.60 days (0.23–6.97). Hypernatremia was more frequent with vitamin C + hydrocortisone: 24/128 (18.8%) vs 11/122 (9.0%) and 9/136 (6.6%); other adverse events similar. 64/136 standard-care patients (47.1%) received hydrocortisone, including 41 (64.1%) with prerandomization exposure. NNT not reported.</li><br></ul><br><ul><li><strong>Discussion:</strong> The authors state these results accord with adult trials showing no benefit of vitamin C added to hydrocortisone, though without evidence of harm, and challenge the adult finding of consistently faster shock reversal with corticosteroids, since hydrocortisone alone did not prolong vasoinotrope-free time. They note that the near-half rate of hydrocortisone in standard care reflects current practice and absence of equipoise.</li><br></ul><br><ul><li><strong>Limitations:</strong> Open-label design (mitigated by outcome collection by an independent coordinator); pragmatic absence of defined vasoinotrope discontinuation thresholds; hydrocortisone use in the standard-care arm was nonrandomized (the authors flag cautious interpretation); vitamin C dose derived from adult literature with no circulating vitamin C levels measured, precluding dose–response or mechanistic inference; no data on antimicrobial timeliness or source control; small subgroups with risk of type II error, so the two positive subgroup signals should not be acted upon. The sodium ascorbate–vs–ascorbic-acid question is partly confounded by geography.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Do not adopt vitamin C for pediatric septic shock — it added no benefit and more hypernatremia (18.8% vs 9.0%/6.6%); practice-informing. Hydrocortisone alone likewise did not shorten vasoinotrope duration, so routine protocolized hydrocortisone for this endpoint is not supported by these data; practice-informing. The signal in children aged 1–&lt;5 years and the hypothesis that younger or vitamin-C–depleted children might benefit warrant prospective testing; hypothesis-generating.</li><br></ul><br><strong id="invasive-bacterial-and-urinary-tract-infections-in-42-to-90-day-old-infants-foll">🔒 Invasive Bacterial and Urinary Tract Infections in 42- to 90-Day-Old Infants Following Immunization</strong><br><em>Pediatrics</em>, December 14, 2026 | <a href="https://doi.org/10.1542/peds.2026-077784" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43181376/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective cohort of 8,502 febrile infants aged 42–90 days, of whom 1,166 (13.7%) were recently immunized; multicenter within Kaiser Permanente Northern and Southern California (emergency department [ED] and outpatient settings), ED data 2010–2019, outpatient data 2021–2024. Demographic detail beyond immunization status not reported.</li><br></ul><br><ul><li><strong>Background:</strong> Fever after immunization is common, yet no guideline addresses how to evaluate the recently immunized febrile infant. The status quo leaves clinicians without prevalence data to distinguish post-vaccination fever from invasive bacterial infection (IBI) or urinary tract infection (UTI), risking reflexive full sepsis workups.</li><br></ul><br><ul><li><strong>Methods:</strong> Consecutive febrile infants 42–90 days; key analysis restricted to previously healthy, well-appearing infants; exposure was immunization within 48 hours. Outcomes: IBI and UTI prevalence, cultures obtained, evaluation modality, and one-week follow-up for missed IBI/UTI. Confounding handled only by restriction (previously healthy, well-appearing); statistical models, adjustment, CIs and p-values not reported.</li><br></ul><br><ul><li><strong>Key Findings:</strong> ED recently immunized well-appearing infants: 471, 0 with IBI, 9 UTIs (1.9%). Outpatient: 502, 0 IBI, 1 UTI (0.2%). No infant returned within one week with IBI. UTI return visits: 0% of ED and 0.5% of outpatient index encounters. Cultures obtained in 44% of ED vs 2% of outpatient encounters; 67% of outpatient infants were evaluated via telehealth. No confidence intervals or significance testing reported; comparator prevalence in not-recently-immunized infants not reported despite being a stated objective.</li><br></ul><br><ul><li><strong>Discussion:</strong> The authors position these data as filling an absent guideline space and argue that in systems with reliable follow-up, appearance- and history-based risk stratification can reduce unnecessary testing. No external studies are cited for comparison in the abstract.</li><br></ul><br><ul><li><strong>Limitations:</strong> Single integrated health system (limits generalizability); retrospective; no adjustment or CIs; zero IBI events preclude precision estimation; telehealth-predominant outpatient ascertainment may under-detect UTI; one-week follow-up window; non-concurrent ED/outpatient periods.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Supports, without quantifying incremental safety against non-immunized peers, streamlining testing in well-appearing, previously healthy, recently immunized 42–90-day-olds where follow-up is reliable.</li><br><li><strong>Related past reviews:</strong> <a href="digests/2026-11-15.html#aap-2026-clinical-practice-guideline-for-the-diagnosis-and-treatment-of-urinary" target="_blank" rel="noopener">AAP 2026 Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8 Days to 5 Years of Age</a> (digest of November 15, 2026): The new article's finding of very low UTI prevalence in recently immunized febrile infants supports the AAP guideline's approach to risk-stratified UTI evaluation in young children.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<p><strong id="discontinuing-contact-precautions-did-not-result-in-increased-healthcare-associa">🔓 Discontinuing contact precautions did not result in increased healthcare-associated MRSA infections in a large pediatric health system</strong><br><em>Antimicrobial Stewardship &amp; Healthcare Epidemiology</em>, September 3, 2026 | <a href="https://doi.org/10.1017/ash.2026.10792" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43195284/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EF426A57F936ABAB4027768BEF635DDA/S2732494X2610792Xa.pdf/div-class-title-discontinuing-contact-precautions-did-not-result-in-increased-healthcare-associated-mrsa-infections-in-a-large-pediatric-health-system-div.pdf" target="_blank" rel="noopener">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EF426A57F936ABAB4027768BEF635DDA/S2732494X2610792Xa.pdf/div-class-title-discontinuing-contact-precautions-did-not-result-in-increased-healthcare-associated-mrsa-infections-in-a-large-pediatric-health-system-div.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective, nonrandomized, observational, quasi-experimental (interrupted time-series) study in a large tertiary academic pediatric health system in the southeastern US with two free-standing children's hospitals (765 inpatient beds, 32.5% designated critical care), including a 39-bed Level 4 NICU (NICU A) and a 60-bed Level 4 NICU (NICU B). The only individual-level cohort reported is NICU A: 682 patients screened (1904 tests); age, sex and gestational age distributions not reported. HAI and device-associated infection rates reported 2014–2025; hand hygiene and MRSA HAI trends analyzed July 2018–December 2025; MRSA surveillance March 2024–December 2025. IRB determined the project was not human subjects research.</li><br></ul><br><ul><li><strong>Background:</strong> Contact precautions remain an "essential practice" in the 2022 Society for Healthcare Epidemiology of America MRSA guideline, which advises a formal risk assessment before routine use is modified. Adult and mixed data suggest discontinuation is safe, but pediatric-specific evidence is sparse, and prior studies either excluded the NICU or did not report pediatric outcomes — leaving the highest-risk population unevaluated.</li><br></ul><br><ul><li><strong>Methods:</strong> No individual eligibility criteria (system-wide population intervention). Contact precautions for MRSA, VRE and ESBL-E were discontinued system-wide in October 2018 after a formal risk assessment approved by the Infection Prevention Committee; symptom-based precautions persisted for uncovered wounds, uncontained drainage and GI illness, and precautions continued for CRE, other highly resistant Gram-negative bacilli and <em>C. auris</em>. Primary endpoint: annual MRSA HAI rate per 1,000 patient days for System, hospitals and NICUs, 2014–2025, displayed as statistical process control (U) charts annotated at discontinuation with standard special-cause rules. Secondary endpoints: CLABSI/CAUTI/VAP rates per 1,000 device days, hand hygiene compliance (covert direct observation), and probable HA MRSA conversion in NICU A (first positive culture after an initial negative screen; nasal Eswab of both nares on admission and every 2 weeks, CHROMagar MRSA II). Prospective NHSN-defined surveillance; no multivariable modeling or adjustment for confounders.</li><br></ul><br><ul><li><strong>Key Findings:</strong> No effect sizes, 95% CIs or p-values are reported; conclusions rest on SPC special-cause rules. Special-cause <em>downward</em> centerline shifts in MRSA HAI rates occurred beginning 2019 for the System, Hospital A and Hospital B; rates were stable in both NICUs. A non-special-cause increase in NICU A occurred in 2022 (8 infections across five months). Hand hygiene compliance was 90%–95% system-wide; NICU A 93.9%–100%, NICU B 86.1%–94.0%. In NICU A, 37/682 patients (5.4%) had a positive MRSA screen: 16 (2.3%) on the initial screen and 21 (3.1%) after ≥1 negative screen (median 73 days, range 7–217); 1 of those 21 developed an MRSA HAI. System CLABSI fell from 1.97/1,000 device days (2014) to 0.56 (2019), rising to 1.31 (2024) and 1.19 (2025).</li><br></ul><br><ul><li><strong>Discussion:</strong> The paper contrasts its findings with prior work reporting no HAI increase after discontinuation, and notes that several studies documented decreases preceding or coinciding with discontinuation. It attributes the observed declines partly to falling community MRSA burden (statewide rates 49%→33.5% over ten years) and to declining device-associated HAI rates, arguing horizontal prevention drives MDRO trends. Compared with cited benchmarks, NICU A acquisition (3.1%) was lower than a meta-analysis pooled NICU acquisition of 6.1% and 14.8%/15.1% HA-MRSA rates in three US NICUs, similar to a German report in which half of colonized neonates acquired MRSA during stay. Findings support rather than challenge discontinuation where baseline rates are low and prevention infrastructure is strong.</li><br></ul><br><ul><li><strong>Limitations:</strong> The ecological, single-system design means declining community MRSA prevalence and falling CLABSI/CAUTI/VAP rates are inseparable from the intervention — this confounding genuinely threatens causal attribution. Screening began in 2024, so no pre/post conversion comparison exists, and only NICU A was screened. VRE and ESBL-E HAI effects were not assessed. Absence of whole genome sequencing precludes distinguishing transmission from importation. Hand hygiene was co-introduced with policy change (July 2018 redesign). Generalizability to settings without mature infection prevention programs is limited, as the authors acknowledge. The unexplained 2022 NICU A signal and the lack of CIs reduce confidence in the "stability" claim.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Practice-informing. Stewardship and infection prevention programs considering discontinuing MRSA contact precautions should document low/declining baseline MRSA and device-associated HAI rates, verified hand hygiene (90%+ here) and community MRSA prevalence as part of the risk assessment; the NICU data suggest discontinuation may be feasible even in Level 4 nurseries with robust horizontal prevention, but symptom-based precautions for uncontained drainage and continued precautions for CRE and <em>C. auris</em> should persist. Whether VRE and ESBL-E can be safely de-isolated remains hypothesis-generating.</li><br></ul><br><blockquote>🗓️ First published 2026-09-03, before this digest's window (it may have just appeared in a print issue).</blockquote></p>
+<p><strong id="staphylococcus-aureus-mupirocin-susceptibility-testing-in-a-neonatal-intensive-c">🔓 Staphylococcus aureus mupirocin susceptibility testing in a neonatal intensive care unit reveals horizontal transmission of a highly resistant strain</strong><br><em>Antimicrobial Stewardship &amp; Healthcare Epidemiology</em>, October 30, 2026 | <a href="https://doi.org/10.1017/ash.2026.10917" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43195259/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A5CA014426F4A0B063BA38F2FB96F63A/S2732494X26109176a.pdf/div-class-title-em-class-italic-staphylococcus-aureus-em-mupirocin-susceptibility-testing-in-a-neonatal-intensive-care-unit-reveals-horizontal-transmission-of-a-highly-resistant-strain-div.pdf" target="_blank" rel="noopener">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A5CA014426F4A0B063BA38F2FB96F63A/S2732494X26109176a.pdf/div-class-title-em-class-italic-staphylococcus-aureus-em-mupirocin-susceptibility-testing-in-a-neonatal-intensive-care-unit-reveals-horizontal-transmission-of-a-highly-resistant-strain-div.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Single-center retrospective infection prevention and control quality study (no IRB review required) at an 86-bed, level IV NICU at Cincinnati Children's Hospital Medical Center, Cincinnati, OH; January 2023–April 2024. 1,153 NICU patients screened; 414 positive screens (310 MSSA, 104 MRSA); 104 isolates available for testing (75 MSSA, 29 MRSA), of which 102 were confirmed <em>S. aureus</em> (one <em>S. hemolyticus</em>, one <em>S. saprophyticus</em>). Patient demographics are reported only for the 10-genome transmission cluster: 5 male/5 female, mean gestational age 29.3 weeks (range 22–37), birthweight ≤750 g (3), 751–1,000 g (3), 1,001–1,500 g (0), 1,501–2,500 g (2), &gt;2,500 g (2); 9 outborn (Hospital-1 ×6, Hospital-2 ×2, Hospital-3 ×1), 1 inborn.</li><br></ul><br><ul><li><strong>Background:</strong> Mupirocin is standard topical decolonization to prevent progression from <em>S. aureus</em> nasal colonization to infection in NICU patients, but resistance (ileS mutations or plasmid-encoded mupA) undermines it. There are no CLSI mupirocin breakpoints and mupirocin E-test/disk diffusion is not routine in clinical laboratories, so the prevalence and strain-relatedness of mupirocin resistance in a NICU population was unknown before this work.</li><br></ul><br><ul><li><strong>Methods:</strong> Routine admission and weekly nasal screening with the molecular BD MAX StaphSR assay; positive eluates plated on 5% sheep blood agar, identified by MALDI-TOF. Mupirocin MIC by E-test (0.064–1,024 μg/mL); because no CLSI breakpoints exist, the authors defined a priori thresholds of MIC ≥6 μg/mL = resistant and ≥512 μg/mL = highly resistant (text elsewhere reports high-level as ≥1,024 μg/mL). Whole genome sequencing was performed on all MRSA with MIC ≥1,024 μg/mL plus one linked blood-culture isolate (Illumina Nextera XT, ~5 million 150-bp paired-end reads; Snippy SNP distances, FastTree tree, &lt;20 SNPs = highly related; mupA by isoleucyl-tRNA ligase alignment at mean depth 6,787×; MOB-suite plasmid typing). EMR review captured demographics, MRSA-positive date, birth hospital, admission dates and NICU locations. Fisher's exact two-tailed test, P&lt;.05. No adjustment for confounding (descriptive analysis); no clinical infection or decolonization-failure endpoints; no follow-up reported.</li><br></ul><br><ul><li><strong>Key Findings:</strong> 89/102 isolates (87%) had MICs 0.064–0.5 μg/mL; 13 were resistant (range 6 μg/mL to ≥1,024 μg/mL), an overall resistance rate of 13%. Stratified: MSSA 3% (n=73) vs MRSA 38% (n=29); high-level resistance (≥1,024 μg/mL) in 9 MRSA and 2 MSSA — 31% vs 2.7%, P=.0001. All 10 sequenced MRSA isolates (9 nares, 1 blood) were the same strain with &lt;12 SNPs between them: USA300, ST8 (CC8), spa t024, SSCmecA IVa, agr I, ACME I, PVL-negative; 1–5 non-mobilizable plasmids each; mupA 100% identical — a horizontal transmission cluster. Five cluster patients screened MRSA-positive on admission, all transferring from the same birth hospital (Hospital-1, which does not screen NICU patients for MRSA); five screened negative on admission. Geotemporal links were identified for 3 patients (pt3, pt5, pt9). Pt1 and pt2 had a 1-day gap between admission/testing and contact precautions; pt7 was known to be MRSA-colonized on admission but was not isolated for 14 days.</li><br></ul><br><ul><li><strong>Discussion:</strong> The authors note their 13% overall resistance falls below the 20% action threshold they cite, yet the 38% MRSA figure indicates re-evaluation of their MRSA mupirocin decolonization protocol. They argue that low-level resistance (MIC &lt;256 μg/mL) may still be overcome by 2% mupirocin (20,000 mcg/mL), but mupA-bearing isolates with MIC ≥512 μg/mL may survive application. The findings support — rather than challenge — continued contact precautions in NICUs, and identify implementation timing gaps as a plausible contributor to transmission despite single-occupancy rooms.</li><br></ul><br><ul><li><strong>Limitations:</strong> Convenience sampling — isolates were testable only if the molecular eluate grew in culture, with the number of missed isolates not reported (selection bias, likely underestimating resistance). Arbitrary, non-standardized MIC cut-points (with an internal ≥512 vs ≥1,024 inconsistency) make the "resistance rate" definition-dependent. Denominators are small (29 MRSA), so subgroup rates are imprecise; no multivariable adjustment. No linkage to infection or decolonization failure, so clinical impact is inferred. Single site limits generalizability; contact tracing was limited by retrospective EMR data and in one case could not establish the transmission route. The genuinely conclusion-threatening issues are the growth-based selection and the absence of outcome data; the genomic cluster itself is well supported.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Stewardship programs should treat mupirocin resistance surveillance as a NICU quality metric, stratified by MSSA vs MRSA rather than overall; where mupirocin E-test is available, MRSA MICs can inform expected decolonization success. The data support auditing contact-precaution timing (here, a 14-day delay in a known-colonized infant and 1-day gaps) and obtaining transfer-source screening history, since transferring hospitals may not screen. A commercial mupA-targeted assay plus post-treatment repeat screening is a reasonable operational goal, but is hypothesis-generating. The absence of any neonate-approved alternative decolonization product (chlorhexidine, alcohol, povidone-iodine nasal products are adult-only) is a practice-informing constraint to factor into formulary decisions.</li><br></ul><br><blockquote>🗓️ First published 2026-10-30, before this digest's window (it may have just appeared in a print issue).</blockquote></p>
+<p><strong id="in-person-follow-up-in-febrile-children-with-sickle-cell-disease-a-single-visit">🔒 In-person follow-up in febrile children with sickle cell disease: a single-visit care model</strong><br><em>Paediatrics &amp; child health</em>, August 20, 2026 | <a href="https://doi.org/10.1093/pch/pxag037" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43190211/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective single-centre observational before/after study; 320 febrile children with sickle cell disease aged 6 months–17 years (160 per period), other demographics not reported; paediatric tertiary-care emergency department, single centre, country not reported; comparison of 2015 (pre-guideline) with 2019 (post-guideline, implemented December 2016).</li><br></ul><br><ul><li><strong>Background:</strong> Febrile children with sickle cell disease have historically been managed with parenteral antibiotics, admission and repeat in-person review, driving emergency department volume. The centre's own practice included near-universal return visits after discharge. Whether a single-visit model with telephone follow-up is feasible and safe had not been evaluated locally.</li><br></ul><br><ul><li><strong>Methods:</strong> Included patients with sickle cell disease presenting febrile to the ED; low-risk status per the 2018 Canadian Haemoglobinopathy Association consensus statement → one IV ceftriaxone dose, discharge, next-day telephone follow-up. Endpoints: discharge home, receipt of in-person follow-up, unscheduled return visits within 72 hours, serious bacterial infection/bacteremia, reachability by phone. No confounding adjustment, multivariable modelling or sensitivity analyses reported; no p-values reported.</li><br></ul><br><ul><li><strong>Key Findings:</strong> Discharged home 96/160 (60%) pre vs 111/160 (69%) post. In-person follow-up among those discharged fell from 93/96 (97%) to 11/111 (10%); difference 87% (95% CI 78 to 92). Unscheduled return visits within 72 hours: 9/96 (9%) vs 17/111 (15%); difference 6% (95% CI −3 to 15) — not a significant increase. No serious bacterial infections or bacteremia among discharged patients. Of 100 patients scheduled for telephone follow-up, 29% were not reached.</li><br></ul><br><ul><li><strong>Discussion:</strong> The authors position the single-visit pathway as an alternative to routine in-person review, consistent with their own prior practice rather than external comparisons; they conclude safety signals are preserved but flag call failure as the key vulnerability.</li><br></ul><br><ul><li><strong>Limitations:</strong> Retrospective design with unadjusted, non-concurrent comparison groups; differing discharge proportions (60% vs 69%) suggest possible case-mix/selection differences between periods; no p-values or CIs for infection outcomes; single tertiary centre limits generalizability; 29% unreachable calls means follow-up safety is incompletely verified.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Supports single-dose ceftriaxone plus discharge for consensus-defined low-risk febrile sickle cell disease, but stewardship programs should first solve callback failure (redundant numbers, SMS/portal, documented escalation) before adopting. Practice-informing.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<blockquote>🗓️ First published 2026-08-20, before this digest's window (it may have just appeared in a print issue).</blockquote>
+<p><strong id="infections-after-recent-immunization-in-42-to-90-day-old-infants-a-systematic-re">🔒 Infections After Recent Immunization In 42 to 90-Day-Old Infants: A Systematic Review and Meta-Analysis</strong><br><em>Pediatrics</em>, December 14, 2026 | <a href="https://doi.org/10.1542/peds.2026-077844" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43181383/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Systematic review and meta-analysis; 30 studies, 6917 febrile infants (1067 recently immunized), all well-appearing 42–90-day-olds evaluated for fever; single vs multicenter and countries: not reported; literature search January 2000–October 2025.</li><br></ul><br><ul><li><strong>Background:</strong> The prevalence of invasive bacterial infections (IBIs; bacteremia plus bacterial meningitis) and UTIs in febrile young infants who were recently immunized is poorly characterized. Before this work, clinicians evaluating a post-vaccination fever had no pooled estimates with which to weigh true bacterial infection against temporally coincidental UTI.</li><br></ul><br><ul><li><strong>Methods:</strong> Ovid MEDLINE, Embase, Cochrane CENTRAL, Scopus (Jan 2000–Oct 2025); inclusion required well-appearing infants 42–90 days old evaluated for fever with immunization timing available (20,241 records screened → 30 studies). Up to 3 authors extracted data independently with standardized criteria; reporting followed PRISMA. Random-effects generalized linear mixed models estimated pooled IBI and UTI prevalence in recently (≤72 h) versus nonrecently immunized infants, stratified by &lt;24 h vs 24–72 h. Risk-of-bias tool, evidence grading, and duration of follow-up: not reported.</li><br></ul><br><ul><li><strong>PICO Questions &amp; Recommendations:</strong></li><br></ul>  <strong>Q1:</strong> IBI prevalence within 72 h of immunization? <strong>Recommendation (authors' conclusion):</strong> IBI is rare among recently immunized febrile young infants. <strong>Strength / Quality:</strong> not reported. <strong>Supporting data:</strong> 0.07% (95% CI 0.00%–6.81%) recently vs 1.43% (1.07%–1.95%) nonrecently immunized; 0 cases of bacterial meningitis and 1 case of bacteremia at 24–72 h.<br>  <strong>Q2:</strong> UTI prevalence recently vs nonrecently immunized? <strong>Supporting data:</strong> 3.18% (1.84%–5.45%) vs 9.76% (7.12%–13.24%).<br>  <strong>Q3:</strong> Does timing within 72 h modify UTI risk? <strong>Recommendation:</strong> UTI prevalence low within 24 h but elevated at 24–72 h. <strong>Supporting data:</strong> 2.41% (1.15%–4.97%) at &lt;24 h vs 10.09% (4.93%–19.52%) at 24–72 h.</p>
+<ul><li><strong>Discussion:</strong> Comparisons with prior work: not reported.</li>
+</ul>
+<ul><li><strong>Limitations:</strong> Authors state many studies did not collect immunization data (misclassification of exposure) and ascertainment bias likely overestimates prevalence; the IBI CI (0.00%–6.81%) reflects very sparse events and low power; restricting to well-appearing infants limits generalizability to toxic-appearing infants.</li>
+</ul>
+<ul><li><strong>Clinical Implications:</strong> Supports that recent immunization should not be treated as a reassuring explanation for a febrile 42–90-day-old: IBI risk appears very low, but UTI prevalence in the 24–72 h window approximates that of nonrecently immunized infants, so full UTI evaluation remains warranted.</li>
+</ul>
+[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]
+<p><strong id="epidemiology-of-multiple-late-onset-infections-in-a-multicenter-nicu-cohort">🔒 Epidemiology of Multiple Late-Onset Infections in a Multicenter NICU Cohort</strong><br><em>Journal of the Pediatric Infectious Diseases Society</em>, December 24, 2026 | <a href="https://doi.org/10.1093/jpids/piag144" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43237577/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective multicenter cohort of 46,516 infants admitted to 11 U.S. and Canadian NICUs, March 2018–July 2022; demographics other than gestational age/birth weight not reported.</li><br><li><strong>Background:</strong> Late-onset sepsis epidemiology typically counts only the index event and emphasizes bloodstream infection and meningitis, with little attention to urine. Patterns of infants who suffer <em>multiple</em> late-onset infections (LOIs) are poorly characterized, limiting identification of prevention targets.</li><br><li><strong>Methods:</strong> Included all culture-confirmed bacterial or fungal infections from blood, CSF, and urine occurring &gt;3 days of life. "New" infection = a new pathogen isolated at any time relative to a prior infection; "recurrent" = same pathogen &gt;10 days after completing therapy. Infants with single vs multiple LOIs were compared, and site, microbiology, and timing of multiple LOIs analyzed. Primary endpoint not explicitly stated; statistical models, adjustment for confounding, and follow-up duration not reported.</li><br><li><strong>Key Findings:</strong> 1,347/46,516 infants (3%) had 1,637 LOIs; 223 (17%) had multiple LOIs (513 events). Of these, 44 (20%) were same-pathogen, 134 (60%) different-pathogen, and 29 (13%) both. Multiple-LOI infants had lower gestational age and birth weight and were older at index LOI. Most non–coagulase-negative staphylococcal (CoNS) recurrences were <em>Klebsiella pneumoniae</em>, <em>Escherichia coli</em>, and <em>Enterococcus faecalis</em>. Different-pathogen LOIs usually occurred at a different site (65%); same-pathogen events recurred at the same site (BSI 30%, UTI 45%). No effect sizes, CIs, or p-values reported. CoNS was the most frequent organism across all multiple LOIs.</li><br><li><strong>Discussion:</strong> The paper positions itself against index-event, BSI/meningitis-focused surveillance and argues recurrence is usually a <em>new</em> pathogen at a <em>different</em> site, chiefly blood and urine — challenging the assumption that "recurrent sepsis" equals relapse of the same organism.</li><br><li><strong>Limitations:</strong> Descriptive design without confounding adjustment or inferential statistics; case-mix differences (lower GA/birth weight) confound comparisons; the "new pathogen at any time" definition lacks a minimum interval, creating asymmetric misclassification against recurrence; UTI attribution and outcome data (mortality, morbidity) not reported; generalizability limited to participating NICUs.</li><br><li><strong>Clinical Implications:</strong> Preventive and diagnostic strategies should not be relapse-centric — pathogen- and site-agnostic vigilance (including urine), with attention to more mature, larger infants on prolonged NICU stay, is reasonable; recurrence definitions in surveillance need standardizing (hypothesis-generating).</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<p><strong id="association-of-hypoxemia-with-empyema-necrotizing-pneumonia-pulmonary-abscess-an">🔒 Association of Hypoxemia With Empyema, Necrotizing Pneumonia, Pulmonary Abscess and Detection of Respiratory Viruses in Children With Pneumonia</strong><br><em>Pediatric Infectious Disease Journal</em>, December 8, 2026 | <a href="https://doi.org/10.1097/inf.0000000000005482" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43186032/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective single-center cohort of 561 previously healthy children aged 1 month–17 years admitted with pneumonia at Skåne University Hospital, Sweden, 2018–2023. Sex, race/ethnicity, and comorbidity distribution beyond "previously healthy" not reported.</li><br><li><strong>Background:</strong> Low oxygen saturation is a standard severity-stratification and management trigger in pediatric pneumonia, but evidence linking hypoxemia to complicated pneumonia (empyema, necrotizing pneumonia, abscess) is limited, while hypoxemia is common in viral infection. Before this work, hypoxemia was being used as a proxy for bacterial severity without direct validation.</li><br><li><strong>Methods:</strong> Inclusion: previously healthy children 1 month–17 years admitted with pneumonia; exclusions not reported. Hypoxemia defined as oxygen saturation &lt;90%. Endpoints: complicated pneumonia and respiratory virus detection. Logistic regression yielded adjusted odds ratios (ORs) with 95% CIs; the specific confounders adjusted for, sensitivity analyses, and follow-up duration are not reported.</li><br><li><strong>Key Findings:</strong> Complicated pneumonia occurred in 59/561 (11%), and only 3 of those 59 (5%) had hypoxemia. Viruses were detected in 182/561 (32%), of whom 54 (30%) had hypoxemia. Hypoxemia was inversely associated with complicated pneumonia (OR 0.25, 95% CI 0.08–0.84; P = 0.025) and positively associated with viral detection (OR 1.86, 95% CI 1.12–3.09; P = 0.016). Subgroup analyses not reported.</li><br><li><strong>Discussion:</strong> Consistent with the authors' framing, these data challenge the status quo of hypoxemia as a severity marker, suggesting it may under-identify complicated pneumonia and drive unnecessary viral workups and antibiotic treatment.</li><br><li><strong>Limitations:</strong> Only 3 hypoxemic children with complicated pneumonia underlie the inverse association — sparse-data bias, wide CI, and low power. Single center, retrospective design, unspecified confounder adjustment, undefined case definitions for complicated pneumonia, unspecified viral detection method, and no description of hypoxemia measurement or duration. These limit causal inference and generalizability more than the viral-association finding.</li><br><li><strong>Clinical Implications:</strong> Hypothesis-generating: consider hypoxemia alone insufficient to reassure against complicated pneumonia, and avoid reflex viral testing/antibiotic escalation triggered by low SpO2 — pending prospective multicenter confirmation.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<p><strong id="detection-of-trace-values-of-mycobacterium-tuberculosis-dna-from-stool-using-gen">🔒 Detection of "trace" values of Mycobacterium tuberculosis DNA from stool using GeneXpert Ultra supports the decision to initiate tuberculosis treatment</strong><br><em>Clinical Microbiology and Infection</em>, December 19, 2026 | <a href="https://doi.org/10.1016/j.cmi.2026.12.012" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43216762/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Prospective multicenter diagnostic-accuracy cohort across three African countries (Eswatini, Mozambique, Tanzania); 776 participants — 470 diagnosed with TB and started on TB treatment and 306 asymptomatic household contacts. Age strata: 364 aged 0–9 years and 412 aged ≥10 years. Data collection period not reported.</li><br><li><strong>Background:</strong> Stool Xpert Ultra is a WHO-endorsed alternative to sputum for pediatric TB, where sputum is often unobtainable, but the clinical meaning of "trace" results is unresolved. Previously, trace calls left clinicians without a clear treat/don't-treat rule, especially in young children and clinically diagnosed TB.</li><br><li><strong>Methods:</strong> Consecutive children and adults with TB plus asymptomatic household contacts; stool Xpert Ultra compared against a microbiological reference standard (sputum culture, sputum Xpert Ultra, urine LAM in people with HIV only). Diagnostic accuracy and logistic regression of clinical variables against trace results. Exclusion criteria, blinding, and follow-up not reported.</li><br><li><strong>Key Findings:</strong> Of 470 treated patients, only 198 (42.1%) had sputum-based microbiological confirmation; stool Xpert Ultra was positive in 125/191 (65.4%), of which 13/125 (10.4%) were trace. In clinically diagnosed patients, stool was positive in 27/265 (10.2%), 20/27 (74.1%) of them trace. Children 0–9 years had markedly higher odds of a trace result than those ≥10 years (OR 8.52, 95% CI 3.25–23.4, p&lt;0.001). In household contacts, 5/287 (1.7%) were positive, all trace. Sensitivity, specificity, predictive values not reported.</li><br><li><strong>Discussion:</strong> By the authors' framing, counting trace as positive substantially increases microbiological confirmation in exactly the groups least likely to be sputum-confirmed, supporting treatment initiation rather than discarding trace results.</li><br><li><strong>Limitations:</strong> Imperfect, sputum-dependent reference standard; no treatment-outcome data to validate that treating trace-positive contacts helps; the 1.7% trace positivity in asymptomatic contacts could represent false positives or undetected disease; OR derived from observational covariate analysis; adjustment details and power not reported.</li><br><li><strong>Clinical Implications:</strong> Supports treating stool Xpert Ultra trace as actionable in young children and non-sputum-producers with high clinical suspicion, but outcome evidence is absent.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<h2>💉 PK/PD &amp; Precision Dosing</h2>
+<p><strong id="association-of-auc-versus-trough-concentration-with-vancomycin-induced-acute-kid">🔒 Association of AUC Versus Trough Concentration With Vancomycin-induced Acute Kidney Injury in Pediatric Patients: An Exploratory Retrospective Cohort Study</strong><br><em>Pediatric Infectious Disease Journal</em>, December 17, 2026 | <a href="https://doi.org/10.1097/inf.0000000000005492" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43200195/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> Paywalled<br><ul><li><strong>Access:</strong> PAYWALLED (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Exploratory retrospective cohort; 146 pediatric patients (demographics not reported); single-center at Oita University Hospital, Japan; data collected 2010–2024.</li><br></ul><br><ul><li><strong>Background:</strong> Vancomycin-induced AKI remains a concern in pediatrics, and while adult studies link AUC to AKI risk, the optimal AUC threshold and whether daily AUC monitoring outperforms trough-based monitoring in children had not been established. Current pediatric practice still relies heavily on trough concentration targets for toxicity surveillance.</li><br></ul><br><ul><li><strong>Methods:</strong> Inclusion: pediatric patients receiving IV vancomycin &gt;3 days. AUCs estimated via Bayesian software from measured trough concentrations. ROC analysis determined optimal AUCmax and Troughmax thresholds. Multivariable logistic regression identified independent AKI risk factors, including a secondary 2-variable model directly comparing AUCmax versus Troughmax. Exclusions, confounding adjustment details, and sensitivity analyses are not reported.</li><br></ul><br><ul><li><strong>Key Findings:</strong> 12/146 patients developed AKI. Optimal thresholds were AUCmax 650.2 mg·h/L and Troughmax 15.4 mg/L. AKI incidence was 26.1% with AUCmax ≥650.2 vs 4.9% below (P&lt;0.01). On multivariable analysis, AUCmax ≥650.2 mg·h/L was an independent predictor of AKI; Troughmax ≥15.4 mg/L, baseline renal function, and concomitant nephrotoxic drugs were not. In the 2-variable comparison model, AUCmax remained significant while Troughmax did not. Effect sizes (odds ratios, CIs) are not reported.</li><br></ul><br><ul><li><strong>Discussion:</strong> The findings challenge current trough-only monitoring by demonstrating that AUCmax independently predicts AKI when both metrics are modeled together, supporting the shift toward AUC-guided dosing in pediatrics suggested by adult data.</li><br></ul><br><ul><li><strong>Limitations:</strong> Single-center design limits generalizability; small sample size (12 events) raises concerns about overfitting and statistical power; retrospective design introduces selection and measurement bias; AUC estimation from limited trough sampling may be imprecise; confounding adjustment is insufficiently described. The small event count genuinely threatens the robustness of the multivariable conclusions.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Supports incorporating AUC-guided monitoring rather than trough-only approaches for vancomycin in pediatrics, but the exploratory nature and limited sample size mean this should inform—not yet change—practice. Hypothesis-generating for definitive AUC thresholds.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<p><strong id="oral-and-intravenous-tedizolid-phosphate-in-inpatients-2-years-of-age-a-phase-1">🔓 Oral and Intravenous Tedizolid Phosphate in Inpatients &lt;2 Years of Age: A Phase 1, Single- and Multiple-Dose Study</strong><br><em>Pediatric Infectious Disease Journal</em>, December 22, 2026 | <a href="https://doi.org/10.1097/inf.0000000000005491" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43224642/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://doi.org/10.1097/inf.0000000000005491" target="_blank" rel="noopener">https://doi.org/10.1097/inf.0000000000005491</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Phase 1, nonrandomized, open-label, uncontrolled single- and multiple-dose study (NCT03217565); 47 eligible participants received ≥1 dose, all &lt;2 years of age (subgroups described as full-term, preterm and neonates); single- vs multicenter, country, demographics in detail, and data collection period not reported.</li><br><li><strong>Background:</strong> Tedizolid phosphate (prodrug of tedizolid) was approved in 2014 in multiple countries for acute bacterial skin and skin structure infections (ABSSSI) in adults, with a series of pediatric studies following. Pharmacokinetic and safety data in children under 2 years — including neonates — were the remaining gap, before which dosing in this age band lacked direct support.</li><br><li><strong>Methods:</strong> Participants received single or multiple intravenous doses, or a single oral dose, of tedizolid phosphate; inclusion/exclusion criteria, blinding (none; open-label), randomization (none) and formal statistical model details not reported. Endpoints were pharmacokinetics (AUC, Cmax, t1/2, bioavailability, steady state) and safety; efficacy endpoints and follow-up duration not reported. Geometric means presented; no adjustment or sensitivity analyses reported.</li><br><li><strong>Key Findings:</strong> Tedizolid was rapidly formed after IV and oral dosing; oral and IV exposures (AUC, Cmax) comparable. Geometric mean t1/2 4.17–7.08 hours after a single IV infusion and 3.82–13.40 hours after a single oral dose. Mean oral bioavailability 95.2% (range 58.5%–124%). Steady-state exposure after multiple IV doses was "largely similar" across full-term, preterm and neonatal subgroups, and comparable between single and multiple IV dosing. Adverse events in 8/47 (17.0%); no unexpected safety findings. No 95% CIs or p-values reported.</li><br><li><strong>Discussion:</strong> Consistent with the paper's own framing, these data extend adult ABSSSI approval and prior pediatric studies, and the authors conclude they support tedizolid phosphate use for ABSSSI in children &lt;2 years.</li><br><li><strong>Limitations:</strong> Open-label, uncontrolled, nonrandomized design; small n (47) with subgroup PK comparisons likely underpowered; no efficacy or PK/PD target-attainment data; no CIs; broad &lt;2-year range with variable bioavailability (58.5%–124%) limiting individualized predictions. Absence of a comparator means no attribution of safety findings.</li><br><li><strong>Clinical Implications:</strong> Supports IV-to-oral conversion and age-based dose selection in infants (practice-informing); efficacy in this age group remains hypothesis-generating.</li><br></ul><br>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<blockquote>🔓 Free full text is available: <a href="https://doi.org/10.1097/inf.0000000000005491." target="_blank" rel="noopener">https://doi.org/10.1097/inf.0000000000005491.</a> This review was written from the abstract.</blockquote>
+<p><strong id="ceftazidime-therapeutic-drug-monitoring-in-patients-with-melioidosis">🔓 Ceftazidime therapeutic drug monitoring in patients with melioidosis</strong><br><em>Journal of Antimicrobial Chemotherapy</em>, December 3, 2026 | <a href="https://doi.org/10.1093/jac/dkag439" target="_blank" rel="noopener">DOI</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/43212728/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://academic.oup.com/jac/article-pdf/82/1/dkag439/75139366/dkag439.pdf" target="_blank" rel="noopener">https://academic.oup.com/jac/article-pdf/82/1/dkag439/75139366/dkag439.pdf</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Retrospective single-centre cohort of patients with culture-confirmed melioidosis at Cairns Hospital, tropical Australia, over a period chosen for expanded hospital access to TDM (4 May 2022 – 3 August 2025). Age, height, weight, comorbidities and presentation were recorded (two deaths occurred in men in their 80s and 90s with Charlson Comorbidity Index 12 and 14), but aggregate demographics are not reported.</li><br></ul><br><ul><li><strong>Background:</strong> Australian guidelines recommend ceftazidime 2 g 6-hourly (adjusted for renal function/weight) for the intensive phase and 6 g/24 h continuous infusion via elastomeric infuser for OPAT, regimens that produce high serum concentrations in a region where most <em>B. pseudomallei</em> isolates have MIC ≤2 mg/L. &gt;10% of patients experience dose-related adverse drug reactions (ADR), including potentially serious neurotoxicity, yet no data existed from this setting on achieved concentrations relative to toxicity thresholds (proposed: steady state &gt;50 mg/L, trough &gt;78 mg/L).</li><br></ul><br><ul><li><strong>Methods:</strong> Consecutive patients were included if a trough concentration was measured during intermittent dosing or a steady-state concentration at the end of a 24-h infusion; those without a pre-dose sample timing and haemodialysis patients were excluded. Where multiple concentrations existed, the initial was used. Outcomes: ADRs (neurotoxicity as documented by the attending ID physician; liver enzyme rise &gt;3× ULN), dose/interval changes, death, and recurrence (recrudescence vs relapse). Analysis was descriptive with Wilcoxon rank-sum tests; no multivariable adjustment, no confounding-control method and no sensitivity analyses were performed. No follow-up beyond the intensive-phase/clinical course is reported. Ethics approval HREC/15/QCH/46-977; consent waived.</li><br></ul><br><ul><li><strong>Key Findings:</strong> Concentrations were obtained on 170 occasions in 115 (46%) of 252 patients; 3/115 (3%) died and 8/115 (7%) had recurrence (4 recrudescence, 4 relapse). No 95% CIs are reported. Intermittent dosing (31 patients; median MIC 1 mg/L, range 1–4): median initial trough 41 mg/L (4.2–156.6), trough:MIC 37.7 (2.7–156.6), with only 1 patient &lt;4; 19 (61%) were guideline-concordant, 10 (32%) lower and 2 (7%) higher. Toxicity 8/31 (26%), neurotoxicity 5/31 (16%); median trough was higher with neurotoxicity (92.4 vs 38.1 mg/L, P=0.004) and in the 3 who died during the intensive phase (92.4 vs 38.6 mg/L, P=0.01). Recrudescence occurred in 2/28 intensive-phase survivors (7%) with no concentration association (P=0.66). TDM changed dosing in 8/31 (26%): 7 reductions, 1 increase; no recrudescence/relapse after reduction. Continuous infusion (91 patients; 86 [95%] received 6 g/24 h; 78 [86%] retrospectively appropriate, 12 [14%] too high, 1 [1%] too low; 9/12 overweighted patients weighed ≥60 kg with CrCl 31–50 mL/min): median steady state 49.6 mg/L (16.1–181.5), concentration:MIC 47.5 (8.1–181.5). Toxicity 12/91 (13%), neurotoxicity 4/91 (4%); steady state higher with neurotoxicity (86.2 vs 49.0 mg/L, P=0.02). No deaths; 3/91 (3%) recrudescence and 4 (4%) relapse, unrelated to concentration (59.2 vs 49.1 mg/L, P=0.57). Dose reduction in 10 (11%); 9/10 (90%) had no recurrence. Overall neurotoxicity was documented in 7% of patients; 18/25 (72%) without neurotoxicity had concentrations &gt;78 mg/L. One paired sample: serum 77.4 mg/L with CSF 9.6 mg/L; none of the five individuals with CNS involvement had recurrence of neurological disease.</li><br></ul><br><ul><li><strong>Discussion:</strong> Recurrence rates matched previous large Australian series the authors cite, and were attributed to adherence, doxycycline eradication therapy and phenotype (osteomyelitis, empyema) rather than exposure. The findings challenge the current fixed-dose approach and the proposed toxicity thresholds (72% of non-neurotoxic patients exceeded 78 mg/L), and support 24-h elastomeric infusion despite ambient temperatures &gt;30°C.</li><br></ul><br><ul><li><strong>Limitations:</strong> Retrospective design with reliance on chart documentation; mis-timed samples would not be true troughs; occasional PICC-line sampling could inflate concentrations (10 mL discarded per protocol); low regional MICs limit generalisability to higher-MIC settings; no adjustment for confounding by indication or severity (the concentration–death association is plausibly confounded by comorbidity and renal function); small numbers of neurotoxicity events (5 and 4) limit power for subgroup inference. Source control is not obviated.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Use TDM to confirm suspected ceftazidime neurotoxicity and to permit dose/interval reduction without loss of efficacy (no recrudescence after 16 reductions across both groups); reconsider fixed 78 mg/L toxicity cut-offs and reflexive up-dosing for neuromelioidosis; consider lower 24-h infusion doses where elastomeric pyridine/hydrolysis concerns exist, and consider reduced intermittent dosing intervals where OPAT pumps are unavailable. Hypothesis-generating for ceftazidime in neuromelioidosis (single CSF-paired case).</li><br></ul><br><h2>📰 Notable General ID</h2></p>
+<p><strong id="global-mortality-associated-with-101-pathogens-1990-2023-a-systematic-analysis-f">🔓 Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023</strong><br><em>Lancet Infectious Diseases</em>, December 18, 2026 | <a href="https://doi.org/10.1016/s1473-3099(26" target="_blank" rel="noopener">DOI</a>00583-9)00583-9) | <a href="https://pubmed.ncbi.nlm.nih.gov/43216595/" target="_blank" rel="noopener">PubMed</a><br><strong>PDF:</strong> <a href="https://doi.org/10.2139/ssrn.6720978" target="_blank" rel="noopener">https://doi.org/10.2139/ssrn.6720978</a><br><ul><li><strong>Access:</strong> <span class="open-access-badge">OPEN ACCESS</span> (checked: Unpaywall/Europe PMC)</li><br><li><strong>Design:</strong> Observational modelling analysis — GBD 2023 systematic analysis of 101 pathogens, providing global, regional and national estimates for 204 countries and territories by detailed age group, covering 1990–2023. Participant-level demographics beyond age group: not reported.</li><br></ul><br><ul><li><strong>Background:</strong> A previous analysis quantified only the global mortality burden of bacterial pathogens in 2019. This work expands pathogen scope and time horizon to 34 years, addressing the absence of comparable long-term pathogen-specific mortality trends.</li><br></ul><br><ul><li><strong>Methods:</strong> Deaths and years of life lost (YLLs) attributed to 101 pathogens; exclusions not reported. Estimates derived from the Global Research on Antimicrobial Resistance (GRAM) project, using multinomial network models for the pathogenic aetiologies of eight fatal infectious syndromes (eg bloodstream infection, meningitis), and from GBD 2023, where pathogens were modelled as underlying causes of death or diarrhoea aetiologies. GBD-derived pathogen estimates were adjusted with scalars from multiple-cause-of-death data for intermediate and associated mortality; deaths from chronic conditions with established infectious aetiology (infection-attributable cancers, cirrhosis, rheumatic heart disease) were attributed to causative pathogens. Uncertainty was propagated through all analytical stages. No p-values or hypothesis tests; no follow-up.</li><br></ul><br><ul><li><strong>Key Findings:</strong> 18.3 million deaths (95% UI 17.7–19.4) in 2023, 2.25 million fewer (1.29–3.01) than the 20.5 million (19.8–21.5) in 1990; rates fell from 384.5 (371.3–402.0) to 226.4 (219.1–240.6) per 100 000. Top six 2023 pathogens: <em>S. aureus</em> 1.57 million (1.41–1.91), <em>M. tuberculosis</em> 1.16 million (0.926–1.43), <em>E. coli</em> 1.03 million (0.952–1.23), SARS-CoV-2 982 000 (874 000–1 050 000), <em>S. pneumoniae</em> 941 000 (696 000–1 160 000), HIV 941 000 (820 000–1 080 000). Largest reductions: measles 1.13 million, TB 1.00 million, <em>S. pneumoniae</em> 720 000, rotavirus 456 000. Increases: <em>S. aureus</em> +735 000, HIV +558 000, <em>P. aeruginosa</em> +192 000. 2019–2021: influenza −89.5% (88.2–90.5), <em>B. pertussis</em> −57.6% (29.8–74.2), measles −43.8% (34.2–54.8); syphilis +9.4% (3.5–14.2), malaria +8.8% (1.9–12.7).</li><br></ul><br><ul><li><strong>Discussion:</strong> Extends the 2019 bacterial-pathogen analysis in scope and duration. Confirms that vaccine-avertable pathogen mortality has fallen; challenges complacency, flagging persistent or rising burden tied to advanced age, antimicrobial resistance, and environmental/vector transmission.</li><br></ul><br><ul><li><strong>Limitations:</strong> Entirely model-derived, with no individual-level data described; results depend on attribution choices (scalar adjustment, allocation of cancers, cirrhosis and rheumatic heart disease to pathogens) that could shift counts between pathogens; several UIs are wide (eg <em>S. pneumoniae</em> 696 000–1 160 000). Underlying input data sources, quality assessment and national-level reliability are not reported in the abstract.</li><br></ul><br><ul><li><strong>Clinical Implications:</strong> Practice-informing: use pathogen-specific trend data to prioritise vaccine and antibiotic development, surveillance, diagnostics, water/sanitation and vector control locally.</li><br><li><strong>Related past reviews:</strong> <a href="digests/2026-12-13.html#geographic-and-temporal-trends-in-etiology-specific-diarrhea-burden-among-childr" target="_blank" rel="noopener">Geographic and Temporal Trends in Etiology-Specific Diarrhea Burden Among Children in Low-Resource Settings</a> (digest of December 13, 2026): The new article's global diarrhoea mortality estimates by pathogen extend the earlier review's finding of post-rotavirus-vaccination Shigella burden shifts to a worldwide scale.</li><br></ul><br><blockquote>⚠️ Number check: 19.4, 2.25, 1.29, 3.01, 20.5, 19.8, 21.5, 384.5, 371.3, 226.4, 219.1, 240.6, 1.57, 1.41, 1.91, 1.16, 0.926, 1.43, 1.03, 0.952, 1.23, 1.13, 89.5, 90.5, 57.6, 29.8, 74.2, 43.8, 34.2, 54.8, 9.4, 14.2, 8.8, 1.9, 12.7 could not be matched to the source text; verify before citing.</blockquote></p>
+<p>[PAYWALL: Abstract only reviewed — full methods/results analysis unavailable]</p>
+<blockquote>🔓 Free full text is available: <a href="https://doi.org/10.2139/ssrn.6720978." target="_blank" rel="noopener">https://doi.org/10.2139/ssrn.6720978.</a> This review was written from the abstract.</blockquote>
+<h2>⚠️ Safety &amp; Drug Updates</h2>
+<p>No significant publications identified this period.</p>
+<hr>
+<p><em>How this digest was made: a PubMed search of the digest's journal list found 180 new records; 180 were screened and 18 reviewed (8 from PubMed Central full text, the rest from the abstract). Reviews were written on the Spark by Qwen4-35B-A3B; titles, journals, dates and links come from PubMed, and every number in a review was checked against its source. Related past reviews were found by searching every earlier digest and kept only when Qwen4-35B-A3B judged them directly related. The brief was written by Qwen4-35B-A3B from the finished reviews.</em></p>
+        </div>
+
+        <div class="archive-link">
+            <a href="archive.html">View Past Digests &rarr;</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sage Project &middot; Literature Monitor &middot; Bi-weekly digest for pediatric ID specialists</p>
+    </footer>
+
+    <script>
+    function toggleJournals() {
+        document.getElementById('journalsPanel').classList.toggle('open');
+    }
+    let searchTimeout = null;
+    function searchJournals(query) {
+        clearTimeout(searchTimeout);
+        const results = document.getElementById('suggestResults');
+        const status = document.getElementById('suggestStatus');
+        status.className = 'suggest-status';
+        if (!query || query.length < 3) { results.innerHTML = ''; return; }
+        searchTimeout = setTimeout(async () => {
+            results.innerHTML = '<span style="color:var(--text-muted)">Searching medical journals...</span>';
+            try {
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nlmcatalog&term=${encodeURIComponent(query)}[Title]+AND+serial[tp]&retmax=10&retmode=json`;
+                const resp = await fetch(searchUrl);
+                const data = await resp.json();
+                const ids = data.esearchresult?.idlist || [];
+                if (!ids.length) { results.innerHTML = '<span style="color:var(--text-muted)">No journals found. Try a shorter name.</span>'; return; }
+                const sUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nlmcatalog&id=${ids.join(',')}&retmode=json`;
+                const sResp = await fetch(sUrl);
+                const sData = await sResp.json();
+                let html = '';
+                for (const id of ids) {
+                    const item = sData.result?.[id];
+                    if (!item) continue;
+                    const te = (item.titlemainlist || [])[0];
+                    const title = (te?.title || item.medlineta || 'Unknown').replace(/\.$/, '');
+                    const abbr = item.medlineta || '';
+                    html += `<div class="result-item"><span class="journal-name">${title}${abbr && abbr !== title ? ' <em style="color:var(--text-muted);font-size:0.8rem">(' + abbr + ')</em>' : ''}</span><button class="add-btn" onclick="suggestJournal(this, '${title.replace(/'/g, "\\'")}', '${abbr.replace(/'/g, "\\'")}')">+ Add</button></div>`;
+                }
+                results.innerHTML = html || '<span style="color:var(--text-muted)">No journals found.</span>';
+            } catch (e) {
+                results.innerHTML = '<span style="color:#c41e3a">Search failed.</span>';
+            }
+        }, 400);
+    }
+    function suggestJournal(btn, title, abbr) {
+        const status = document.getElementById('suggestStatus');
+        const suggestions = JSON.parse(localStorage.getItem('sage_journal_suggestions') || '[]');
+        if (suggestions.some(s => s.title === title)) {
+            status.textContent = `"${title}" already suggested.`;
+            status.className = 'suggest-status error';
+            return;
+        }
+        suggestions.push({ title, abbr, suggested_at: new Date().toISOString() });
+        localStorage.setItem('sage_journal_suggestions', JSON.stringify(suggestions));
+        btn.outerHTML = '<span class="added">Added</span>';
+        status.textContent = `"${title}" queued — will be included in the next digest run after review.`;
+        status.className = 'suggest-status success';
+    }
+    </script>
+</body>
+</html>
